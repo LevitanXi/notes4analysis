@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Sequences, Series and Completeness – Notes for Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-22bcd19b7f714132786faa5a099324af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="components/tail-explorer.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./CH01.html">
+    <span class="navbar-title">Notes for Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./gallery.html"> 
+<span class="menu-text">Gallery</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Chapter 1 — Sequences, Series and Completeness</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Chapter 1 · Sequences and Series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./CH01.html#ch01-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Main Text</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Main Text">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#the-concept-of-a-sequence" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 The Concept of a Sequence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#convergence-of-sequences" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Convergence of Sequences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#limit-points-and-subsequences" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3 Limit Points and Subsequences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#upper-and-lower-limits" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.4 Upper and Lower Limits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#the-bolzanoweierstrass-theorem" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.5 The Bolzano–Weierstrass Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#cauchy-sequences-and-completeness" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.6 Cauchy Sequences and Completeness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#infinite-series" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.7 Infinite Series</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#convergence-tests" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.8 Convergence Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#absolute-convergence-and-rearrangements" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.9 Absolute Convergence and Rearrangements</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#structural-review" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.10 Structural Review</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#ch01-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CH01.html#ch01-exploration" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploration</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#ch01-main-text" id="toc-ch01-main-text" class="nav-link active" data-scroll-target="#ch01-main-text">Main Text</a>
+  <ul class="collapse">
+  <li><a href="#the-concept-of-a-sequence" id="toc-the-concept-of-a-sequence" class="nav-link" data-scroll-target="#the-concept-of-a-sequence">1.1 The Concept of a Sequence</a></li>
+  <li><a href="#convergence-of-sequences" id="toc-convergence-of-sequences" class="nav-link" data-scroll-target="#convergence-of-sequences">1.2 Convergence of Sequences</a></li>
+  <li><a href="#limit-points-and-subsequences" id="toc-limit-points-and-subsequences" class="nav-link" data-scroll-target="#limit-points-and-subsequences">1.3 Limit Points and Subsequences</a></li>
+  <li><a href="#upper-and-lower-limits" id="toc-upper-and-lower-limits" class="nav-link" data-scroll-target="#upper-and-lower-limits">1.4 Upper and Lower Limits</a></li>
+  <li><a href="#the-bolzanoweierstrass-theorem" id="toc-the-bolzanoweierstrass-theorem" class="nav-link" data-scroll-target="#the-bolzanoweierstrass-theorem">1.5 The Bolzano–Weierstrass Theorem</a></li>
+  <li><a href="#cauchy-sequences-and-completeness" id="toc-cauchy-sequences-and-completeness" class="nav-link" data-scroll-target="#cauchy-sequences-and-completeness">1.6 Cauchy Sequences and Completeness</a></li>
+  <li><a href="#infinite-series" id="toc-infinite-series" class="nav-link" data-scroll-target="#infinite-series">1.7 Infinite Series</a></li>
+  <li><a href="#convergence-tests" id="toc-convergence-tests" class="nav-link" data-scroll-target="#convergence-tests">1.8 Convergence Tests</a></li>
+  <li><a href="#absolute-convergence-and-rearrangements" id="toc-absolute-convergence-and-rearrangements" class="nav-link" data-scroll-target="#absolute-convergence-and-rearrangements">1.9 Absolute Convergence and Rearrangements</a></li>
+  <li><a href="#structural-review" id="toc-structural-review" class="nav-link" data-scroll-target="#structural-review">1.10 Structural Review</a></li>
+  </ul></li>
+  <li><a href="#ch01-applications" id="toc-ch01-applications" class="nav-link" data-scroll-target="#ch01-applications">Applications</a></li>
+  <li><a href="#ch01-exploration" id="toc-ch01-exploration" class="nav-link" data-scroll-target="#ch01-exploration">Exploration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Chapter 1 — Sequences, Series and Completeness</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="chapter-1-sequences-series-and-completeness">
+
+</div>
+<p>给定一个实数序列，把前面有限项略去，余下的项会怎样？它可能在某个点附近安定下来，也可能反复回到几个不同的位置。我们先看尾部与这些点的关系，再用上下界描述它还会走多远。最后，如果尾部内的项彼此越来越近，实数的完备性会告诉我们它们确实趋向某个点。换成部分和序列，同一个论证就给出了判断无穷和是否存在的办法。</p>
+<!-- 排版约定：使用 Quarto/Pandoc fenced div；定理类节点使用语义 ID，其余使用 callout box。英文标题为数学内容，中文注释仅用于写作指导。 -->
+<figure id="chapter-roadmap" class="chapter-roadmap figure">
+  <figcaption>
+    <strong>Chapter roadmap</strong>
+    <span>选择节点跳转到正文</span>
+  </figcaption>
+  <svg viewbox="0 0 620 463" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="ch01-roadmap-title" aria-describedby="ch01-roadmap-description">
+    <title id="ch01-roadmap-title">Chapter 1 roadmap</title>
+    <desc id="ch01-roadmap-description">从序列进入尾部行为。收敛、极限点和 Cauchy 条件给出观察尾部的不同方式。上下极限与极限点的联系通向 Bolzano–Weierstrass 定理，进而用于证明实数完备性和研究级数。</desc>
+    <defs>
+      <marker id="ch01-roadmap-arrow" markerwidth="7" markerheight="7" refx="6" refy="3.5" orient="auto">
+        <path d="M1 1 L6 3.5 L1 6" fill="none" stroke="#7b93a8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </marker>
+    </defs>
+    <g class="roadmap-arrows" aria-hidden="true" marker-end="url(#ch01-roadmap-arrow)">
+      <path d="M240 38 H275"></path>
+      <path d="M442 68 V80 H153 V94"></path>
+      <path d="M442 68 V80 H467 V94"></path>
+      <path d="M590 68 V78 H614 V279 H608"></path>
+      <path d="M153 152 V177"></path>
+      <path d="M467 152 V165 H308 V241 H250 V254"></path>
+      <path d="M153 233 V254"></path>
+      <path d="M153 311 V322 H260 V333"></path>
+      <path d="M467 311 V322 H360 V333"></path>
+      <path d="M310 389 V407"></path>
+    </g>
+    <a href="#def-sequence" tabindex="0" aria-label="Sequence，跳到序列定义">
+      <rect x="14" y="10" width="224" height="56" rx="7"></rect>
+      <text x="126" y="34">Sequence</text>
+      <text x="126" y="53" class="roadmap-note">带有指标的实数列</text>
+    </a>
+    <a class="roadmap-key" href="#def-tail" tabindex="0" aria-label="Tail Behaviour，跳到尾部定义">
+      <rect x="278" y="10" width="328" height="56" rx="7"></rect>
+      <text x="442" y="34">Tail Behaviour</text>
+      <text x="442" y="54" class="roadmap-note roadmap-math">T<tspan baseline-shift="sub" font-size=".73em">N</tspan> = {x<tspan baseline-shift="sub" font-size=".73em">n</tspan> : n ≥ N}</text>
+    </a>
+    <a href="#def-convergence" tabindex="0" aria-label="Convergence，跳到收敛定义">
+      <rect x="14" y="96" width="278" height="54" rx="7"></rect>
+      <text x="153" y="119">Convergence</text>
+      <text x="153" y="138" class="roadmap-note">尾部最终停留在哪？</text>
+    </a>
+    <a href="#def-sequence-limit-point" tabindex="0" aria-label="Limit Points，跳到极限点定义">
+      <rect x="328" y="96" width="278" height="54" rx="7"></rect>
+      <text x="467" y="119">Limit Points</text>
+      <text x="467" y="138" class="roadmap-note">尾部反复回到哪？</text>
+    </a>
+    <a href="#def-limsup-liminf" tabindex="0" aria-label="limsup and liminf，跳到上下极限定义">
+      <rect x="14" y="179" width="278" height="52" rx="7"></rect>
+      <text x="153" y="201">limsup / liminf</text>
+      <text x="153" y="220" class="roadmap-note">尾部上下界趋向哪？</text>
+    </a>
+    <a href="#thm-bolzano-weierstrass" tabindex="0" aria-label="Bolzano–Weierstrass，跳到定理">
+      <rect x="14" y="256" width="278" height="53" rx="7"></rect>
+      <text x="153" y="279">Bolzano–Weierstrass</text>
+      <text x="153" y="298" class="roadmap-note">有界时可抽出收敛子列</text>
+    </a>
+    <a href="#def-cauchy" tabindex="0" aria-label="Cauchy Property，跳到 Cauchy 序列定义">
+      <rect x="328" y="256" width="278" height="53" rx="7"></rect>
+      <text x="467" y="279">Cauchy Property</text>
+      <text x="467" y="298" class="roadmap-note">尾部各项能否彼此靠近？</text>
+    </a>
+    <a class="roadmap-key" href="#thm-real-cauchy-completeness" tabindex="0" aria-label="Completeness of the reals，跳到实数完备性定理">
+      <rect x="155" y="335" width="310" height="52" rx="7"></rect>
+      <text x="310" y="357">Completeness of ℝ</text>
+      <text x="310" y="376" class="roadmap-note">Cauchy 序列的极限存在于 ℝ</text>
+    </a>
+    <a href="#infinite-series" tabindex="0" aria-label="Infinite Series，跳到无穷级数">
+      <rect x="155" y="409" width="310" height="51" rx="7"></rect>
+      <text x="310" y="430">Infinite Series</text>
+      <text x="310" y="449" class="roadmap-note">把尾部方法用到部分和</text>
+    </a>
+  </svg>
+</figure>
+<section id="ch01-main-text" class="level2">
+<h2 class="anchored" data-anchor-id="ch01-main-text">Main Text</h2>
+<section id="the-concept-of-a-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="the-concept-of-a-sequence">1.1 The Concept of a Sequence</h3>
+<p>首先我们来回顾一下序列的定义。这里的序列默认在实数中讨论。我们的想法是用自然数给一些实数编码，将这个想法写成数学语言，就是定义下面的映射。</p>
+<div id="def-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Sequence)</strong></span> A <strong>real sequence</strong> is a function <span class="math display">\[
+x:\mathbb N\longrightarrow\mathbb R,\qquad n\longmapsto x_n,
+\]</span> where <span class="math inline">\(\mathbb N=\{1,2,3,\ldots\}\)</span>. The number <span class="math inline">\(n\)</span> is the <strong>index</strong>, and <span class="math inline">\(x_n=x(n)\)</span> is the <strong><span class="math inline">\(n\)</span>th term</strong>. We write the sequence as <span class="math inline">\((x_n)_{n\geq 1}\)</span> or simply <span class="math inline">\((x_n)\)</span>.</p>
+</div>
+<p>序列就是这样一个映射。每个自然数指标对应一个实数，不同指标可以对应同一个实数。注意了，一般的，我们会将这个映射取到的实数“称为”序列，即便序列本质上是一个给实数编码的映射。并且，一般的我们会默认序列是无限的，当我们想指定有限序列的时候会特别的标注。</p>
+<div id="exm-sequences" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Examples of Sequences)</strong></span> The sequences defined by <span class="math inline">\(x_n=1/n\)</span> and <span class="math inline">\(y_n=(-1)^n\)</span> begin as <span class="math display">\[
+(x_n)=\left(1,\frac12,\frac13,\ldots\right),\qquad
+(y_n)=(-1,1,-1,1,\ldots).
+\]</span> For any <span class="math inline">\(c\in\mathbb R\)</span>, the <strong>constant sequence</strong> <span class="math inline">\(x_n=c\)</span> has the same value at every index.</p>
+</div>
+<div id="box-sequence-vs-set" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sequences versus Sets
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A sequence records the value at each index; a set does not record order or repetition. For example, <span class="math inline">\(((-1)^n)_{n\geq1}\)</span> and <span class="math inline">\(((-1)^{n+1})_{n\geq1}\)</span> have the same set of values <span class="math inline">\(\{-1,1\}\)</span>, but are different sequences.</p>
+</div>
+</div>
+<p>指标还让我们能问，从第 <span class="math inline">\(N\)</span> 项开始，序列还能出现在哪些位置？让 <span class="math inline">\(N\)</span> 向后移，就能逐步把前面有限项的影响排除掉。</p>
+</section>
+<section id="convergence-of-sequences" class="level3">
+<h3 class="anchored" data-anchor-id="convergence-of-sequences">1.2 Convergence of Sequences</h3>
+<p>给定一个实数 <span class="math inline">\(L\)</span>，我们怎样判断序列是否趋近它？先指定允许的误差，然后问序列从哪一项起，能一直保持在这个误差范围内。</p>
+<div id="def-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Convergence of a Real Sequence)</strong></span> A real sequence <span class="math inline">\((x_n)\)</span> <strong>converges</strong> to <span class="math inline">\(L\in\mathbb R\)</span> if <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists N\in\mathbb N\;\forall n\ge N:\quad |x_n-L|&lt;\varepsilon.
+\]</span> We write <span class="math inline">\(x_n\to L\)</span>. A sequence with no real limit is <strong>divergent</strong>. And we cal <span class="math inline">\(L\)</span> is the limit of sequence <span class="math inline">\((x_n)\)</span></p>
+</div>
+<p>注意看这里的量词关系，对于某个给定的误差范围，我希望找到一个指标N，让在指标N之后的所有序列都在误差范围之内，如果对于任意的误差，都可以找到对应的N满足这点，我们就说序列是收敛到L了。</p>
+<div id="exm-epsilon-n" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Examples of Convergent Sequences)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>For <span class="math inline">\(x_n=c\)</span>, take <span class="math inline">\(N=1\)</span> for every <span class="math inline">\(\varepsilon&gt;0\)</span>, since <span class="math inline">\(|x_n-c|=0\)</span>.</li>
+<li>For <span class="math inline">\(x_n=1/n\)</span>, choose <span class="math inline">\(N&gt;1/\varepsilon\)</span>. If <span class="math inline">\(n\ge N\)</span>, then <span class="math inline">\(|x_n-0|=1/n\le1/N&lt;\varepsilon\)</span>, so <span class="math inline">\(x_n\to0\)</span>.</li>
+<li>For <span class="math inline">\(x_n=1+(-1)^n/n\)</span>, the terms alternate across <span class="math inline">\(1\)</span>. The estimate <span class="math inline">\(|x_n-1|=1/n\le1/N&lt;\varepsilon\)</span> with the same choice of <span class="math inline">\(N\)</span> shows <span class="math inline">\(x_n\to1\)</span>.</li>
+</ol>
+</div>
+<div id="box-convergence-quantifiers" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Understanding the Quantifiers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The starting index <span class="math inline">\(N\)</span> may depend on <span class="math inline">\(\varepsilon\)</span>. Once <span class="math inline">\(N\)</span> is chosen, the estimate must hold for every <span class="math inline">\(n\ge N\)</span>.</p>
+</div>
+</div>
+<p>若我们在 <span class="math inline">\(N\)</span> 处画一条竖线，就可以直观的标出我们从哪一项开始观察。我们把这一部分称为尾部。</p>
+<!-- 此处绘制序列及其误差带。 -->
+<p>把序列画成点 <span class="math inline">\((n,x_n)\)</span>，再在 <span class="math inline">\(L-\varepsilon\)</span> 和 <span class="math inline">\(L+\varepsilon\)</span> 处画两条水平线。对于任意 <span class="math inline">\(\varepsilon&gt;0\)</span>，收敛序列从某个指标 <span class="math inline">\(N\)</span> 起的所有点都落在两条线之间。把误差带收窄后，可能需要把 <span class="math inline">\(N\)</span> 往后移。</p>
+<div id="tail-truncation-explorer" data-tail-explorer="true">
+<p>The Tail Truncation Explorer requires JavaScript.</p>
+</div>
+<p>我们可以注意到一个现象，就是对于上面收敛序列的几个例子，我们之前所说的“尾部”最终会集中到极限上，我们不妨先严谨地定义一遍，然后来看看，在定义下，我们可以得到什么内容。</p>
+<div id="def-tail" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Tail of a Sequence)</strong></span> For <span class="math inline">\(N\in\mathbb N\)</span>, the <strong>tail beginning at <span class="math inline">\(N\)</span></strong> is the sequence <span class="math inline">\((x_n)_{n\geq N}\)</span>. Its associated <strong>tail set</strong> is <span class="math display">\[
+T_N=\{x_n:n\geq N\}\subseteq\mathbb R.
+\]</span> In particular, <span class="math inline">\(T_{N+1}\subseteq T_N\)</span> for every <span class="math inline">\(N\in\mathbb N\)</span>.</p>
+</div>
+<p>随着起始指标增大，尾部集合只能缩小或保持不变。注意，这里取的是集合包含关系；若被删去的项在后面再次出现，相邻两个尾部集合仍可能相同。</p>
+<div id="box-finite-prefix" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Finite Prefixes and Asymptotic Behaviour
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose two sequences <span class="math inline">\((x_n)\)</span> and <span class="math inline">\((y_n)\)</span> agree from some index onward: <span class="math inline">\(x_n=y_n\)</span> for all <span class="math inline">\(n\geq N\)</span>. They then have the same tails from <span class="math inline">\(N\)</span> onward. In particular, changing finitely many terms does not affect convergence, the value of a limit when it exists, or the limit points of a sequence.</p>
+</div>
+</div>
+<div id="prp-convergence-tail" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (Tail Characterisation of Convergence)</strong></span> A real sequence converges to <span class="math inline">\(L\)</span> if and only if for every <span class="math inline">\(\varepsilon&gt;0\)</span> some tail set satisfies <span class="math display">\[
+T_N\subseteq(L-\varepsilon,L+\varepsilon).
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Suppose <span class="math inline">\(x_n\to L\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> such that <span class="math inline">\(|x_n-L|&lt;\varepsilon\)</span> for every <span class="math inline">\(n\ge N\)</span>. Each element of <span class="math inline">\(T_N\)</span> is some <span class="math inline">\(x_n\)</span> with <span class="math inline">\(n\ge N\)</span>, so it belongs to <span class="math inline">\((L-\varepsilon,L+\varepsilon)\)</span>.</p>
+<p>Conversely, given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> such that <span class="math inline">\(T_N\subseteq(L-\varepsilon,L+\varepsilon)\)</span>. For every <span class="math inline">\(n\ge N\)</span>, we have <span class="math inline">\(x_n\in T_N\)</span>, hence <span class="math inline">\(L-\varepsilon&lt;x_n&lt;L+\varepsilon\)</span>. Thus <span class="math inline">\(|x_n-L|&lt;\varepsilon\)</span> for every <span class="math inline">\(n\ge N\)</span>, which proves <span class="math inline">\(x_n\to L\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>取尾部时，从第 <span class="math inline">\(N\)</span> 项起的每一项都保留下来。回到前面那个在 <span class="math inline">\(-1\)</span> 和 <span class="math inline">\(1\)</span> 之间来回跳的序列 <span class="math inline">\(x_n=(-1)^n\)</span>。如果想看清这两种行为，可以把它拆开来看。只取第 <span class="math inline">\(2,4,6,\ldots\)</span> 项，得到的一列全是 <span class="math inline">\(1\)</span>。只取第 <span class="math inline">\(1,3,5,\ldots\)</span> 项，得到的一列全是 <span class="math inline">\(-1\)</span>。</p>
+<p>我们也可以用别的方式挑项。记第 <span class="math inline">\(k\)</span> 次选中的原指标为 <span class="math inline">\(n_k\)</span>。每次都从上一次选中的项之后继续挑，于是这些指标严格递增，选出的项也就组成了一个新的序列。</p>
+<div id="def-subsequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Subsequence)</strong></span> A <strong>subsequence</strong> of <span class="math inline">\((x_n)\)</span> is a sequence <span class="math inline">\((x_{n_k})_{k\ge1}\)</span> with <span class="math inline">\(n_1&lt;n_2&lt;\cdots\)</span> in <span class="math inline">\(\mathbb N\)</span>.</p>
+<p>In particular, <span class="math inline">\(n_k\ge k\)</span> for every <span class="math inline">\(k\)</span>, since <span class="math inline">\(n_1\ge1\)</span> and <span class="math inline">\(n_{k+1}\ge n_k+1\)</span>. Hence <span class="math inline">\(n_k\to+\infty\)</span>.</p>
+</div>
+<p>如果原序列收敛到 <span class="math inline">\(L\)</span>，从中选出的项迟早也会落进以 <span class="math inline">\(L\)</span> 为中心的误差带。反过来，如果原序列没有收敛到 <span class="math inline">\(L\)</span>，就有一条误差带，总能在任何尾部找到落在带外的项。把这些项依次挑出来，就得到一条不收敛到 <span class="math inline">\(L\)</span> 的子列。</p>
+<div id="prp-subsequence-of-convergent" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Subsequence Characterisation of Convergence)</strong></span> A real sequence <span class="math inline">\((x_n)\)</span> converges to <span class="math inline">\(L\in\mathbb R\)</span> if and only if every subsequence of <span class="math inline">\((x_n)\)</span> converges to <span class="math inline">\(L\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Suppose <span class="math inline">\(x_n\to L\)</span> and let <span class="math inline">\((x_{n_k})\)</span> be a subsequence. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> such that <span class="math inline">\(|x_n-L|&lt;\varepsilon\)</span> for all <span class="math inline">\(n\ge N\)</span>. Since <span class="math inline">\(n_k\ge k\)</span>, we have <span class="math inline">\(|x_{n_k}-L|&lt;\varepsilon\)</span> for all <span class="math inline">\(k\ge N\)</span>. Thus <span class="math inline">\(x_{n_k}\to L\)</span>.</p>
+<p>Conversely, if <span class="math inline">\(x_n\)</span> does not converge to <span class="math inline">\(L\)</span>, there is an <span class="math inline">\(\varepsilon_0&gt;0\)</span> such that every tail contains a term with <span class="math inline">\(|x_n-L|\ge\varepsilon_0\)</span>. Set <span class="math inline">\(n_0=0\)</span> and choose <span class="math inline">\(n_k&gt;n_{k-1}\)</span> with <span class="math inline">\(|x_{n_k}-L|\ge\varepsilon_0\)</span>. The resulting subsequence does not converge to <span class="math inline">\(L\)</span>, proving the contrapositive.</p>
+</div>
+</div>
+</div>
+</div>
+<p>后面估计尾部时，我们常把已有的界传到极限，或者用两列已知的序列夹住一个未知的极限。下面把会用到的运算和比较规则集中在一处。</p>
+<div id="recall-limit-rules" class="recall">
+<div class="recall-title">
+<p>Recall — Limit Rules</p>
+</div>
+<p>Every convergent real sequence has a unique limit and is bounded. For <span class="math inline">\(x_n\to x\)</span> and <span class="math inline">\(y_n\to y\)</span>, use the following rules.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">Additional condition</th>
+<th style="text-align: left;">Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Linearity and product</td>
+<td style="text-align: left;"><span class="math inline">\(a,b\in\mathbb R\)</span> for linear combinations</td>
+<td style="text-align: left;"><span class="math inline">\(ax_n+by_n\to ax+by\)</span>, and <span class="math inline">\(x_ny_n\to xy\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quotient</td>
+<td style="text-align: left;"><span class="math inline">\(y\ne0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_n/y_n\to x/y\)</span> on the tail where <span class="math inline">\(y_n\ne0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Continuity</td>
+<td style="text-align: left;"><span class="math inline">\(x_n,x\in D\)</span> and <span class="math inline">\(f:D\to\mathbb R\)</span> is continuous at <span class="math inline">\(x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f(x_n)\to f(x)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Order</td>
+<td style="text-align: left;"><span class="math inline">\(x_n\le y_n\)</span> eventually</td>
+<td style="text-align: left;"><span class="math inline">\(x\le y\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Squeeze</td>
+<td style="text-align: left;"><span class="math inline">\(x=y=L\)</span> and <span class="math inline">\(x_n\le z_n\le y_n\)</span> eventually</td>
+<td style="text-align: left;"><span class="math inline">\(z_n\to L\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Statements and details
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="thm-limit-uniqueness" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Uniqueness of Limits)</strong></span> If <span class="math inline">\(x_n\to L\)</span> and <span class="math inline">\(x_n\to M\)</span>, then <span class="math inline">\(L=M\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(L\ne M\)</span>, take <span class="math inline">\(\varepsilon=|L-M|/2\)</span>. A term sufficiently far along would lie within <span class="math inline">\(\varepsilon\)</span> of both <span class="math inline">\(L\)</span> and <span class="math inline">\(M\)</span>. The triangle inequality would imply <span class="math inline">\(|L-M|&lt;2\varepsilon=|L-M|\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="prp-convergent-bounded" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3 (Boundedness of Convergent Sequences)</strong></span> If <span class="math inline">\((x_n)\)</span> converges in <span class="math inline">\(\mathbb R\)</span>, there is a <span class="math inline">\(B\ge0\)</span> such that <span class="math inline">\(|x_n|\le B\)</span> for every <span class="math inline">\(n\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(x_n\to L\)</span>. With <span class="math inline">\(\varepsilon=1\)</span>, choose <span class="math inline">\(N\ge2\)</span> such that <span class="math inline">\(|x_n-L|&lt;1\)</span> for all <span class="math inline">\(n\ge N\)</span>. Then <span class="math inline">\(|x_n|\le |x_n-L|+|L|&lt;1+|L|\)</span> on this tail. Taking <span class="math display">\[
+B=\max\{|x_1|,\ldots,|x_{N-1}|,\,1+|L|\}
+\]</span> bounds all terms, including the finite initial segment.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-limit-algebra" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Algebra of Limits)</strong></span> If <span class="math inline">\(x_n\to x\)</span> and <span class="math inline">\(y_n\to y\)</span>, then <span class="math inline">\(x_n+y_n\to x+y\)</span>, <span class="math inline">\(cx_n\to cx\)</span> for <span class="math inline">\(c\in\mathbb R\)</span>, and <span class="math inline">\(x_ny_n\to xy\)</span>. If <span class="math inline">\(y\ne0\)</span>, then <span class="math inline">\(y_n\ne0\)</span> eventually, and the quotients on that tail converge to <span class="math inline">\(x/y\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For addition, bound the error by <span class="math inline">\(|x_n-x|+|y_n-y|\)</span>. Scalar multiplication scales the error by <span class="math inline">\(|c|\)</span>. For products, let <span class="math inline">\(B\)</span> bound <span class="math inline">\(|x_n|\)</span> and use <span class="math display">\[
+|x_ny_n-xy|\le B|y_n-y|+|y||x_n-x|.
+\]</span> If <span class="math inline">\(y\ne0\)</span>, eventually <span class="math inline">\(|y_n-y|&lt;|y|/2\)</span>, so <span class="math inline">\(|y_n|&gt;|y|/2\)</span>. Then <span class="math inline">\(|1/y_n-1/y|\le 2|y_n-y|/|y|^2\)</span>, and the product rule gives the quotient.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="prp-continuity-sequence" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4 (Continuity and Limits of Sequences)</strong></span> Let <span class="math inline">\(D\subseteq\mathbb R\)</span> and let <span class="math inline">\(f:D\to\mathbb R\)</span> be continuous at <span class="math inline">\(x\in D\)</span>. If <span class="math inline">\(x_n\in D\)</span> and <span class="math inline">\(x_n\to x\)</span>, then <span class="math inline">\(f(x_n)\to f(x)\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Given <span class="math inline">\(\varepsilon&gt;0\)</span>, continuity provides a <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math inline">\(|f(t)-f(x)|&lt;\varepsilon\)</span> for all <span class="math inline">\(t\in D\)</span> with <span class="math inline">\(|t-x|&lt;\delta\)</span>. Eventually <span class="math inline">\(|x_n-x|&lt;\delta\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-order-limits" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Preservation of Inequalities under Limits)</strong></span> If <span class="math inline">\(x_n\to x\)</span>, <span class="math inline">\(y_n\to y\)</span>, and <span class="math inline">\(x_n\le y_n\)</span> eventually, then <span class="math inline">\(x\le y\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(x&gt;y\)</span>, use <span class="math inline">\(\varepsilon=(x-y)/2\)</span> in both definitions. Eventually <span class="math inline">\(x_n&gt;x-\varepsilon=y+\varepsilon&gt;y_n\)</span>, a contradiction.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-squeeze" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Squeeze Theorem)</strong></span> Suppose <span class="math inline">\(x_n\le z_n\le y_n\)</span> eventually and <span class="math inline">\(x_n,y_n\to L\)</span>. Then <span class="math inline">\(z_n\to L\)</span>, since eventually <span class="math inline">\(L-\varepsilon&lt;x_n\le z_n\le y_n&lt;L+\varepsilon\)</span> for each <span class="math inline">\(\varepsilon&gt;0\)</span>.</p>
+</div>
+<div id="exm-sequence-limit-calculation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Worked Examples: Computing Limits)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Since <span class="math inline">\(1/n\to0\)</span>, the limit rules give <span class="math display">\[
+\frac{n^2+3n}{4n^2+3n-2}=\frac{1+3/n}{4+3/n-2/n^2}\longrightarrow\frac14.
+\]</span></li>
+<li>Since <span class="math inline">\(-1/n\le\sin(n)/n\le1/n\)</span>, the squeeze theorem gives <span class="math inline">\(\sin(n)/n\to0\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>有界只说明各项待在某个固定区间里。下一步要区分的是：尾部是否整个进了一个小邻域，还是只会一次次回到那里？</p>
+</section>
+<section id="limit-points-and-subsequences" class="level3">
+<h3 class="anchored" data-anchor-id="limit-points-and-subsequences">1.3 Limit Points and Subsequences</h3>
+<p>对一个收敛的序列，我们不难发现，在包含其极限的任意小开区间内，都要<strong>包含</strong>一个完整的尾部。如果任意小的开区间只要求和<strong>每一个</strong>尾部相交，会得到什么？例如 <span class="math inline">\((-1)^n\)</span> 的尾部总会再次碰到 <span class="math inline">\(-1\)</span> 和 <span class="math inline">\(1\)</span>。无论从第几项开始看，这两个位置都还在，然而这个序列并不收敛。因此对于一个不收敛的序列，若我们可以提取出拥有极限的子列，并且我们想要保留这个信息，我们可以考虑定义：</p>
+<div id="def-sequence-limit-point" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Limit Point of a Sequence)</strong></span> A number <span class="math inline">\(a\in\mathbb R\)</span> is a <strong>limit point</strong> of <span class="math inline">\((x_n)\)</span> if <span class="math display">\[
+\forall\varepsilon&gt;0\;\forall N\in\mathbb N\;\exists n\ge N:\quad |x_n-a|&lt;\varepsilon.
+\]</span></p>
+</div>
+<div id="thm-limit-point-subsequence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Equivalent Characterisations of a Sequence Limit Point)</strong></span> Let <span class="math inline">\((x_n)\)</span> be a real sequence with tail sets <span class="math inline">\(T_N=\{x_n:n\ge N\}\)</span>, and let <span class="math inline">\(a\in\mathbb R\)</span>. The following are equivalent.</p>
+<ol type="1">
+<li><strong>Quantifiers.</strong> For every <span class="math inline">\(\varepsilon&gt;0\)</span> and every <span class="math inline">\(N\in\mathbb N\)</span>, there exists <span class="math inline">\(n\ge N\)</span> such that <span class="math inline">\(|x_n-a|&lt;\varepsilon\)</span>.</li>
+<li><strong>Subsequence.</strong> There exists a subsequence <span class="math inline">\((x_{n_k})\)</span> such that <span class="math inline">\(x_{n_k}\to a\)</span>.</li>
+<li><strong>Open intervals.</strong> For every open interval <span class="math inline">\(I\)</span> containing <span class="math inline">\(a\)</span>, the set <span class="math inline">\(\{n\in\mathbb N:x_n\in I\}\)</span> is infinite.</li>
+<li><strong>Tail intersections.</strong> For every open interval <span class="math inline">\(I\)</span> containing <span class="math inline">\(a\)</span> and every <span class="math inline">\(N\in\mathbb N\)</span>, we have <span class="math inline">\(I\cap T_N\ne\varnothing\)</span>.</li>
+</ol>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((1)\Rightarrow(2)\)</span>. Set <span class="math inline">\(n_0=0\)</span>. At step <span class="math inline">\(k\)</span>, apply (1) with <span class="math inline">\(\varepsilon=1/k\)</span> and <span class="math inline">\(N=n_{k-1}+1\)</span> to choose <span class="math inline">\(n_k&gt;n_{k-1}\)</span> with <span class="math inline">\(|x_{n_k}-a|&lt;1/k\)</span>. Then <span class="math inline">\(x_{n_k}\to a\)</span>.</p>
+<p><span class="math inline">\((2)\Rightarrow(3)\)</span>. An open interval <span class="math inline">\(I\)</span> containing <span class="math inline">\(a\)</span> contains some <span class="math inline">\((a-\varepsilon,a+\varepsilon)\)</span>. All sufficiently late terms of the subsequence lie in this smaller interval, and their original indices <span class="math inline">\(n_k\)</span> are distinct. Hence <span class="math inline">\(x_n\in I\)</span> for infinitely many indices <span class="math inline">\(n\)</span>.</p>
+<p><span class="math inline">\((3)\Rightarrow(4)\)</span>. Let <span class="math inline">\(I\)</span> be an open interval containing <span class="math inline">\(a\)</span> and fix <span class="math inline">\(N\)</span>. Only finitely many indices are less than <span class="math inline">\(N\)</span>, so among the infinitely many indices with <span class="math inline">\(x_n\in I\)</span> there is one with <span class="math inline">\(n\ge N\)</span>. Thus <span class="math inline">\(I\cap T_N\ne\varnothing\)</span>.</p>
+<p><span class="math inline">\((4)\Rightarrow(1)\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span> and <span class="math inline">\(N\in\mathbb N\)</span>, take <span class="math inline">\(I=(a-\varepsilon,a+\varepsilon)\)</span>. A point of <span class="math inline">\(I\cap T_N\)</span> is a term <span class="math inline">\(x_n\)</span> with <span class="math inline">\(n\ge N\)</span> and <span class="math inline">\(|x_n-a|&lt;\varepsilon\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>注意这里的量词和极限定义的区别，这里说的是无论给定多小的误差 <span class="math inline">\(\varepsilon\)</span> ，无论从序列的哪一项开始，都能找到一项与 <span class="math inline">\(a\)</span> 的距离小于 <span class="math inline">\(\varepsilon\)</span>。</p>
+<p>找极限点时，可以先看序列的形式。碰到反复出现的值就数指标，能按奇偶分开就选子列，尾部容易描述时就直接看它与开区间是否相交。</p>
+<div id="exm-sequence-limit-points" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Examples of Limit Points)</strong></span> &nbsp;</p>
+<ol type="1">
+<li><p><strong>Open intervals for <span class="math inline">\(x_n=(-1)^n\)</span>.</strong> Every open interval containing <span class="math inline">\(1\)</span> contains all the even-indexed terms. Every open interval containing <span class="math inline">\(-1\)</span> contains all the odd-indexed terms. For any other <span class="math inline">\(a\)</span>, choose an open interval about <span class="math inline">\(a\)</span> that avoids both values. The limit points are exactly <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>.</p></li>
+<li><p><strong>Subsequences for <span class="math inline">\(x_n=(-1)^n+1/n\)</span>.</strong> The even-indexed terms converge to <span class="math inline">\(1\)</span> and the odd-indexed terms converge to <span class="math inline">\(-1\)</span>. If a subsequence converges to <span class="math inline">\(a\)</span>, it has infinitely many indices of at least one parity. The further subsequence of those indices still converges to <span class="math inline">\(a\)</span> and also converges to <span class="math inline">\(1\)</span> or <span class="math inline">\(-1\)</span> according to its parity. Thus the limit points are exactly <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>.</p></li>
+<li><p><strong>Tail intersections for <span class="math inline">\(x_n=1/n\)</span>.</strong> Every open interval containing <span class="math inline">\(0\)</span> meets every <span class="math inline">\(T_N\)</span>, because arbitrarily late terms are arbitrarily close to <span class="math inline">\(0\)</span>. If <span class="math inline">\(a\ne0\)</span>, choose <span class="math inline">\(N\)</span> with <span class="math inline">\(1/N&lt;|a|/2\)</span>. Then <span class="math inline">\(T_N\subseteq(0,1/N]\)</span>, so the interval of radius <span class="math inline">\(|a|/2\)</span> about <span class="math inline">\(a\)</span> misses <span class="math inline">\(T_N\)</span>. Hence <span class="math inline">\(0\)</span> is the only limit point.</p></li>
+<li><p><strong>Quantifiers for <span class="math inline">\(x_n=n\)</span>.</strong> Fix any <span class="math inline">\(a\in\mathbb R\)</span> and take <span class="math inline">\(\varepsilon=1\)</span>. Choose <span class="math inline">\(N&gt;a+1\)</span>. Then <span class="math inline">\(|x_n-a|&gt;1\)</span> for all <span class="math inline">\(n\ge N\)</span>. Thus the sequence has no real limit points.</p></li>
+<li><p><strong>Open intervals for a sequence with an interval of limit points.</strong> Concatenate the finite lists <span class="math inline">\((0,1/m,2/m,\ldots,1)\)</span> for <span class="math inline">\(m=1,2,\ldots\)</span>. For each <span class="math inline">\(a\in[0,1]\)</span>, list <span class="math inline">\(m\)</span> contains a point at distance at most <span class="math inline">\(1/m\)</span> from <span class="math inline">\(a\)</span>. Every open interval containing <span class="math inline">\(a\)</span> therefore contains a term from every sufficiently late list, giving infinitely many indices. Every <span class="math inline">\(a\notin[0,1]\)</span> has an open interval disjoint from <span class="math inline">\([0,1]\)</span>. The set of limit points is exactly <span class="math inline">\([0,1]\)</span>.</p></li>
+</ol>
+</div>
+<div id="prp-convergent-sequence-limit-point" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5 (Limit Points of a Convergent Sequence)</strong></span> If <span class="math inline">\(x_n\to L\)</span>, then <span class="math inline">\(L\)</span> is its only limit point. The interval of radius <span class="math inline">\(\varepsilon=|a-L|/2\)</span> about any other point <span class="math inline">\(a\)</span> misses the tail lying within <span class="math inline">\(\varepsilon\)</span> of <span class="math inline">\(L\)</span>.</p>
+</div>
+<div id="box-eventually-infinitely-often" class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Eventually versus Infinitely Often
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A property <span class="math inline">\(P(n)\)</span> holds <strong>eventually</strong> if <span class="math inline">\(\exists N\,\forall n\ge N:\ P(n)\)</span>. It holds <strong>infinitely often</strong> if <span class="math inline">\(\forall N\,\exists n\ge N:\ P(n)\)</span>.</p>
+</div>
+</div>
+<section id="accumulation-points-of-sets" class="level4">
+<h4 class="anchored" data-anchor-id="accumulation-points-of-sets">Accumulation Points of Sets</h4>
+<p>同一个值可以在序列中出现无穷多次。若只保留序列取到的实数，所有重复出现的值在集合里都只算一个点。对集合，我们要问 <span class="math inline">\(a\)</span> 附近是否总有别的点。</p>
+<div id="def-set-accumulation-point" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Accumulation Point of a Set)</strong></span> Let <span class="math inline">\(A\subseteq\mathbb R\)</span>. A point <span class="math inline">\(a\in\mathbb R\)</span> is an <strong>accumulation point</strong> of <span class="math inline">\(A\)</span> if for every <span class="math inline">\(\varepsilon&gt;0\)</span> there is a point <span class="math inline">\(b\in A\)</span> such that <span class="math inline">\(0&lt;|b-a|&lt;\varepsilon\)</span>.</p>
+</div>
+<div id="thm-set-accumulation-characterisation" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Equivalent Characterisations of a Set Accumulation Point)</strong></span> Let <span class="math inline">\(A\subseteq\mathbb R\)</span> and <span class="math inline">\(a\in\mathbb R\)</span>. The following are equivalent.</p>
+<ol type="1">
+<li><span class="math inline">\(a\)</span> is an accumulation point of <span class="math inline">\(A\)</span>.</li>
+<li>Every open interval containing <span class="math inline">\(a\)</span> contains infinitely many distinct points of <span class="math inline">\(A\setminus\{a\}\)</span>.</li>
+<li>There exists a sequence of pairwise distinct points in <span class="math inline">\(A\setminus\{a\}\)</span> that converges to <span class="math inline">\(a\)</span>.</li>
+</ol>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((1)\Rightarrow(2)\)</span>. Let <span class="math inline">\(I\)</span> be an open interval containing <span class="math inline">\(a\)</span>. If <span class="math inline">\(I\)</span> contained only finitely many points of <span class="math inline">\(A\setminus\{a\}\)</span>, we could shrink an interval about <span class="math inline">\(a\)</span> inside <span class="math inline">\(I\)</span> until it excluded all of them. This would contradict (1).</p>
+<p><span class="math inline">\((2)\Rightarrow(3)\)</span>. At step <span class="math inline">\(k\)</span>, choose a point of <span class="math inline">\(A\setminus\{a\}\)</span> within distance <span class="math inline">\(1/k\)</span> of <span class="math inline">\(a\)</span>, excluding the finitely many points already chosen. The resulting sequence converges to <span class="math inline">\(a\)</span>.</p>
+<p><span class="math inline">\((3)\Rightarrow(1)\)</span>. Every interval of radius <span class="math inline">\(\varepsilon&gt;0\)</span> centred at <span class="math inline">\(a\)</span> contains all sufficiently late terms of this sequence, and each term is in <span class="math inline">\(A\setminus\{a\}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>回到原序列。对 <span class="math inline">\(A=\{x_n:n\in\mathbb N\}\)</span>，若 <span class="math inline">\(a\)</span> 附近有无穷多个不同的取值，就一定有无穷多个指标落在附近。序列还可以通过另一种方式反复到达 <span class="math inline">\(a\)</span>，即有无穷多个指标的项恰好等于 <span class="math inline">\(a\)</span>。</p>
+<div id="prp-sequence-and-set-limit-points" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6 (Sequence Limit Points and Accumulation Points of Its Range)</strong></span> Let <span class="math inline">\(A=\{x_n:n\in\mathbb N\}\)</span>. A real number <span class="math inline">\(a\)</span> is a limit point of <span class="math inline">\((x_n)\)</span> if and only if <span class="math inline">\(a\)</span> is an accumulation point of <span class="math inline">\(A\)</span> or <span class="math inline">\(x_n=a\)</span> for infinitely many indices <span class="math inline">\(n\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(a\)</span> is an accumulation point of <span class="math inline">\(A\)</span>, each open interval containing <span class="math inline">\(a\)</span> contains infinitely many distinct values of the sequence, hence terms at infinitely many indices. If <span class="math inline">\(x_n=a\)</span> infinitely often, every such interval also contains terms at infinitely many indices. In either case, <span class="math inline">\(a\)</span> is a sequence limit point.</p>
+<p>Conversely, let <span class="math inline">\(a\)</span> be a sequence limit point. If <span class="math inline">\(a\)</span> is not an accumulation point of <span class="math inline">\(A\)</span>, there is an open interval <span class="math inline">\(I\)</span> about <span class="math inline">\(a\)</span> with <span class="math inline">\(I\cap(A\setminus\{a\})=\varnothing\)</span>. Infinitely many indices satisfy <span class="math inline">\(x_n\in I\)</span>, and for each of them <span class="math inline">\(x_n=a\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exm-constant-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Counterexample: The Constant Sequence)</strong></span> The constant sequence <span class="math inline">\(x_n=c\)</span> has limit point <span class="math inline">\(c\)</span>. The singleton <span class="math inline">\(\{c\}\)</span> has no accumulation point.</p>
+</div>
+<p>后面讨论 <span class="math inline">\(\mathbb R^d\)</span> 中的度量和拓扑时，我们会再回到序列极限点和集合聚点这两个概念。</p>
+<p>子列让我们选出一个反复出现的位置。接下来把目光放回整个尾部：这些位置最靠上和最靠下能到哪里？</p>
+</section>
+</section>
+<section id="upper-and-lower-limits" class="level3">
+<h3 class="anchored" data-anchor-id="upper-and-lower-limits">1.4 Upper and Lower Limits</h3>
+<p>在 1.3，我们通过子列找到了序列反复回到的位置。现在固定起始指标 <span class="math inline">\(N\)</span>，看整个尾部 <span class="math inline">\(T_N\)</span> 能到多高、能到多低。给每个尾部各取一个上确界和一个下确界，再观察它们如何随 <span class="math inline">\(N\)</span> 变化。</p>
+<div id="recall-order-tools" class="recall">
+<div class="recall-title">
+<p>Recall — Bounds and Monotone Sequences</p>
+</div>
+<p>A nonempty set bounded above has a supremum in <span class="math inline">\(\mathbb R\)</span>. With the analogous infimum property, this gives</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((b_n)\)</span> is nondecreasing and bounded above</td>
+<td style="text-align: left;"><span class="math inline">\(b_n\to\sup_n b_n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((b_n)\)</span> is nonincreasing and bounded below</td>
+<td style="text-align: left;"><span class="math inline">\(b_n\to\inf_n b_n\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>In <span class="math inline">\(\overline{\mathbb R}\)</span>, an unbounded upper or lower envelope can take the value <span class="math inline">\(+\infty\)</span> or <span class="math inline">\(-\infty\)</span>, respectively.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Statements and details
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="def-bounds" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Upper and Lower Bounds)</strong></span> An <strong>upper bound</strong> of <span class="math inline">\(A\subseteq\mathbb R\)</span> is a number <span class="math inline">\(u\)</span> with <span class="math inline">\(a\le u\)</span> for all <span class="math inline">\(a\in A\)</span>. A <strong>lower bound</strong> is a number <span class="math inline">\(\ell\)</span> with <span class="math inline">\(\ell\le a\)</span> for all <span class="math inline">\(a\in A\)</span>.</p>
+</div>
+<div id="def-sup-inf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Supremum and Infimum)</strong></span> The <strong>supremum</strong> <span class="math inline">\(\sup A\)</span> is the least upper bound. The <strong>infimum</strong> <span class="math inline">\(\inf A\)</span> is the greatest lower bound. If a supremum belongs to <span class="math inline">\(A\)</span>, it is the maximum. For example, <span class="math inline">\(\sup(0,1)=1\)</span>, and <span class="math inline">\((0,1)\)</span> has no maximum.</p>
+</div>
+<div id="thm-supremum-property" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Least Upper Bound Property of the Real Numbers)</strong></span> Every nonempty set of real numbers bounded above has a real supremum. Applying the property to <span class="math inline">\(-A\)</span> gives the corresponding infimum property for sets bounded below.</p>
+</div>
+<div id="thm-monotone-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Monotone Convergence Theorem for Real Sequences)</strong></span> Every nondecreasing sequence bounded above converges to its supremum. Every nonincreasing sequence bounded below converges to its infimum.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In the first case let <span class="math inline">\(s=\sup_n x_n\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, some <span class="math inline">\(x_N\)</span> exceeds <span class="math inline">\(s-\varepsilon\)</span>, which is too small to be an upper bound. Then <span class="math inline">\(s-\varepsilon&lt;x_N\le x_n\le s\)</span> for <span class="math inline">\(n\ge N\)</span>. Apply this argument to <span class="math inline">\((-x_n)\)</span> for the second case.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="box-extended-reals" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Convention: Extended Real Numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use <span class="math inline">\(\overline{\mathbb R}=\mathbb R\cup\{-\infty,+\infty\}\)</span>, with <span class="math inline">\(-\infty&lt;x&lt;+\infty\)</span> for every real <span class="math inline">\(x\)</span>. A nonempty set unbounded above has supremum <span class="math inline">\(+\infty\)</span>. A nonempty set unbounded below has infimum <span class="math inline">\(-\infty\)</span>.</p>
+</div>
+</div>
+<div id="def-divergence-infinity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Divergence to Positive and Negative Infinity)</strong></span> We write <span class="math inline">\(x_n\to+\infty\)</span> if for each <span class="math inline">\(K\in\mathbb R\)</span> there is an <span class="math inline">\(N\)</span> such that <span class="math inline">\(x_n&gt;K\)</span> for every <span class="math inline">\(n\ge N\)</span>. For <span class="math inline">\(x_n\to-\infty\)</span>, require <span class="math inline">\(x_n&lt;K\)</span> for every <span class="math inline">\(n\ge N\)</span> instead.</p>
+</div>
+<div id="prp-reciprocal-limit" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7 (Reciprocal Characterisation of Infinite Limits)</strong></span> If <span class="math inline">\(x_n&gt;0\)</span> for every <span class="math inline">\(n\)</span>, then <span class="math inline">\(x_n\to0\)</span> if and only if <span class="math inline">\(1/x_n\to+\infty\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(K&gt;0\)</span>, the inequality <span class="math inline">\(1/x_n&gt;K\)</span> is equivalent to <span class="math inline">\(0&lt;x_n&lt;1/K\)</span>. As <span class="math inline">\(K\)</span> ranges over all positive numbers, <span class="math inline">\(1/K\)</span> ranges over all positive error tolerances. Nonpositive thresholds impose no further condition.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>上图高亮样本中从第 <span class="math inline">\(N\)</span> 项起的项。下图把这些样本值标在实数轴上，并给出无限尾部 <span class="math inline">\(T_N\)</span> 的上确界和下确界。把 <span class="math inline">\(N\)</span> 从 <span class="math inline">\(7\)</span> 移到 <span class="math inline">\(8\)</span>，接着移到 <span class="math inline">\(9\)</span>。对 <span class="math inline">\(x_n=(-1)^n/n\)</span>，第一次去掉的是负项，下确界升高。第二次去掉的是正项，上确界降低。</p>
+<div id="tail-envelope-explorer" data-tail-explorer="true" data-sequence="alternatingReciprocal" data-start="7" data-highlight-supremum="true">
+<p>The Tail Truncation Explorer requires JavaScript.</p>
+</div>
+<p>每个 <span class="math inline">\(N\)</span> 都给出一对数。把各个尾部的上确界按 <span class="math inline">\(N\)</span> 排起来，就得到序列 <span class="math inline">\((u_N)\)</span>。同样，把下确界排起来就得到 <span class="math inline">\((\ell_N)\)</span>。</p>
+<div id="def-tail-envelopes" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Upper and Lower Tail Envelopes)</strong></span> The <strong>upper and lower tail envelopes</strong> of <span class="math inline">\((x_n)\)</span> are the sequences <span class="math inline">\((u_N)\)</span> and <span class="math inline">\((\ell_N)\)</span> in <span class="math inline">\(\overline{\mathbb R}\)</span> defined for each <span class="math inline">\(N\ge1\)</span> by <span class="math display">\[
+u_N=\sup T_N=\sup_{n\ge N}x_n,\qquad
+\ell_N=\inf T_N=\inf_{n\ge N}x_n.
+\]</span></p>
+</div>
+<div id="prp-monotone-envelopes" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8 (Monotonicity of Tail Envelopes)</strong></span> Since <span class="math inline">\(T_{N+1}\subseteq T_N\)</span>, we have <span class="math inline">\(u_{N+1}\le u_N\)</span> and <span class="math inline">\(\ell_N\le\ell_{N+1}\)</span>. Also, <span class="math inline">\(\ell_N\le x_n\le u_N\)</span> for every <span class="math inline">\(n\ge N\)</span>.</p>
+</div>
+<p>若原序列有界，两条界线也都有界。于是 <a href="#thm-monotone-convergence" class="quarto-xref">Theorem&nbsp;8</a> 告诉我们，上面的线下降到它的下确界，下面的线上升到它的上确界。</p>
+<div id="def-limsup-liminf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Limit Superior and Limit Inferior)</strong></span> The <strong>limit superior</strong> and <strong>limit inferior</strong> are <span class="math display">\[
+\limsup_{n\to\infty}x_n=\inf_N u_N,\qquad
+\liminf_{n\to\infty}x_n=\sup_N \ell_N.
+\]</span> The lower limit is at most the upper limit, since <span class="math inline">\(\ell_M\le x_{\max(M,N)}\le u_N\)</span> for every <span class="math inline">\(M,N\)</span>.</p>
+</div>
+<div id="prp-envelope-inf-sup" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 9 (Infimum and Supremum Characterisations of limsup and liminf)</strong></span> If <span class="math inline">\((x_n)\)</span> is bounded, monotone convergence gives <span class="math inline">\(u_N\to\inf_N u_N\)</span> and <span class="math inline">\(\ell_N\to\sup_N\ell_N\)</span> in <span class="math inline">\(\mathbb R\)</span>. For arbitrary sequences these identities hold with limits in <span class="math inline">\(\overline{\mathbb R}\)</span>, using monotonicity and the definitions of infinite limits.</p>
+</div>
+<div id="exm-limsup-liminf" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Worked Examples: Upper and Lower Limits)</strong></span> For <span class="math inline">\(x_n=(-1)^n\)</span>, each tail contains both signs, so <span class="math inline">\(u_N=1\)</span> and <span class="math inline">\(\ell_N=-1\)</span>. For <span class="math inline">\(x_n=1/n\)</span>, we have <span class="math inline">\(u_N=1/N\)</span> and <span class="math inline">\(\ell_N=0\)</span>. The lower envelope never equals a term of the sequence.</p>
+</div>
+<p>每个尾部里都能找到靠近其上确界的项。不断往后找，并缩小允许的误差，就能选出一条趋向上极限的子列。下极限也可以这样取到。</p>
+<div id="prp-extremal-limit-points" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 10 (Upper and Lower Limits as Extremal Limit Points of Bounded Sequences)</strong></span> For a bounded sequence, <span class="math inline">\(\limsup x_n\)</span> and <span class="math inline">\(\liminf x_n\)</span> are its largest and smallest limit points, respectively.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Every subsequential limit belongs to <span class="math inline">\([\ell_N,u_N]\)</span> for all <span class="math inline">\(N\)</span>. To reach the upper endpoint, set <span class="math inline">\(n_0=0\)</span> and choose <span class="math inline">\(n_k&gt;n_{k-1}\)</span> with <span class="math display">\[
+u_{n_{k-1}+1}-1/k&lt;x_{n_k}\le u_{n_{k-1}+1}.
+\]</span> Both bounds tend to <span class="math inline">\(\limsup x_n\)</span>. Apply the same argument to <span class="math inline">\((-x_n)\)</span> for the lower endpoint.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-limsup-liminf-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (Convergence Criterion via limsup and liminf)</strong></span> A sequence converges to <span class="math inline">\(L\in\mathbb R\)</span> if and only if <span class="math inline">\(\liminf x_n=\limsup x_n=L\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Suppose both limits equal <span class="math inline">\(L\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, the definitions of infimum and supremum give indices <span class="math inline">\(N_1,N_2\)</span> such that <span class="math inline">\(u_{N_1}&lt;L+\varepsilon\)</span> and <span class="math inline">\(\ell_{N_2}&gt;L-\varepsilon\)</span>. For <span class="math inline">\(N=\max\{N_1,N_2\}\)</span> and every <span class="math inline">\(n\ge N\)</span>, monotonicity of the envelopes yields <span class="math display">\[
+L-\varepsilon&lt;\ell_{N_2}\le\ell_N\le x_n\le u_N\le u_{N_1}&lt;L+\varepsilon.
+\]</span> Thus <span class="math inline">\(x_n\to L\)</span>. Conversely, if <span class="math inline">\(x_n\to L\)</span>, then for every <span class="math inline">\(\varepsilon&gt;0\)</span> some <span class="math inline">\(N\)</span> satisfies <span class="math inline">\(L-\varepsilon&lt;x_n&lt;L+\varepsilon\)</span> for all <span class="math inline">\(n\ge N\)</span>. Hence <span class="math inline">\(L-\varepsilon\le\ell_N\le\liminf x_n\le\limsup x_n\le u_N\le L+\varepsilon\)</span>. Letting <span class="math inline">\(\varepsilon\downarrow0\)</span> proves the claim.</p>
+</div>
+</div>
+</div>
+</div>
+<section id="eventual-behaviour" class="level4">
+<h4 class="anchored" data-anchor-id="eventual-behaviour">Eventual Behaviour</h4>
+<p>前面我们用“最终”描述一条性质从某个指标开始一直成立。现在回到尾部上确界：如果一条水平线位于上极限之上，那么足够靠后的尾部上确界会落到这条线之下，整个尾部也随之落在下面。下极限给出对称的描述。</p>
+<div id="prp-asymptotic-bounds" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 11 (Eventual Bounds from limsup and liminf)</strong></span> If <span class="math inline">\(b&gt;\limsup x_n\)</span>, then <span class="math inline">\(x_n&lt;b\)</span> eventually. If <span class="math inline">\(a&lt;\liminf x_n\)</span>, then <span class="math inline">\(x_n&gt;a\)</span> eventually.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The definition of infimum gives some <span class="math inline">\(N\)</span> with <span class="math inline">\(u_N&lt;b\)</span>. Thus <span class="math inline">\(x_n\le u_N&lt;b\)</span> for all <span class="math inline">\(n\ge N\)</span>. Similarly, some <span class="math inline">\(M\)</span> satisfies <span class="math inline">\(\ell_M&gt;a\)</span>, so <span class="math inline">\(x_n\ge\ell_M&gt;a\)</span> for all <span class="math inline">\(n\ge M\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>不过，仅凭最终落在 <span class="math inline">\(L+\varepsilon\)</span> 以下，还不能确定上极限就是 <span class="math inline">\(L\)</span>。序列也可能最终落在一条更低的水平线以下。要排除这种情况，还需要序列不断回到 <span class="math inline">\(L-\varepsilon\)</span> 以上。</p>
+<div id="prp-finite-extremal-characterisation" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 12 (Characterisation of Finite Upper and Lower Limits)</strong></span> For <span class="math inline">\(L\in\mathbb R\)</span>, we have <span class="math inline">\(\limsup x_n=L\)</span> if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<ol type="1">
+<li><span class="math inline">\(x_n&lt;L+\varepsilon\)</span> eventually;</li>
+<li><span class="math inline">\(x_n&gt;L-\varepsilon\)</span> infinitely often.</li>
+</ol>
+<p>Similarly, <span class="math inline">\(\liminf x_n=L\)</span> if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math inline">\(x_n&gt;L-\varepsilon\)</span> eventually and <span class="math inline">\(x_n&lt;L+\varepsilon\)</span> infinitely often.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(\limsup x_n=L\)</span>, the first condition follows from <a href="#prp-asymptotic-bounds" class="quarto-xref">Proposition&nbsp;11</a>. For every <span class="math inline">\(N\)</span>, <span class="math inline">\(u_N\ge L&gt;L-\varepsilon\)</span>, so some <span class="math inline">\(n\ge N\)</span> has <span class="math inline">\(x_n&gt;L-\varepsilon\)</span>.</p>
+<p>Conversely, the first condition gives <span class="math inline">\(u_N\le L+\varepsilon\)</span> for some <span class="math inline">\(N\)</span>, hence <span class="math inline">\(\limsup x_n\le L+\varepsilon\)</span>. The second gives <span class="math inline">\(u_N\ge L-\varepsilon\)</span> for every <span class="math inline">\(N\)</span>, hence <span class="math inline">\(\limsup x_n\ge L-\varepsilon\)</span>. As <span class="math inline">\(\varepsilon&gt;0\)</span> is arbitrary, <span class="math inline">\(\limsup x_n=L\)</span>. Applying this result to <span class="math inline">\((-x_n)\)</span> gives the lower limit characterisation.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-bolzanoweierstrass-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-bolzanoweierstrass-theorem">1.5 The Bolzano–Weierstrass Theorem</h3>
+<p>两条尾部界线即使没有合拢，我们仍然能沿着其中一条选出收敛子列。全列有界保证上极限是个实数，上一节的抽取则保证它确实是某条子列的极限。这就给出了 Bolzano–Weierstrass 定理。</p>
+<div id="thm-bolzano-weierstrass" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 10 (Bolzano–Weierstrass Theorem in ℝ)</strong></span> Every bounded sequence of real numbers has a convergent subsequence.</p>
+<p>Equivalently, every bounded sequence of real numbers has at least one limit point in <span class="math inline">\(\mathbb R\)</span>. The equivalence follows from <a href="#thm-limit-point-subsequence" class="quarto-xref">Theorem&nbsp;5</a>: a real number is a limit point exactly when some subsequence converges to it.</p>
+</div>
+<div id="fig-bw-proof-strategies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bw-proof-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="components/bw-proof-strategies.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bw-proof-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Bolzano–Weierstrass 的三种子列选取方式
+</figcaption>
+</figure>
+</div>
+<div id="box-bolzano-weierstrass-proof" class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof via the Limit Superior
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(L=\limsup_{n\to\infty}x_n\)</span>. Boundedness ensures that <span class="math inline">\(L\in\mathbb R\)</span>. By <a href="#prp-extremal-limit-points" class="quarto-xref">Proposition&nbsp;10</a>, <span class="math inline">\(L\)</span> is a limit point of <span class="math inline">\((x_n)\)</span>. By <a href="#thm-limit-point-subsequence" class="quarto-xref">Theorem&nbsp;5</a>, there is a subsequence converging to <span class="math inline">\(L\)</span>.</p>
+</div>
+</div>
+</div>
+<div id="box-bw-nested-intervals" class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof via Nested Intervals
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Choose a closed bounded interval <span class="math inline">\(I_0=[a_0,b_0]\)</span> containing every term. Bisect <span class="math inline">\(I_0\)</span> and choose a closed half <span class="math inline">\(I_1\)</span> containing <span class="math inline">\(x_n\)</span> for infinitely many indices <span class="math inline">\(n\)</span>. Repeat this step within each chosen interval. At least one half always contains terms at infinitely many indices, since the two halves cover the parent interval.</p>
+<p>Write <span class="math inline">\(I_k=[a_k,b_k]\)</span>. For each <span class="math inline">\(k\ge1\)</span>, choose <span class="math inline">\(n_k&gt;n_{k-1}\)</span> with <span class="math inline">\(x_{n_k}\in I_k\)</span>, starting with <span class="math inline">\(n_0=0\)</span>. By the least upper bound property, <span class="math inline">\(L=\sup_{k\ge0}a_k\)</span> exists. The nesting gives <span class="math inline">\(a_j\le b_k\)</span> for every <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span>, so <span class="math inline">\(a_k\le L\le b_k\)</span> for every <span class="math inline">\(k\)</span>. Hence <span class="math display">\[
+|x_{n_k}-L|\le b_k-a_k=2^{-k}(b_0-a_0)\longrightarrow0.
+\]</span></p>
+</div>
+</div>
+</div>
+<div id="box-bw-hills" class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof via Hills
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Call <span class="math inline">\(n\)</span> a <em>hill</em> if <span class="math inline">\(x_n\ge x_m\)</span> for every <span class="math inline">\(m&gt;n\)</span>. If there are infinitely many hills, list their indices in increasing order <span class="math inline">\(n_1&lt;n_2&lt;\cdots\)</span>. Each hill is at least as high as every later term, so <span class="math inline">\(x_{n_k}\ge x_{n_{k+1}}\)</span>.</p>
+<p>If there are only finitely many hills, choose <span class="math inline">\(n_1\)</span> beyond all of them. Since <span class="math inline">\(n_k\)</span> is never a hill, there is always an <span class="math inline">\(n_{k+1}&gt;n_k\)</span> with <span class="math inline">\(x_{n_{k+1}}&gt;x_{n_k}\)</span>. This gives a strictly increasing subsequence.</p>
+<p>In both cases the subsequence is bounded and monotone, so it converges by <a href="#thm-monotone-convergence" class="quarto-xref">Theorem&nbsp;8</a>.</p>
+</div>
+</div>
+</div>
+<p>三种证明都在有界序列中选出一条收敛子列，选法各有侧重。上极限法先确定尾部上界趋向的位置，再向它靠近；区间套法逐步缩小含有无穷多项的范围；hills 法通过峰点的多少选出单调子列，再利用有界性得到收敛。</p>
+<div id="prp-unique-limit-point-bounded" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 13 (Convergence of Bounded Sequences with a Unique Limit Point)</strong></span> If a bounded sequence has exactly one limit point <span class="math inline">\(L\)</span>, then it converges to <span class="math inline">\(L\)</span>. Both extremal limit points must be <span class="math inline">\(L\)</span>, so the convergence criterion applies.</p>
+</div>
+<div id="exm-unique-limit-point-counterexample" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Counterexample: A Unique Limit Point without Convergence)</strong></span> Let <span class="math inline">\(x_{2k}=0\)</span> and <span class="math inline">\(x_{2k-1}=k\)</span>. The even terms give the limit point <span class="math inline">\(0\)</span>. Any sufficiently small bounded interval about <span class="math inline">\(a\ne0\)</span> excludes <span class="math inline">\(0\)</span> and contains only finitely many odd terms. Thus <span class="math inline">\(0\)</span> is the only real limit point, although the sequence is unbounded and divergent.</p>
+</div>
+<div id="box-subsequence-extraction" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The Technique of Subsequence Extraction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(x_n\)</span> fails to converge to <span class="math inline">\(L\)</span>, then for some <span class="math inline">\(\varepsilon&gt;0\)</span> there are infinitely many indices with <span class="math inline">\(|x_n-L|\ge\varepsilon\)</span>. If the sequence is bounded, take a convergent subsequence of those terms. Its limit is still at distance at least <span class="math inline">\(\varepsilon\)</span> from <span class="math inline">\(L\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="cauchy-sequences-and-completeness" class="level3">
+<h3 class="anchored" data-anchor-id="cauchy-sequences-and-completeness">1.6 Cauchy Sequences and Completeness</h3>
+<p>有界性让我们从序列中抽出一条收敛子列。要让其余各项也走向同一个极限，还需要知道它们和被选中的项相距多远。即使暂时不知道极限在哪儿，我们也可以先问：把起始指标往后移，尾部内任意两项的距离能不能都变小？</p>
+<div id="def-cauchy" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Cauchy Sequence)</strong></span> A real sequence <span class="math inline">\((x_n)\)</span> is <strong>Cauchy</strong> if <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists N\in\mathbb N\;\forall m,n\ge N:\quad |x_m-x_n|&lt;\varepsilon.
+\]</span></p>
+</div>
+<div id="box-cauchy-intuition" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cauchy Property as Tail Concentration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Both indices vary independently over the whole tail. To use the Cauchy condition, the same <span class="math inline">\(N\)</span> must work even when <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> are far apart.</p>
+</div>
+</div>
+<div id="def-diameter-real" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Diameter of a Subset of ℝ)</strong></span> The <strong>diameter</strong> of a nonempty <span class="math inline">\(A\subseteq\mathbb R\)</span> is <span class="math inline">\(\operatorname{diam}(A)=\sup\{|a-b|:a,b\in A\}\in[0,+\infty]\)</span>. For bounded <span class="math inline">\(A\)</span> it equals <span class="math inline">\(\sup A-\inf A\)</span>.</p>
+</div>
+<div id="prp-cauchy-diameter" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 14 (Diameter Characterisation of the Cauchy Property)</strong></span> The sequence is Cauchy exactly when <span class="math inline">\(\operatorname{diam}(T_N)\to0\)</span>. If all distances on a tail are smaller than <span class="math inline">\(\varepsilon/2\)</span>, their supremum is at most <span class="math inline">\(\varepsilon/2\)</span>. Conversely, the diameter bounds every pairwise distance on that tail.</p>
+</div>
+<p>对有界序列，尾部直径正好是 <span class="math inline">\(u_N-\ell_N\)</span>。1.4 里看的是两条界线各自走到哪里，这里只看两条线之间的距离能不能缩到零。</p>
+<div id="exm-cauchy" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Examples and Non-examples of Cauchy Sequences)</strong></span> For <span class="math inline">\(m,n\ge N\)</span>, <span class="math inline">\(|1/m-1/n|\le1/N\)</span>, so <span class="math inline">\((1/n)\)</span> is Cauchy. The sequence <span class="math inline">\((-1)^n\)</span> is not Cauchy because every tail contains two terms at distance <span class="math inline">\(2\)</span>.</p>
+</div>
+<p>如果尾部各项离同一个 <span class="math inline">\(L\)</span> 都不到 <span class="math inline">\(\varepsilon/2\)</span>，那么其中任意两项相距就不到 <span class="math inline">\(\varepsilon\)</span>。反过来，Cauchy 条件只给出两项之间的距离。我们需要先从中选出一条有极限的子列，再用这个距离估计把极限传给整个尾部。</p>
+<div id="prp-convergent-cauchy" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 15 (Every Convergent Sequence Is Cauchy)</strong></span> Every convergent real sequence is Cauchy. If <span class="math inline">\(x_n\to L\)</span>, then for sufficiently large <span class="math inline">\(m,n\)</span>, <span class="math display">\[
+|x_m-x_n|\le|x_m-L|+|x_n-L|&lt;\varepsilon/2+\varepsilon/2.
+\]</span></p>
+</div>
+<div id="lem-cauchy-bounded" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (Every Cauchy Sequence Is Bounded)</strong></span> Every Cauchy sequence is bounded. Take <span class="math inline">\(\varepsilon=1\)</span> and use the corresponding index <span class="math inline">\(N\)</span>. For <span class="math inline">\(n\ge N\)</span>, <span class="math inline">\(|x_n|\le|x_N|+|x_n-x_N|&lt;|x_N|+1\)</span>. Include the finitely many earlier terms in the bound.</p>
+</div>
+<div id="lem-cauchy-subsequence" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 2 (A Cauchy Sequence with a Convergent Subsequence Is Convergent)</strong></span> If <span class="math inline">\((x_n)\)</span> is Cauchy and some subsequence converges to <span class="math inline">\(L\)</span>, then <span class="math inline">\(x_n\to L\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Make all pairwise distances beyond <span class="math inline">\(N\)</span> smaller than <span class="math inline">\(\varepsilon/2\)</span>. Choose one subsequence term <span class="math inline">\(x_{n_k}\)</span> with <span class="math inline">\(n_k\ge N\)</span> and <span class="math inline">\(|x_{n_k}-L|&lt;\varepsilon/2\)</span>. For every <span class="math inline">\(n\ge N\)</span>, <span class="math display">\[
+|x_n-L|\le |x_n-x_{n_k}|+|x_{n_k}-L|&lt;\varepsilon.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-real-cauchy-completeness" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 11 (Cauchy Completeness of ℝ)</strong></span> Every Cauchy sequence of real numbers converges to a real number. It is bounded, so Bolzano–Weierstrass gives a convergent subsequence. The Cauchy subsequence lemma gives convergence of the whole sequence.</p>
+</div>
+<p>这里由 Bolzano–Weierstrass 提供极限存在的依据，再由尾部的 Cauchy 条件确定全列的极限。同样的距离估计放到实数的一个子集中依然成立，但得到的实数极限可能落在这个子集之外。</p>
+<div id="def-complete-subset" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (Completeness of a Subset of ℝ)</strong></span> A set <span class="math inline">\(A\subseteq\mathbb R\)</span> is <strong>complete</strong> in the usual distance <span class="math inline">\(|x-y|\)</span> if every Cauchy sequence with terms in <span class="math inline">\(A\)</span> converges to a point of <span class="math inline">\(A\)</span>.</p>
+</div>
+<div id="exm-complete-incomplete" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Examples of Complete and Incomplete Sets)</strong></span> The interval <span class="math inline">\([0,1]\)</span> is complete, since every Cauchy sequence in it has a real limit and passage to the limit preserves <span class="math inline">\(0\le x_n\le1\)</span>. The interval <span class="math inline">\((0,1)\)</span> is incomplete: <span class="math inline">\(1/(n+1)\)</span> is Cauchy and its unique real limit is <span class="math inline">\(0\)</span>.</p>
+</div>
+<div id="exm-rational-incomplete" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Counterexample: Incompleteness of ℚ)</strong></span> Let <span class="math inline">\(q_n=10^{-n}\lfloor10^n\sqrt2\rfloor\)</span>. These rational numbers satisfy <span class="math inline">\(0\le\sqrt2-q_n&lt;10^{-n}\)</span>. They form a Cauchy sequence whose real limit <span class="math inline">\(\sqrt2\)</span> does not belong to <span class="math inline">\(\mathbb Q\)</span>.</p>
+</div>
+<div id="box-ambient-space" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The Role of the Ambient Space
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For the inherited distance, the Cauchy condition on a sequence in <span class="math inline">\(A\)</span> is the same in <span class="math inline">\(A\)</span> and in <span class="math inline">\(\mathbb R\)</span>. Convergence in <span class="math inline">\(A\)</span> requires the limit to belong to <span class="math inline">\(A\)</span>.</p>
+</div>
+</div>
+<div id="box-completeness-dependency" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof Dependency: From the Least Upper Bound Property to Cauchy Completeness
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The least upper bound property yields monotone convergence and the tail envelopes. The extremal limit points of those envelopes give Bolzano–Weierstrass. Boundedness and the Cauchy subsequence lemma then give Cauchy completeness of <span class="math inline">\(\mathbb R\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="infinite-series" class="level3">
+<h3 class="anchored" data-anchor-id="infinite-series">1.7 Infinite Series</h3>
+<p>把实数完备性用到部分和序列 <span class="math inline">\(S_N\)</span> 上，就可以在还不知道总和时检验级数是否收敛。我们要比较同一个尾部里的两个部分和。把它们相减，前面共有的项消掉，剩下的是从 <span class="math inline">\(n+1\)</span> 到 <span class="math inline">\(m\)</span> 的一段有限和。</p>
+<div id="def-series" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Infinite Series and Partial Sums)</strong></span> For a real sequence <span class="math inline">\((a_n)\)</span>, the series <span class="math inline">\(\sum_{n=1}^\infty a_n\)</span> is studied through the <strong>partial sums</strong> <span class="math inline">\(S_N=\sum_{n=1}^{N}a_n\)</span>, with <span class="math inline">\(S_0=0\)</span>.</p>
+</div>
+<div id="def-series-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Convergence of an Infinite Series)</strong></span> The series <strong>converges</strong> if <span class="math inline">\(S_N\to S\)</span> for some <span class="math inline">\(S\in\mathbb R\)</span>. We then write <span class="math inline">\(\sum_{n=1}^{\infty}a_n=S\)</span>. Otherwise it diverges.</p>
+</div>
+<div id="prp-series-cauchy" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 16 (Cauchy Criterion for Series)</strong></span> A real series <span class="math inline">\(\sum a_n\)</span> converges if and only if <span class="math display">\[
+\forall\varepsilon&gt;0\;\exists N\;\forall m&gt;n\ge N:\quad
+\left|\sum_{k=n+1}^m a_k\right|&lt;\varepsilon.
+\]</span> The expression is <span class="math inline">\(|S_m-S_n|\)</span>. The sufficiency follows from completeness of <span class="math inline">\(\mathbb R\)</span>.</p>
+</div>
+<p>Cauchy 判据要控制的是任意一段足够靠后的有限和。把这段和缩到只剩一项，就得到一个必要条件 <span class="math inline">\(a_n\to0\)</span>。这里先把后面估计有限和时会用到的工具放在一起。</p>
+<div id="recall-partial-sums" class="recall">
+<div class="recall-title">
+<p>Recall — Partial Sum Tools</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Terms of a convergent series</td>
+<td style="text-align: left;"><span class="math inline">\(S_n\to S\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_n=S_n-S_{n-1}\to0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Finite changes</td>
+<td style="text-align: left;"><span class="math inline">\(a_n=b_n\)</span> eventually</td>
+<td style="text-align: left;">The two series converge or diverge together</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Telescoping</td>
+<td style="text-align: left;"><span class="math inline">\(a_n=b_n-b_{n+1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(S_N=b_1-b_{N+1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geometric series</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert r\rvert&lt;1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=0}^{\infty}r^k=1/(1-r)\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Statements and details
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="cor-term-necessary" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (Necessary Condition for Convergence)</strong></span> If <span class="math inline">\(\sum a_n\)</span> converges then <span class="math inline">\(a_n\to0\)</span>, since <span class="math inline">\(a_n=S_n-S_{n-1}\)</span> and both partial sum sequences have the same limit.</p>
+</div>
+<div id="prp-finite-modification" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 17 (Invariance of Convergence under Finite Modifications)</strong></span> If <span class="math inline">\(a_n=b_n\)</span> for <span class="math inline">\(n\ge N\)</span>, their partial sums differ by the constant <span class="math inline">\(\sum_{n=1}^{N-1}(a_n-b_n)\)</span> from then on. The series converge or diverge together. When they converge, their sums differ by that same constant.</p>
+</div>
+<div id="box-telescoping" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Telescoping Sums and Successive Differences
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(a_n=b_n-b_{n+1}\)</span>, then <span class="math inline">\(\sum_{n=1}^{N}a_n=b_1-b_{N+1}\)</span> because the middle terms cancel. Conversely, a term of the series is the successive difference <span class="math inline">\(a_n=S_n-S_{n-1}\)</span>.</p>
+</div>
+</div>
+<div id="exm-geometric-series" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Example: Geometric Series)</strong></span> For <span class="math inline">\(r\ne1\)</span>, <span class="math display">\[
+\sum_{k=0}^{N}r^k=\frac{1-r^{N+1}}{1-r}.
+\]</span> If <span class="math inline">\(|r|&lt;1\)</span>, this tends to <span class="math inline">\(1/(1-r)\)</span>. For <span class="math inline">\(0&lt;|r|&lt;1\)</span>, write <span class="math inline">\(|r|^{-1}=1+h\)</span> with <span class="math inline">\(h&gt;0\)</span>. Then <span class="math inline">\(|r|^n\le(1+nh)^{-1}\)</span> by the binomial inequality. If <span class="math inline">\(|r|\ge1\)</span>, the terms do not tend to zero, so the necessary condition for convergence rules out convergence.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>反过来，只知道单项很小，能不能保证整段也小？调和级数的每一项都趋于零，但从 <span class="math inline">\(n+1\)</span> 加到 <span class="math inline">\(2n\)</span>，这一段总和仍然离零有一段距离。</p>
+<div id="exm-term-counterexample" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Counterexample: Terms Tending to Zero Is Not Sufficient)</strong></span> The harmonic series diverges even though <span class="math inline">\(1/n\to0\)</span>. For every <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(\sum_{k=n+1}^{2n}1/k\ge n/(2n)=1/2\)</span>, so it fails the Cauchy criterion.</p>
+</div>
+<p>正负项相加时可能抵消。要看收敛是否依赖这种抵消，可以先把每一项换成它的绝对值，再检验所得的级数。</p>
+<div id="def-absolute-conditional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Absolute and Conditional Convergence)</strong></span> A series <span class="math inline">\(\sum a_n\)</span> is <strong>absolutely convergent</strong> if <span class="math inline">\(\sum|a_n|\)</span> converges. It is <strong>conditionally convergent</strong> if <span class="math inline">\(\sum a_n\)</span> converges and <span class="math inline">\(\sum|a_n|\)</span> diverges.</p>
+</div>
+<div id="prp-absolute-implies-convergence" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 18 (Absolute Convergence Implies Convergence)</strong></span> Every absolutely convergent series converges, since <span class="math display">\[
+\left|\sum_{k=n+1}^{m}a_k\right|\le\sum_{k=n+1}^{m}|a_k|
+\]</span> transfers the Cauchy criterion from <span class="math inline">\(\sum|a_n|\)</span> to <span class="math inline">\(\sum a_n\)</span>.</p>
+</div>
+<div id="box-series-tail-estimates" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Tail Estimates and the Triangle Inequality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(\sum a_n=S\)</span> converges absolutely, its remainder satisfies <span class="math inline">\(|S-S_N|\le\sum_{k&gt;N}|a_k|\)</span>. This follows by bounding the finite tail and sending its upper index to infinity.</p>
+</div>
+</div>
+<div id="exm-tail-estimates" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Worked Examples: Tail Estimates)</strong></span> For <span class="math inline">\(|r|&lt;1\)</span>, the tail of the geometric series after <span class="math inline">\(k=0,\ldots,N\)</span> has magnitude at most <span class="math inline">\(|r|^{N+1}/(1-|r|)\)</span>. For <span class="math inline">\(a_n=1/[n(n+1)]=1/n-1/(n+1)\)</span>, the sum is <span class="math inline">\(1\)</span> and the remainder after <span class="math inline">\(N\)</span> terms is exactly <span class="math inline">\(1/(N+1)\)</span>.</p>
+</div>
+</section>
+<section id="convergence-tests" class="level3">
+<h3 class="anchored" data-anchor-id="convergence-tests">1.8 Convergence Tests</h3>
+<p>若尾和不好直接算，可以找一个已经知道会收敛的级数来给它作上界。先看各项非负的情况：逐项比较得到的是有限尾和的不等式，恰好是 Cauchy 判据所需的估计。</p>
+<div id="thm-comparison-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12 (Comparison Test)</strong></span> Suppose <span class="math inline">\(0\le a_n\le b_n\)</span> eventually. If <span class="math inline">\(\sum b_n\)</span> converges then <span class="math inline">\(\sum a_n\)</span> converges. If <span class="math inline">\(\sum a_n\)</span> diverges then <span class="math inline">\(\sum b_n\)</span> diverges.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For all sufficiently late tails, <span class="math inline">\(0\le\sum_{k=n+1}^m a_k\le\sum_{k=n+1}^m b_k\)</span>. Use the Cauchy criterion.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exm-comparison-test" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Worked Examples: Comparison Test)</strong></span> For <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(1/n^2\le1/[n(n-1)]=1/(n-1)-1/n\)</span>, so <span class="math inline">\(\sum1/n^2\)</span> converges. Also, <span class="math inline">\(1/(n+1)\ge1/(2n)\)</span> for <span class="math inline">\(n\ge1\)</span>, so <span class="math inline">\(\sum1/(n+1)\)</span> diverges.</p>
+</div>
+<p>对含幂的项，可以试着寻找一个固定的 <span class="math inline">\(r&lt;1\)</span>，使得从某一项起 <span class="math inline">\(|a_n|\le r^n\)</span>。取 <span class="math inline">\(n\)</span> 次根后，这个问题就是看 <span class="math inline">\((|a_n|^{1/n})\)</span> 的尾部能否被一个小于 <span class="math inline">\(1\)</span> 的数压住。上极限正好能回答这个问题。</p>
+<div id="thm-root-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (Root Test)</strong></span> Let <span class="math inline">\(q=\limsup_{n\to\infty}|a_n|^{1/n}\)</span>. If <span class="math inline">\(q&lt;1\)</span> the series converges absolutely. If <span class="math inline">\(q&gt;1\)</span> it diverges.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(q&lt;r&lt;1\)</span>, eventually <span class="math inline">\(|a_n|^{1/n}&lt;r\)</span>, so compare with <span class="math inline">\(r^n\)</span>. For <span class="math inline">\(1&lt;r&lt;q\)</span>, the inequality <span class="math inline">\(|a_n|^{1/n}&gt;r\)</span> must hold infinitely often. The terms therefore fail to tend to zero.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="box-root-test-boundary" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The Inconclusive Case of the Root Test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When <span class="math inline">\(q=1\)</span>, the test gives no conclusion. The <span class="math inline">\(n\)</span>th roots of <span class="math inline">\(1/n\)</span> and <span class="math inline">\(1/n^2\)</span> both tend to <span class="math inline">\(1\)</span>, whereas their series diverge and converge, respectively.</p>
+</div>
+</div>
+<div id="exm-root-test" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Worked Examples: Root Test)</strong></span> For <span class="math inline">\(a_n=(n/(2n+1))^n\)</span>, the <span class="math inline">\(n\)</span>th root tends to <span class="math inline">\(1/2\)</span>, so the series converges absolutely.</p>
+</div>
+<p>对幂级数的项取根后，变量到中心的距离就从指数里出来。系数给出了一个临界距离，变量在这个范围内时，级数绝对收敛。</p>
+<div id="def-power-series" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Power Series)</strong></span> A <strong>power series</strong> centred at <span class="math inline">\(c\)</span> has the form <span class="math inline">\(\sum_{n=0}^{\infty}a_n(x-c)^n\)</span>, with constant term <span class="math inline">\(a_0\)</span>.</p>
+</div>
+<div id="def-radius-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (Radius of Convergence)</strong></span> The <strong>radius of convergence</strong> is <span class="math inline">\(R\in[0,+\infty]\)</span> such that the series converges absolutely if <span class="math inline">\(|x-c|&lt;R\)</span> and diverges if <span class="math inline">\(|x-c|&gt;R\)</span>. It always converges at <span class="math inline">\(x=c\)</span>. If <span class="math inline">\(0&lt;R&lt;\infty\)</span>, test both endpoints separately.</p>
+</div>
+<div id="cor-cauchy-hadamard" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (Radius of Convergence via the Root Test)</strong></span> Put <span class="math inline">\(\rho=\limsup_{n\to\infty}|a_n|^{1/n}\)</span>. For <span class="math inline">\(x\ne c\)</span>, the root test uses <span class="math inline">\(q=|x-c|\rho\)</span>. Thus <span class="math inline">\(R=1/\rho\)</span>, where <span class="math inline">\(1/0=+\infty\)</span> and <span class="math inline">\(1/(+\infty)=0\)</span>.</p>
+</div>
+<div id="exm-radius-convergence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Worked Examples: Radius of Convergence)</strong></span> The series <span class="math inline">\(\sum_{n=1}^{\infty}x^n/n\)</span> has radius <span class="math inline">\(1\)</span>, since <span class="math inline">\((1/n)^{1/n}\to1\)</span>. It diverges at <span class="math inline">\(x=1\)</span> and converges conditionally at <span class="math inline">\(x=-1\)</span> by the alternating series test below.</p>
+</div>
+<div id="box-power-series-endpoints" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Convergence at the Endpoints
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(\sum_{n\ge1}x^n\)</span>, both endpoints <span class="math inline">\(x=\pm1\)</span> give divergence. For <span class="math inline">\(\sum_{n\ge1}x^n/n^2\)</span>, both endpoints give absolute convergence.</p>
+</div>
+</div>
+<p>比较和根值判别都可以用来控制绝对值，交错级数还可以依靠抵消收敛。把奇数和偶数下标的部分和各取出来，一列从上方走，另一列从下方走，两者的距离等于一个逐渐趋于零的项。</p>
+<div id="thm-leibniz-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 14 (Leibniz Test for Alternating Series)</strong></span> If <span class="math inline">\(b_n\ge0\)</span>, <span class="math inline">\((b_n)\)</span> is nonincreasing, and <span class="math inline">\(b_n\to0\)</span>, then <span class="math inline">\(\sum_{n=1}^{\infty}(-1)^{n-1}b_n\)</span> converges.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The even partial sums are nondecreasing and the odd partial sums are nonincreasing, with <span class="math inline">\(S_{2k}\le S_{2k-1}\)</span>. Both sequences are bounded between <span class="math inline">\(S_0=0\)</span> and <span class="math inline">\(S_1=b_1\)</span>. Their difference tends to zero, so monotone convergence gives the same limit for both.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="prp-alternating-error" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 19 (Remainder Estimate for Alternating Series)</strong></span> Under the hypotheses of the Leibniz test, <span class="math inline">\(S\)</span> lies between <span class="math inline">\(S_N\)</span> and <span class="math inline">\(S_{N+1}\)</span>. The distance between these endpoints is <span class="math inline">\(b_{N+1}\)</span>, so <span class="math inline">\(|S-S_N|\le b_{N+1}\)</span>.</p>
+</div>
+<div id="exm-alternating-series" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (Worked Examples: Alternating Series)</strong></span> The alternating harmonic series <span class="math inline">\(\sum_{n=1}^{\infty}(-1)^{n-1}/n\)</span> converges conditionally. After <span class="math inline">\(100\)</span> terms the error is at most <span class="math inline">\(1/101&lt;0.01\)</span>.</p>
+</div>
+<div id="box-test-selection" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Choosing a Convergence Test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For nonnegative terms, look for a comparison series. If taking the <span class="math inline">\(n\)</span>th root simplifies the terms, try the root test. When signs alternate and magnitudes decrease to zero, the Leibniz test also gives an error estimate.</p>
+</div>
+</div>
+</section>
+<section id="absolute-convergence-and-rearrangements" class="level3">
+<h3 class="anchored" data-anchor-id="absolute-convergence-and-rearrangements">1.9 Absolute Convergence and Rearrangements</h3>
+<p>前面的尾和都按原顺序取一段连续的项。重排之后，一个部分和可能跳过一些本来很早出现的项。等到前 <span class="math inline">\(N\)</span> 项终于全被加进去之后，剩下的项还能让部分和移动多远？</p>
+<div id="box-grouping-rearranging" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Grouping versus Rearrangement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Grouping</strong> joins consecutive terms into finite blocks. The grouped partial sums form a subsequence of the original partial sums. <strong>Rearrangement</strong> changes the order of the terms by permuting their indices.</p>
+</div>
+</div>
+<div id="exm-grouping-counterexample" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (Counterexample: Grouping a Divergent Series)</strong></span> The series <span class="math inline">\(1-1+1-1+\cdots\)</span> diverges. Grouping it as <span class="math inline">\((1-1)+(1-1)+\cdots\)</span> selects only the even partial sums, which are all zero.</p>
+</div>
+<div id="def-rearrangement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20 (Rearrangement of a Series)</strong></span> A <strong>rearrangement</strong> of <span class="math inline">\(\sum_{n=1}^{\infty}a_n\)</span> is <span class="math inline">\(\sum_{n=1}^{\infty}a_{\pi(n)}\)</span>, where <span class="math inline">\(\pi:\mathbb N\to\mathbb N\)</span> is a bijection. Each original index occurs exactly once.</p>
+</div>
+<section id="rearrangements-and-subsequences-of-partial-sums" class="level4">
+<h4 class="anchored" data-anchor-id="rearrangements-and-subsequences-of-partial-sums">Rearrangements and Subsequences of Partial Sums</h4>
+<p>写 <span class="math inline">\(S_n=\sum_{j=1}^n a_j\)</span>。取部分和子列时，我们先按原顺序累加，再选几个停下来的位置。若 <span class="math inline">\(n_1&lt;n_2&lt;\cdots\)</span>，那么 <span class="math inline">\(S_{n_k}\)</span> 总是包含原序列从第 <span class="math inline">\(1\)</span> 项到第 <span class="math inline">\(n_k\)</span> 项的所有项。把相邻项分组也是这样：每组的末尾给出一个 <span class="math inline">\(n_k\)</span>，加完前 <span class="math inline">\(k\)</span> 组恰好得到 <span class="math inline">\(S_{n_k}\)</span>。</p>
+<p>重排先改变各项进入和式的顺序，再沿新顺序累加。加到第 <span class="math inline">\(m\)</span> 步时，已经用过的原指标是 <span class="math inline">\(F_m=\{\pi(1),\ldots,\pi(m)\}\)</span>，所以 <span class="math display">\[
+\widetilde S_m=\sum_{j=1}^m a_{\pi(j)}=\sum_{n\in F_m}a_n.
+\]</span> 例如，取 <span class="math inline">\(a_n=2^{-n}\)</span>，再把每对相邻项交换。重排后的第一项是 <span class="math inline">\(a_2=\tfrac14\)</span>，而原部分和从 <span class="math inline">\(S_1=\tfrac12\)</span> 开始递增，所以 <span class="math inline">\(\widetilde S_1\)</span> 在原部分和里根本取不到。但每加完一对，原来这一对里的两项就都已计入，因此 <span class="math inline">\(\widetilde S_{2k}=S_{2k}\)</span>。</p>
+<p>如果 <span class="math inline">\(S_n\to S\)</span>，所有部分和子列都趋于 <span class="math inline">\(S\)</span>。对于重排，每个固定的原始前缀 <span class="math inline">\(\{1,\ldots,N\}\)</span> 迟早会全部进入 <span class="math inline">\(F_m\)</span>。从那一步起，<span class="math inline">\(\widetilde S_m-S_N\)</span> 就是已经加进去的尾部项之和。如果这个差能随 <span class="math inline">\(N\)</span> 增大而一致地变小，重排也会趋于 <span class="math inline">\(S\)</span>。绝对收敛正好给出了这样的估计。</p>
+<div id="recall-rearrangement-tools" class="recall">
+<div class="recall-title">
+<p>Recall — Nonnegative Sums under Rearrangement</p>
+</div>
+<p>If <span class="math inline">\(a_n\ge0\)</span> and <span class="math inline">\(\sum a_n=S&lt;\infty\)</span>, any permutation preserves <span class="math inline">\(S\)</span>. Every rearranged partial sum is at most <span class="math inline">\(S\)</span>, and each original finite prefix eventually appears in full.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Statements and details
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="exm-rearrangement-permutation" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Examples of Rearrangement Permutations)</strong></span> The permutation <span class="math inline">\(\pi(2k-1)=2k\)</span>, <span class="math inline">\(\pi(2k)=2k-1\)</span> exchanges each adjacent pair. The list <span class="math inline">\(2,4,6,\ldots\)</span> omits the odd indices and hence does not define a rearrangement.</p>
+</div>
+<div id="prp-nonnegative-rearrangement" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 20 (Rearrangements of Convergent Nonnegative Series)</strong></span> If <span class="math inline">\(a_n\ge0\)</span> and <span class="math inline">\(\sum a_n=S&lt;\infty\)</span>, every rearrangement has the same sum <span class="math inline">\(S\)</span>. Each rearranged partial sum is at most <span class="math inline">\(S\)</span>, since its indices are contained in a finite initial set of original indices. For any <span class="math inline">\(N\)</span>, a sufficiently late rearranged partial sum contains all the first <span class="math inline">\(N\)</span> terms and is at least <span class="math inline">\(S_N\)</span>. Monotone convergence gives the result.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-absolute-rearrangement" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 15 (Rearrangements of Absolutely Convergent Series)</strong></span> If <span class="math inline">\(\sum a_n\)</span> converges absolutely to <span class="math inline">\(S\)</span>, every rearrangement converges absolutely and has sum <span class="math inline">\(S\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apply the nonnegative case to <span class="math inline">\(\sum|a_n|\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> with <span class="math inline">\(\sum_{n&gt;N}|a_n|&lt;\varepsilon\)</span>. For large <span class="math inline">\(m\)</span>, let <span class="math inline">\(F_m=\{\pi(1),\ldots,\pi(m)\}\)</span> contain <span class="math inline">\(\{1,\ldots,N\}\)</span>. For <span class="math inline">\(K\ge\max F_m\)</span>, <span class="math display">\[
+\left|\sum_{n=1}^K a_n-\sum_{j=1}^{m}a_{\pi(j)}\right|
+\le\sum_{n&gt;N}|a_n|&lt;\varepsilon.
+\]</span> Letting <span class="math inline">\(K\to\infty\)</span> shows that the rearranged partial sums tend to <span class="math inline">\(S\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>绝对收敛给出的界是 <span class="math inline">\(\sum_{n&gt;N}|a_n|\)</span>。在前 <span class="math inline">\(N\)</span> 项都被加进去之后，这个界控制的是余下项带来的误差，与它们出现的次序无关。交错调和级数的原顺序能让正负项抵消，但绝对值尾和已经不能提供这样的界。改变正负项出现的频率，就可能改变总和。</p>
+<div id="exm-conditional-rearrangement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Example: Rearrangement of a Conditionally Convergent Series)</strong></span> Let <span class="math inline">\(A_N=\sum_{n=1}^{N}(-1)^{n-1}/n\)</span> and <span class="math inline">\(A_N\to S\)</span>. Take two unused positive terms followed by one unused negative term each time: <span class="math display">\[
+1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots.
+\]</span> After <span class="math inline">\(m\)</span> blocks the sum is <span class="math inline">\(A_{4m}+\tfrac12 A_{2m}\)</span>. Compared with <span class="math inline">\(A_{4m}\)</span>, it omits the negative terms whose indices are <span class="math inline">\(2m+2,2m+4,\ldots,4m\)</span>. The block sums tend to <span class="math inline">\(3S/2\)</span>, and the intervening terms tend to zero. Since <span class="math inline">\(S\ge1/2\)</span>, the rearranged sum differs from <span class="math inline">\(S\)</span>.</p>
+</div>
+<div id="def-positive-negative-parts" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 21 (Positive and Negative Parts of a Real Sequence)</strong></span> Set <span class="math inline">\(a_n^+=\max(a_n,0)\)</span> and <span class="math inline">\(a_n^-=\max(-a_n,0)\)</span>. Then <span class="math inline">\(a_n=a_n^+-a_n^-\)</span> and <span class="math inline">\(|a_n|=a_n^++a_n^-\)</span>.</p>
+</div>
+<div id="lem-conditional-parts" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 3 (Divergence of Positive and Negative Parts in Conditional Convergence)</strong></span> If <span class="math inline">\(\sum a_n\)</span> converges conditionally, both <span class="math inline">\(\sum a_n^+\)</span> and <span class="math inline">\(\sum a_n^-\)</span> diverge to <span class="math inline">\(+\infty\)</span>. If either were finite, convergence of their difference would force the other to be finite. Their sum would then give absolute convergence.</p>
+</div>
+<div id="thm-riemann-rearrangement" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 16 (Riemann Rearrangement Theorem)</strong></span> If a real series converges conditionally, then for every <span class="math inline">\(L\in\mathbb R\)</span> it has a rearrangement converging to <span class="math inline">\(L\)</span>.</p>
+</div>
+<div id="box-riemann-construction" class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof via the Alternating Overshoot Construction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>List the positive terms as <span class="math inline">\(p_1,p_2,\ldots\)</span> and the negative terms as <span class="math inline">\(-q_1,-q_2,\ldots\)</span>, with <span class="math inline">\(q_j&gt;0\)</span>. Keep the original index order within each list. Set <span class="math display">\[
+P_r=\sum_{i=1}^r p_i,\qquad Q_s=\sum_{j=1}^s q_j,\qquad P_0=Q_0=0.
+\]</span> By <a href="#lem-conditional-parts" class="quarto-xref">Lemma&nbsp;3</a>, both <span class="math inline">\(P_r\)</span> and <span class="math inline">\(Q_s\)</span> tend to <span class="math inline">\(+\infty\)</span>. Since the original series converges, its terms tend to zero, so <span class="math inline">\(p_i\to0\)</span> and <span class="math inline">\(q_j\to0\)</span>.</p>
+<p>Start with <span class="math inline">\(r_0=s_0=0\)</span>. For each <span class="math inline">\(k\ge1\)</span>, choose the first index at which adding positive terms takes the sum strictly above <span class="math inline">\(L\)</span>, and then the first index at which adding negative terms takes it strictly below <span class="math inline">\(L\)</span>: <span class="math display">\[
+\begin{aligned}
+r_k&amp;=\min\{r\ge r_{k-1}:P_r-Q_{s_{k-1}}&gt;L\},\\
+s_k&amp;=\min\{s&gt;s_{k-1}:P_{r_k}-Q_s&lt;L\}.
+\end{aligned}
+\]</span> Both minima exist by divergence of the respective sign sums. In round <span class="math inline">\(k\)</span>, append the terms <span class="math inline">\(p_{r_{k-1}+1},\ldots,p_{r_k}\)</span> followed by <span class="math inline">\(-q_{s_{k-1}+1},\ldots,-q_{s_k}\)</span>. The first positive block is empty if <span class="math inline">\(L&lt;0\)</span>. Every round ends strictly below <span class="math inline">\(L\)</span>, so <span class="math inline">\(r_k&gt;r_{k-1}\)</span> for <span class="math inline">\(k\ge2\)</span>, and <span class="math inline">\(s_k&gt;s_{k-1}\)</span> for every <span class="math inline">\(k\)</span>. Thus both counters tend to infinity and every nonzero term is used exactly once. Append the next unused zero term at the end of each round whenever one remains. This uses every original index exactly once.</p>
+<p>Write <span class="math inline">\(U_k=P_{r_k}-Q_{s_{k-1}}\)</span> and <span class="math inline">\(V_k=P_{r_k}-Q_{s_k}\)</span> for the sums at the two crossings. For <span class="math inline">\(k\ge2\)</span>, minimality of <span class="math inline">\(r_k\)</span> gives <span class="math inline">\(P_{r_k-1}-Q_{s_{k-1}}\le L\)</span>. Minimality of <span class="math inline">\(s_k\)</span> gives <span class="math inline">\(P_{r_k}-Q_{s_k-1}\ge L\)</span>. Hence <span class="math display">\[
+0&lt;U_k-L\le p_{r_k},\qquad 0&lt;L-V_k\le q_{s_k}.
+\]</span> Therefore <span class="math inline">\(U_k\to L\)</span> and <span class="math inline">\(V_k\to L\)</span>. In round <span class="math inline">\(k\ge2\)</span>, the partial sums rise from <span class="math inline">\(V_{k-1}\)</span> to <span class="math inline">\(U_k\)</span> and then fall to <span class="math inline">\(V_k\)</span>. They all lie between <span class="math inline">\(\min\{V_{k-1},V_k\}\)</span> and <span class="math inline">\(U_k\)</span>, including the sum after any appended zero. Both bounds tend to <span class="math inline">\(L\)</span>. Each round uses finitely many terms, so the full sequence of rearranged partial sums tends to <span class="math inline">\(L\)</span>.</p>
+</div>
+</div>
+</div>
+<div id="thm-finite-rearrangement" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17 (Finite Rearrangement Theorem)</strong></span> Let <span class="math inline">\(\pi:\mathbb N\to\mathbb N\)</span> be a permutation with <span class="math inline">\(\pi(n)=n\)</span> for all <span class="math inline">\(n&gt;N\)</span>. Then <span class="math display">\[
+\sum_{j=1}^{m}a_{\pi(j)}=\sum_{j=1}^{m}a_j
+\qquad\text{for every }m\ge N.
+\]</span> In particular, the original series and its finite rearrangement converge or diverge together, and if they converge, their sums are equal.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(m\ge N\)</span>, every index <span class="math inline">\(j&gt;m\)</span> is fixed by <span class="math inline">\(\pi\)</span>. By bijectivity, <span class="math inline">\(\pi\)</span> therefore maps <span class="math inline">\(\{1,\ldots,m\}\)</span> onto itself. The two partial sums have the same terms, so they are equal by commutativity and associativity of finite addition.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="prp-divergent-rearrangement" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 21 (Divergent Rearrangements of Conditionally Convergent Series)</strong></span> A conditionally convergent real series has rearrangements diverging to <span class="math inline">\(+\infty\)</span>, diverging to <span class="math inline">\(-\infty\)</span>, and having no limit in <span class="math inline">\(\overline{\mathbb R}\)</span>.</p>
+<p>For <span class="math inline">\(+\infty\)</span>, at stage <span class="math inline">\(k\)</span> use the next negative term, then take positive terms until the sum exceeds <span class="math inline">\(k\)</span>, using at least one positive term. The negative terms tend to zero, so even the smallest partial sum during each stage tends to <span class="math inline">\(+\infty\)</span>. Apply this to <span class="math inline">\((-a_n)\)</span> for <span class="math inline">\(-\infty\)</span>. For oscillation, take positive terms until the sum exceeds <span class="math inline">\(k\)</span>, then negative terms until it falls below <span class="math inline">\(-k\)</span>, for <span class="math inline">\(k=1,2,\ldots\)</span>. Read each sign in original order and insert zeros along the way.</p>
+</div>
+<div id="cor-unconditional-real-series" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 3 (Absolute Convergence and Convergence of All Rearrangements)</strong></span> A real series converges absolutely exactly when all its rearrangements converge in <span class="math inline">\(\mathbb R\)</span>. The absolute rearrangement theorem proves one direction. In the other direction, the identity permutation gives convergence and the divergent rearrangement result rules out conditional convergence.</p>
+</div>
+</section>
+</section>
+<section id="structural-review" class="level3">
+<h3 class="anchored" data-anchor-id="structural-review">1.10 Structural Review</h3>
+<p>回到最初的问题。收敛要求整个尾部最终落在同一个点的任意小邻域里。序列如果总要回到不同的位置，子列能把这些位置分别挑出来。对有界序列，上下极限分别是这些位置中最大的和最小的。若尾部各项彼此任意接近，序列便有界。在实数中，Bolzano–Weierstrass 先提供一个极限点，Cauchy 条件再让整个序列趋向它。</p>
+<div id="recall-tail-structure" class="recall">
+<div class="recall-title">
+<p>Recall — Order, Distance, and Neighbourhoods</p>
+</div>
+<p>Tail envelopes use the order on <span class="math inline">\(\mathbb R\)</span>. The Cauchy condition uses distance. Convergence and limit points can be expressed through neighbourhoods.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Structures and proof dependencies
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-48" class="callout-48-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="box-chapter-structures" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Order, Distance, and Neighbourhoods
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Order</td>
+<td>Bounds, suprema and infima, monotone convergence, and the tail envelopes defining <span class="math inline">\(\limsup\)</span> and <span class="math inline">\(\liminf\)</span>.</td>
+</tr>
+<tr class="even">
+<td>Distance</td>
+<td>Quantitative error estimates, tail diameters, the Cauchy condition, and completeness for the chosen distance.</td>
+</tr>
+<tr class="odd">
+<td>Topology</td>
+<td>Convergence and limit points expressed through neighbourhoods. Convergence requires eventual membership in every neighbourhood of the limit. A limit point requires infinitely many visits to every neighbourhood.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>在实数上，绝对值距离给出了我们一直使用的开区间邻域。换到一般度量空间时，可以用开球写出相同的收敛和 Cauchy 定义。尾部的上、下确界则借助了实数的顺序。本章利用实数的上确界性质证明了距离意义下的完备性。</p>
+<div id="box-chapter-proof-chain" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>From Order Completeness to Series Convergence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The least upper bound property gives monotone convergence and the tail envelopes. Their extremal limit points yield Bolzano–Weierstrass. For a Cauchy sequence, the limit of the extracted subsequence is the limit of the entire sequence. Applied to partial sums, this completeness result gives the Cauchy criterion for series.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>到了级数，控制尾部往往要从一个有限的不等式开始。比如，用 <span class="math inline">\(\sum_{k=n+1}^{m}|a_k|\)</span> 控制 <span class="math inline">\(|S_m-S_n|\)</span>，先要对每个有限的 <span class="math inline">\(m&gt;n\)</span> 得到这条不等式，之后才谈得上让指标趋于无穷。</p>
+<p>下一章 <strong>Convexity and Inequalities</strong> 就从有限的不等式出发。给定若干点和一组权重，可以先求加权平均再取函数值，也可以先取各点的函数值再求加权平均。什么样的函数能保证这两个量有固定的大小关系？凸性为这个问题提供了起点。</p>
+<p><em>参考：课内讲义 Chapter 1 与 Jiří Lebl, Basic Analysis I, §§2.1–2.6。</em></p>
+</section>
+</section>
+<section id="ch01-applications" class="level2">
+<h2 class="anchored" data-anchor-id="ch01-applications">Applications</h2>
+</section>
+<section id="ch01-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="ch01-exploration">Exploration</h2>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script src="recall.js" defer=""></script>
+<script src="components/tail-explorer.js" type="module"></script>
+
+
+
+
+</body></html>
