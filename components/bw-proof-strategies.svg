@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 634" role="img" aria-labelledby="title desc">
+  <title id="title">Bolzano–Weierstrass 的三种证明</title>
+  <desc id="desc">上极限法沿尾部上界选点；区间套法在逐次缩小的闭区间里选项；峰点法根据峰点的个数选取不增或递增的子列。蓝点表示选中的项。</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #283645; }
+    .panel { fill: #fff; stroke: #dbe3e9; }
+    .heading { font-size: 23px; font-weight: 650; }
+    .note { font-size: 17px; fill: #495d6f; }
+    .label { font-size: 16px; fill: #495d6f; }
+    .math { font-family: Georgia, serif; font-style: italic; }
+    .axis { fill: none; stroke: #9baab6; stroke-width: 1.25; }
+    .limit { stroke: #8093a3; stroke-width: 1.25; stroke-dasharray: 4 4; }
+    .envelope { fill: none; stroke: #586d80; stroke-width: 2; }
+    .interval { fill: none; stroke: #7d94a8; stroke-width: 2; }
+    .sample { fill: #99a9b6; }
+    .picked { fill: #2c648c; stroke: #fff; stroke-width: 1; }
+    .guide { fill: none; stroke: #2c648c; stroke-width: 1.5; stroke-dasharray: 4 4; }
+  </style>
+  <rect class="panel" x="1" y="1" width="718" height="188" rx="9"/>
+  <rect class="panel" x="1" y="201" width="718" height="188" rx="9"/>
+  <rect class="panel" x="1" y="401" width="718" height="200" rx="9"/>
+
+  <g>
+    <text class="heading" x="22" y="40">上极限子列</text>
+    <text class="note" x="22" y="72">从越来越晚的尾部里</text>
+    <text class="note" x="22" y="98">选靠近上确界的项。</text>
+    <path class="axis" d="M258 38V161H685m-6-4 6 4-6 4"/>
+    <text class="math label" x="235" y="39">xₙ</text>
+    <text class="math label" x="692" y="166">n</text>
+    <path class="limit" d="M258 107H682"/>
+    <text class="math label" x="668" y="101">L</text>
+    <path class="envelope" d="M258 45H302V62H406V76H510V87H614V94H678"/>
+    <text class="label" x="450" y="61">尾部上确界</text>
+    <g class="sample">
+      <circle cx="302" cy="45" r="3.6"/><circle cx="328" cy="142" r="3.6"/>
+      <circle cx="380" cy="132" r="3.6"/><circle cx="406" cy="62" r="3.6"/>
+      <circle cx="432" cy="148" r="3.6"/><circle cx="484" cy="141" r="3.6"/>
+      <circle cx="510" cy="76" r="3.6"/><circle cx="536" cy="153" r="3.6"/>
+      <circle cx="588" cy="134" r="3.6"/><circle cx="614" cy="87" r="3.6"/>
+      <circle cx="640" cy="140" r="3.6"/><circle cx="666" cy="94" r="3.6"/>
+    </g>
+    <g class="picked">
+      <circle cx="276" cy="62" r="5"/><circle cx="354" cy="74" r="5"/>
+      <circle cx="458" cy="84" r="5"/><circle cx="562" cy="92" r="5"/>
+    </g>
+  </g>
+
+  <g>
+    <text class="heading" x="22" y="240">区间套</text>
+    <text class="note" x="22" y="272">反复二分，保留含有</text>
+    <text class="note" x="22" y="298">无穷多项的一半。</text>
+    <text class="note" x="22" y="324">每次选一个更晚的项。</text>
+    <path class="axis" d="M258 364H685m-6-4 6 4-6 4"/>
+    <text class="math label" x="692" y="369">x</text>
+    <path class="limit" d="M459 235V364"/>
+    <text class="math label" x="453" y="382">L</text>
+    <path class="interval" d="M270 239v12m0-6h400m0-6v12 M270 273v12m0-6h200m0-6v12 M370 307v12m0-6h100m0-6v12 M420 341v12m0-6h50m0-6v12"/>
+    <g class="math label">
+      <text x="232" y="250">I₀</text><text x="232" y="284">I₁</text>
+      <text x="232" y="318">I₂</text><text x="232" y="352">I₃</text>
+    </g>
+    <g class="picked">
+      <circle cx="320" cy="279" r="5"/><circle cx="400" cy="313" r="5"/>
+      <circle cx="450" cy="347" r="5"/>
+    </g>
+  </g>
+
+  <g>
+    <text class="heading" x="22" y="440">Hills（峰点）</text>
+    <text class="note" x="22" y="472">峰点至少和后面</text>
+    <text class="note" x="22" y="498">每一项一样高。</text>
+    <text class="label" x="258" y="443">峰点无穷多：依次取峰</text>
+    <text class="label" x="487" y="443">峰点有限：过了末峰再选</text>
+    <path class="axis" d="M258 459V557H454m-6-4 6 4-6 4 M487 459V557H685m-6-4 6 4-6 4"/>
+    <text class="math label" x="458" y="562">n</text>
+    <text class="math label" x="692" y="562">n</text>
+    <path class="guide" d="M274 472L322 486 370 495 418 500 M526 541L574 520 622 501 670 491"/>
+    <path class="limit" d="M502 476V557"/>
+    <g class="sample">
+      <circle cx="290" cy="518" r="3.6"/><circle cx="306" cy="507" r="3.6"/>
+      <circle cx="338" cy="538" r="3.6"/><circle cx="354" cy="523" r="3.6"/>
+      <circle cx="386" cy="539" r="3.6"/><circle cx="402" cy="523" r="3.6"/>
+      <circle cx="434" cy="531" r="3.6"/><circle cx="450" cy="507" r="3.6"/>
+      <circle cx="502" cy="476" r="4"/><circle cx="550" cy="544" r="3.6"/>
+      <circle cx="598" cy="539" r="3.6"/><circle cx="646" cy="524" r="3.6"/>
+    </g>
+    <g class="picked">
+      <circle cx="274" cy="472" r="5"/><circle cx="322" cy="486" r="5"/>
+      <circle cx="370" cy="495" r="5"/><circle cx="418" cy="500" r="5"/>
+      <circle cx="526" cy="541" r="5"/><circle cx="574" cy="520" r="5"/>
+      <circle cx="622" cy="501" r="5"/><circle cx="670" cy="491" r="5"/>
+    </g>
+    <text class="label" x="300" y="585">不增子列</text>
+    <text class="label" x="536" y="585">严格递增子列</text>
+  </g>
+  <circle class="picked" cx="27" cy="621" r="5"/>
+  <text class="label" x="41" y="626">选中的子列项（示意）</text>
+</svg>

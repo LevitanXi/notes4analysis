@@ -1,0 +1,360 @@
+/*-- scss:defaults --*/
+$body-bg: #fff;
+$body-color: #273343;
+$primary: #365d83;
+$link-color: #365d83;
+$link-hover-color: #254868;
+$headings-color: #19283a;
+$font-family-sans-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.65;
+$navbar-bg: #fff;
+$navbar-fg: #25364b;
+$sidebar-bg: #fff;
+$sidebar-fg: #45576b;
+$sidebar-hl: #365d83;
+$border-color: #dbe3eb;
+$enable-gradients: false;
+$enable-shadows: false;
+
+/*-- scss:rules --*/
+:root {
+  --manual-line: #dbe3eb;
+  --manual-muted: #536477;
+  --manual-card: #f7f9fc;
+  --manual-card-blue: #f3f7fb;
+  --manual-focus: #365d83;
+  --aa-panel-shadow: none;
+  --aa-detached-modal-box-shadow: none;
+}
+
+#quarto-header .navbar {
+  border-bottom: 1px solid var(--manual-line);
+  padding-block: .58rem;
+}
+
+.navbar .navbar-brand {
+  font-size: 1.0625rem;
+  font-weight: 680;
+  letter-spacing: -.015em;
+}
+
+.navbar #quarto-search {
+  margin-inline-start: auto;
+}
+
+#quarto-sidebar {
+  padding-top: 1.55rem;
+}
+
+#quarto-sidebar .sidebar-item {
+  font-size: .875rem;
+}
+
+#quarto-sidebar .sidebar-item-text {
+  line-height: 1.4;
+}
+
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container {
+  color: #24394f;
+  font-weight: 650;
+  margin-bottom: .45rem;
+}
+
+#quarto-sidebar .sidebar-item-toggle {
+  padding-inline: .3rem;
+}
+
+#quarto-sidebar .sidebar-item:not(.sidebar-item-section) .sidebar-item-container {
+  padding-block: .16rem;
+}
+
+#quarto-margin-sidebar {
+  padding-top: 1.75rem;
+}
+
+#TOC {
+  color: var(--manual-muted);
+  font-size: .84rem;
+}
+
+#TOC #toc-title {
+  color: #24394f;
+  font-size: .875rem;
+  font-weight: 650;
+  margin-bottom: .65rem;
+}
+
+#TOC .nav-link {
+  line-height: 1.4;
+  padding-block: .28rem;
+}
+
+main.content {
+  min-width: 0;
+  width: 100%;
+  max-width: 48rem;
+  justify-self: center;
+  padding-top: 1.65rem;
+  padding-bottom: 3.5rem;
+}
+
+main.content h1 {
+  font-size: clamp(1.9rem, 3.1vw, 2.65rem);
+  font-weight: 720;
+  letter-spacing: -.033em;
+  line-height: 1.17;
+  margin: 0 0 1.15rem;
+  text-wrap: balance;
+}
+
+main.content h2 {
+  border-bottom: 1px solid var(--manual-line);
+  font-size: clamp(1.35rem, 2.25vw, 1.72rem);
+  font-weight: 670;
+  letter-spacing: -.016em;
+  line-height: 1.3;
+  margin-top: 2.75rem;
+  margin-bottom: .95rem;
+  padding-bottom: .48rem;
+}
+
+main.content p {
+  margin-bottom: .95rem;
+}
+
+main.content .theorem {
+  margin-block: 1.1rem;
+}
+
+main.content .theorem:is(.definition, .lemma, [id^="thm-"]) {
+  background: var(--manual-card);
+  border: 1px solid var(--manual-line);
+  border-radius: .3rem;
+  padding: .9rem 1.05rem;
+}
+
+main.content .theorem[id^="thm-"] {
+  background: var(--manual-card-blue);
+  border-color: #d4e0ec;
+}
+
+main.content .theorem-title {
+  color: #2b4d6c;
+}
+
+main.content .theorem:is(.definition, .lemma, [id^="thm-"]) .theorem-title {
+  display: block;
+  margin-bottom: .25rem;
+}
+
+main.content .theorem > :last-child,
+main.content .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+main.content .callout {
+  box-shadow: none;
+  margin-block: 1rem;
+}
+
+main.content .callout.proof-fold {
+  background: #fff;
+  border: 1px solid var(--manual-line);
+  border-radius: .3rem;
+}
+
+main.content .proof-fold .callout-header {
+  background: var(--manual-card);
+  color: #2b4d6c;
+  padding: .42rem .7rem;
+}
+
+main.content .proof-fold .callout-body {
+  padding: .6rem .7rem .7rem;
+}
+
+main.content .theorem .proof-fold {
+  margin-top: .75rem;
+  margin-bottom: 0;
+}
+
+main.content .math.display,
+main.content mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+main.content .math.display {
+  margin-block: .8rem;
+}
+
+main.content mjx-container[display="true"] {
+  padding-block: .14em;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--manual-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  main.content {
+    padding-top: 1.15rem;
+  }
+
+  main.content h2 {
+    margin-top: 2rem;
+  }
+
+  main.content .theorem:is(.definition, .lemma, [id^="thm-"]) {
+    padding-inline: .8rem;
+  }
+}
+
+/* Recall summarizes prior tools using a restrained neutral surface. */
+main.content .recall {
+  background: #fcfdfe;
+  border: 1px solid #e0e6ec;
+  border-radius: .3rem;
+  margin-block: 1.25rem;
+  padding: .85rem 1rem .65rem;
+}
+
+main.content .recall > .recall-title {
+  color: #40566b;
+  font-size: .95rem;
+  font-weight: 650;
+  margin-bottom: .55rem;
+}
+
+main.content .recall > .recall-title::before {
+  content: "\F194";
+  font-family: bootstrap-icons;
+  font-weight: normal;
+  margin-right: .5rem;
+}
+
+main.content .recall p { margin-bottom: .55rem; }
+main.content .recall table { font-size: .94rem; margin-block: .5rem .75rem; }
+main.content .recall th, main.content .recall td {
+  background: transparent;
+  border-color: #e8edf1;
+  padding: .45rem .55rem;
+}
+main.content .recall .callout {
+  border: 0;
+  border-top: 1px solid #e2e8ed;
+  border-radius: 0;
+  margin: .55rem 0 0;
+}
+main.content .recall .callout-header {
+  background: transparent;
+  color: #536477;
+  font-size: .88rem;
+  padding: .5rem .15rem;
+}
+main.content .recall .callout-body { padding: .4rem .15rem .35rem; }
+
+.chapter-roadmap {
+  margin: 1.2rem 0 1.65rem;
+  padding: .7rem .85rem .55rem;
+  border: 1px solid var(--manual-line);
+  border-radius: .35rem;
+  background: #fbfcfe;
+}
+
+.chapter-roadmap figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem .75rem;
+  padding: 0 .2rem .4rem;
+  color: var(--manual-muted);
+  font-size: .83rem;
+}
+
+.chapter-roadmap figcaption strong {
+  color: #25394d;
+  font-size: .92rem;
+}
+
+.chapter-roadmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.chapter-roadmap .roadmap-arrows {
+  fill: none;
+  stroke: #7b93a8;
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+}
+
+.chapter-roadmap rect {
+  fill: #fff;
+  stroke: #b9cad9;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chapter-roadmap .roadmap-key rect {
+  fill: #eaf2fa;
+  stroke: #8ca9c4;
+}
+
+.chapter-roadmap a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.chapter-roadmap a:is(:hover, :focus-visible) rect {
+  fill: #e4eef8;
+  stroke: var(--manual-focus);
+  stroke-width: 2;
+}
+
+.chapter-roadmap text {
+  fill: #213951;
+  font-size: 21px;
+  font-weight: 650;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.chapter-roadmap .roadmap-note {
+  fill: var(--manual-muted);
+  font-size: 16.4px;
+  font-weight: 400;
+}
+
+.chapter-roadmap .roadmap-math {
+  font: italic 19px Georgia, serif;
+}
+
+/* Keep roadmap destinations clear of Quarto's fixed header. */
+main.content :is(#chapter-roadmap, #def-sequence, #def-tail, #def-convergence,
+                 #def-sequence-limit-point, #def-limsup-liminf, #thm-bolzano-weierstrass,
+                 #def-cauchy, #thm-real-cauchy-completeness, #infinite-series) {
+  scroll-margin-top: var(--roadmap-anchor-offset, 4.65rem);
+}
+
+@media (max-width: 991.98px) {
+  body:has(.chapter-roadmap) { --roadmap-anchor-offset: 12.5rem; }
+}
+
+@media (max-width: 520px) {
+  .chapter-roadmap { padding-inline: .3rem; }
+  .chapter-roadmap text { font-size: 22px; }
+  .chapter-roadmap .roadmap-note { font-size: 18px; }
+}
+
+@media (max-width: 360px) {
+  body:has(.chapter-roadmap) { --roadmap-anchor-offset: 14.5rem; }
+}

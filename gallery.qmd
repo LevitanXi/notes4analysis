@@ -1,0 +1,74 @@
+---
+title: Component Gallery
+pagetitle: Component Gallery
+---
+
+## Recall
+
+以下示例展示默认摘要、可折叠证明，以及折叠区域中独立编号的数学环境。
+
+::::: {.recall}
+::: {.recall-title}
+Recall — Basic Properties of Convergent Sequences
+:::
+
+Let $x_n\to x$ and $y_n\to y$, with $\alpha,\beta\in\mathbb R$.
+
+| Property | Condition | Result |
+|:--|:--|:--|
+| Linearity | $x_n\to x$, $y_n\to y$ | $\alpha x_n+\beta y_n\to\alpha x+\beta y$ |
+| Product | $x_n\to x$, $y_n\to y$ | $x_ny_n\to xy$ |
+| Quotient | $y\ne0$ | $x_n/y_n\to x/y$ on a sufficiently late tail |
+| Boundedness | $x_n\to x$ | $\sup_n|x_n|<\infty$ |
+| Order preservation | $x_n\le y_n$ eventually | $x\le y$ |
+
+:::: {.callout-note collapse="true" icon="false" appearance="minimal"}
+## Proofs and technical details
+
+::: {#lem-gallery-recall-uniqueness}
+### Uniqueness of Limits
+
+If $x_n\to x$ and $x_n\to y$, then $x=y$.
+
+**Proof.** If $x\ne y$, set $\varepsilon=|x-y|/2$. A sufficiently late term would be less than $\varepsilon$ from both $x$ and $y$. The triangle inequality would then give $|x-y|<2\varepsilon=|x-y|$.
+:::
+
+::: {#prp-gallery-recall-boundedness}
+### Boundedness
+
+Every convergent real sequence is bounded.
+
+**Proof.** Given $x_n\to x$, take $\varepsilon=1$. The corresponding tail has $|x_n|<|x|+1$. The finitely many preceding terms can be included in a common bound.
+:::
+
+::::
+:::::
+
+The statements in @lem-gallery-recall-uniqueness and @prp-gallery-recall-boundedness retain their own cross-reference targets.
+
+### Source markup
+
+Use a .recall container, a .recall-title for its title, and a nested Quarto callout with collapse enabled for optional details. Independently labelled theorem environments can be nested inside that callout.
+
+~~~markdown
+::::: {.recall}
+::: {.recall-title}
+Recall — Title
+:::
+
+Summary, conditions, formulae, and tables.
+
+:::: {.callout-note collapse="true" icon="false" appearance="minimal"}
+## Proofs and technical details
+
+::: {#lem-unique-label}
+### Lemma title
+
+Lemma statement.
+
+**Proof.** Proof text.
+:::
+
+::::
+:::::
+~~~

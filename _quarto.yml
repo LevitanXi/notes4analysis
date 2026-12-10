@@ -1,0 +1,78 @@
+project:
+  type: website
+  render:
+    - CH01.md
+    - gallery.qmd
+  resources:
+    - recall.js
+    - components/tail-explorer.js
+  preview:
+    host: 127.0.0.1
+    port: 4242
+    browser: false
+
+website:
+  title: Notes for Analysis
+  bread-crumbs: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo-href: CH01.md
+    right:
+      - text: Gallery
+        href: gallery.qmd
+  sidebar:
+    style: docked
+    collapse-level: 2
+    pinned: true
+    contents:
+      - section: Chapter 1 · Sequences and Series
+        contents:
+          - section: Main Text
+            href: CH01.md#ch01-main-text
+            contents:
+              - text: "1.1 The Concept of a Sequence"
+                href: CH01.md#the-concept-of-a-sequence
+              - text: "1.2 Convergence of Sequences"
+                href: CH01.md#convergence-of-sequences
+              - text: "1.3 Limit Points and Subsequences"
+                href: CH01.md#limit-points-and-subsequences
+              - text: "1.4 Upper and Lower Limits"
+                href: CH01.md#upper-and-lower-limits
+              - text: "1.5 The Bolzano–Weierstrass Theorem"
+                href: CH01.md#the-bolzanoweierstrass-theorem
+              - text: "1.6 Cauchy Sequences and Completeness"
+                href: CH01.md#cauchy-sequences-and-completeness
+              - text: "1.7 Infinite Series"
+                href: CH01.md#infinite-series
+              - text: "1.8 Convergence Tests"
+                href: CH01.md#convergence-tests
+              - text: "1.9 Absolute Convergence and Rearrangements"
+                href: CH01.md#absolute-convergence-and-rearrangements
+              - text: "1.10 Structural Review"
+                href: CH01.md#structural-review
+          - text: Applications
+            href: CH01.md#ch01-applications
+          - text: Exploration
+            href: CH01.md#ch01-exploration
+
+format:
+  html:
+    pagetitle: Sequences, Series and Completeness
+    theme: [default, manual.scss]
+    css: components/tail-explorer.css
+    toc: true
+    toc-depth: 3
+    include-after-body:
+      - text: |
+          <script src="recall.js" defer></script>
+          <script src="components/tail-explorer.js" type="module"></script>
+    grid:
+      sidebar-width: 252px
+      body-width: 740px
+      margin-width: 244px
+      gutter-width: 36px
+    filters:
+      - at: pre-quarto
+        path: proof-folds.lua
