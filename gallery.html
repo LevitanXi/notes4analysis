@@ -191,77 +191,12 @@ window.Quarto = {
  <span class="menu-text" id="quarto-sidebar-section-1-label">Chapter 1 · Sequences and Series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./CH01.html#ch01-main-text" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Main Text</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Main Text">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./CH01.html#the-concept-of-a-sequence" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.1 The Concept of a Sequence</span></a>
+  <a href="./CH01.html#ch01-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#convergence-of-sequences" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.2 Convergence of Sequences</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#limit-points-and-subsequences" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.3 Limit Points and Subsequences</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#upper-and-lower-limits" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.4 Upper and Lower Limits</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#the-bolzanoweierstrass-theorem" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.5 The Bolzano–Weierstrass Theorem</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#cauchy-sequences-and-completeness" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.6 Cauchy Sequences and Completeness</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#infinite-series" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.7 Infinite Series</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#convergence-tests" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.8 Convergence Tests</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#absolute-convergence-and-rearrangements" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.9 Absolute Convergence and Rearrangements</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./CH01.html#structural-review" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.10 Structural Review</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./CH01.html#ch01-applications" class="sidebar-item-text sidebar-link">
@@ -287,7 +222,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#recall" id="toc-recall" class="nav-link active" data-scroll-target="#recall">Recall</a>
-  <ul class="collapse">
+  <ul>
   <li><a href="#source-markup" id="toc-source-markup" class="nav-link" data-scroll-target="#source-markup">Source markup</a></li>
   </ul></li>
   </ul>
@@ -521,7 +456,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/LevitanXi\.github\.io\/notes4analysis\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -31,6 +31,21 @@ const sequences = {
       };
     }
   },
+  threePhase: {
+    label: 'x₃ₖ₊₁ = 1/(3k+1), x₃ₖ₊₂ = −1/(3k+2), x₃ₖ = 0',
+    value: n => n % 3 === 1 ? 1 / n : n % 3 === 2 ? -1 / n : 0,
+    domain: [-0.6, 1.1],
+    ticks: [-0.5, 0, 0.5, 1],
+    envelope(n) {
+      const positive = n + (1 - n % 3 + 3) % 3;
+      const negative = n + (2 - n % 3 + 3) % 3;
+      return {
+        lower: { value: -1 / negative, label: unitFraction(negative, '−'), attained: true, denominator: negative },
+        upper: { value: 1 / positive, label: unitFraction(positive), attained: true, denominator: positive, index: positive },
+        reason: 'The first index congruent to 1 modulo 3 (' + positive + ') gives the maximum; the first congruent to 2 (' + negative + ') gives the minimum. Every third term is 0.'
+      };
+    }
+  },
   alternating: {
     label: '(−1)ⁿ',
     value: n => n % 2 === 0 ? 1 : -1,
