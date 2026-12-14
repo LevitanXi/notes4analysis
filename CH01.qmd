@@ -1,0 +1,13 @@
+---
+title: Chapter 1
+search: false
+format:
+  html:
+    toc: false
+---
+
+<script>
+  window.location.replace("functional-analysis/CH01.html" + window.location.search + window.location.hash);
+</script>
+
+[Continue to Chapter 1](functional-analysis/CH01.md)

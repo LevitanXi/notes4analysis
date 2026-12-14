@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 405" role="img" aria-labelledby="title desc">
+<title id="title">Rectangle and triangle for a Cauchy product</title>
+<desc id="desc">For indices zero through four, the left panel highlights all terms a i b j in a five by five rectangle. The right panel highlights the terms with i plus j at most four, forming a triangle. Both arrays continue beyond the pictured terms.</desc>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#30465a}.head{font-size:18px;font-weight:600}.caption{font-size:15px;fill:#5e7384}.axis{font-size:15px;fill:#617589;text-anchor:middle}.item{font-size:17px;text-anchor:middle;dominant-baseline:central}.faint{fill:#aeb9c1}.dots{font-size:23px;fill:#8a9aa6;text-anchor:middle}</style>
+<text x="50" y="27" class="head">Product of partial sums</text>
+<text x="50" y="50" class="caption">A₄ B₄: 0 ≤ i ≤ 4, 0 ≤ j ≤ 4</text>
+<text x="501" y="27" class="head">Cauchy product partial sum</text>
+<text x="501" y="50" class="caption">c₀ + ··· + c₄: i + j ≤ 4</text>
+<text x="116" y="78" class="axis">0</text>
+<text x="177" y="78" class="axis">1</text>
+<text x="238" y="78" class="axis">2</text>
+<text x="299" y="78" class="axis">3</text>
+<text x="360" y="78" class="axis">4</text>
+<text x="60" y="78" class="axis">i / j</text>
+<text x="60" y="120" class="axis">0</text>
+<rect x="88" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="115" y="112" class="item">a₀b₀</text>
+<rect x="149" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="176" y="112" class="item">a₀b₁</text>
+<rect x="210" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="237" y="112" class="item">a₀b₂</text>
+<rect x="271" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="298" y="112" class="item">a₀b₃</text>
+<rect x="332" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="359" y="112" class="item">a₀b₄</text>
+<text x="412" y="120" class="dots">⋯</text>
+<text x="60" y="171" class="axis">1</text>
+<rect x="88" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="115" y="163" class="item">a₁b₀</text>
+<rect x="149" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="176" y="163" class="item">a₁b₁</text>
+<rect x="210" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="237" y="163" class="item">a₁b₂</text>
+<rect x="271" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="298" y="163" class="item">a₁b₃</text>
+<rect x="332" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="359" y="163" class="item">a₁b₄</text>
+<text x="412" y="171" class="dots">⋯</text>
+<text x="60" y="222" class="axis">2</text>
+<rect x="88" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="115" y="214" class="item">a₂b₀</text>
+<rect x="149" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="176" y="214" class="item">a₂b₁</text>
+<rect x="210" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="237" y="214" class="item">a₂b₂</text>
+<rect x="271" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="298" y="214" class="item">a₂b₃</text>
+<rect x="332" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="359" y="214" class="item">a₂b₄</text>
+<text x="412" y="222" class="dots">⋯</text>
+<text x="60" y="273" class="axis">3</text>
+<rect x="88" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="115" y="265" class="item">a₃b₀</text>
+<rect x="149" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="176" y="265" class="item">a₃b₁</text>
+<rect x="210" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="237" y="265" class="item">a₃b₂</text>
+<rect x="271" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="298" y="265" class="item">a₃b₃</text>
+<rect x="332" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="359" y="265" class="item">a₃b₄</text>
+<text x="412" y="273" class="dots">⋯</text>
+<text x="60" y="324" class="axis">4</text>
+<rect x="88" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="115" y="316" class="item">a₄b₀</text>
+<rect x="149" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="176" y="316" class="item">a₄b₁</text>
+<rect x="210" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="237" y="316" class="item">a₄b₂</text>
+<rect x="271" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="298" y="316" class="item">a₄b₃</text>
+<rect x="332" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="359" y="316" class="item">a₄b₄</text>
+<text x="412" y="324" class="dots">⋯</text>
+<text x="116" y="368" class="dots">⋮</text>
+<text x="177" y="368" class="dots">⋮</text>
+<text x="238" y="368" class="dots">⋮</text>
+<text x="299" y="368" class="dots">⋮</text>
+<text x="360" y="368" class="dots">⋮</text>
+<text x="567" y="78" class="axis">0</text>
+<text x="628" y="78" class="axis">1</text>
+<text x="689" y="78" class="axis">2</text>
+<text x="750" y="78" class="axis">3</text>
+<text x="811" y="78" class="axis">4</text>
+<text x="511" y="78" class="axis">i / j</text>
+<text x="511" y="120" class="axis">0</text>
+<rect x="539" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="566" y="112" class="item">a₀b₀</text>
+<rect x="600" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="627" y="112" class="item">a₀b₁</text>
+<rect x="661" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="688" y="112" class="item">a₀b₂</text>
+<rect x="722" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="749" y="112" class="item">a₀b₃</text>
+<rect x="783" y="90" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="810" y="112" class="item">a₀b₄</text>
+<text x="863" y="120" class="dots">⋯</text>
+<text x="511" y="171" class="axis">1</text>
+<rect x="539" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="566" y="163" class="item">a₁b₀</text>
+<rect x="600" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="627" y="163" class="item">a₁b₁</text>
+<rect x="661" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="688" y="163" class="item">a₁b₂</text>
+<rect x="722" y="141" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="749" y="163" class="item">a₁b₃</text>
+<rect x="783" y="141" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="810" y="163" class="item faint">a₁b₄</text>
+<text x="863" y="171" class="dots">⋯</text>
+<text x="511" y="222" class="axis">2</text>
+<rect x="539" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="566" y="214" class="item">a₂b₀</text>
+<rect x="600" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="627" y="214" class="item">a₂b₁</text>
+<rect x="661" y="192" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="688" y="214" class="item">a₂b₂</text>
+<rect x="722" y="192" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="749" y="214" class="item faint">a₂b₃</text>
+<rect x="783" y="192" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="810" y="214" class="item faint">a₂b₄</text>
+<text x="863" y="222" class="dots">⋯</text>
+<text x="511" y="273" class="axis">3</text>
+<rect x="539" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="566" y="265" class="item">a₃b₀</text>
+<rect x="600" y="243" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="627" y="265" class="item">a₃b₁</text>
+<rect x="661" y="243" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="688" y="265" class="item faint">a₃b₂</text>
+<rect x="722" y="243" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="749" y="265" class="item faint">a₃b₃</text>
+<rect x="783" y="243" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="810" y="265" class="item faint">a₃b₄</text>
+<text x="863" y="273" class="dots">⋯</text>
+<text x="511" y="324" class="axis">4</text>
+<rect x="539" y="294" width="54" height="44" rx="9" fill="#e6f0f6" stroke="#8daec3" stroke-width="1.4"/><text x="566" y="316" class="item">a₄b₀</text>
+<rect x="600" y="294" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="627" y="316" class="item faint">a₄b₁</text>
+<rect x="661" y="294" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="688" y="316" class="item faint">a₄b₂</text>
+<rect x="722" y="294" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="749" y="316" class="item faint">a₄b₃</text>
+<rect x="783" y="294" width="54" height="44" rx="9" fill="#f8f9fa" stroke="#e2e7eb" stroke-width="1.4"/><text x="810" y="316" class="item faint">a₄b₄</text>
+<text x="863" y="324" class="dots">⋯</text>
+<text x="567" y="368" class="dots">⋮</text>
+<text x="628" y="368" class="dots">⋮</text>
+<text x="689" y="368" class="dots">⋮</text>
+<text x="750" y="368" class="dots">⋮</text>
+<text x="811" y="368" class="dots">⋮</text>
+</svg>

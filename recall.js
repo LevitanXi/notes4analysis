@@ -28,4 +28,8 @@ function revealRecallTarget() {
 }
 
 window.addEventListener('hashchange', revealRecallTarget);
-window.addEventListener('load', revealRecallTarget);
+if (document.readyState === 'complete') {
+  revealRecallTarget();
+} else {
+  window.addEventListener('load', revealRecallTarget);
+}

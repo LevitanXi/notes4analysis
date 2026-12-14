@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" role="img" aria-labelledby="title desc">
+<title id="title">A double series with different iterated sums</title>
+<desc id="desc">The diagonal entries are one, the entries immediately to their right are negative one, and all others are zero. Each row sums to zero; the first column sums to one and all later columns sum to zero.</desc>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#30465a}.label{font-size:17px}.value{font-size:23px;font-weight:600;text-anchor:middle;dominant-baseline:central}.zero{fill:#aab5bf;font-weight:400}.dots{font-size:25px;fill:#8393a1;text-anchor:middle}.note{font-size:15px;fill:#617589}</style>
+<text x="72" y="29" class="label">i ↓ / j →</text>
+<text x="186" y="32" class="label" text-anchor="middle">1</text>
+<text x="264" y="32" class="label" text-anchor="middle">2</text>
+<text x="342" y="32" class="label" text-anchor="middle">3</text>
+<text x="420" y="32" class="label" text-anchor="middle">4</text>
+<text x="498" y="32" class="label" text-anchor="middle">5</text>
+<text x="576" y="32" class="label" text-anchor="middle">6</text>
+<text x="114" y="84" class="label" text-anchor="middle">1</text>
+<rect x="154" y="49" width="64" height="54" rx="11" fill="#e7f0f6" stroke="#8baec4" stroke-width="1.5"/><text x="186" y="76" class="value">1</text>
+<rect x="232" y="49" width="64" height="54" rx="11" fill="#edf3f1" stroke="#9bb9af" stroke-width="1.5"/><text x="264" y="76" class="value">−1</text>
+<rect x="310" y="49" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="342" y="76" class="value zero">0</text>
+<rect x="388" y="49" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="420" y="76" class="value zero">0</text>
+<rect x="466" y="49" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="498" y="76" class="value zero">0</text>
+<rect x="544" y="49" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="576" y="76" class="value zero">0</text>
+<text x="637" y="84" class="dots">⋯</text>
+<text x="114" y="150" class="label" text-anchor="middle">2</text>
+<rect x="154" y="115" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="186" y="142" class="value zero">0</text>
+<rect x="232" y="115" width="64" height="54" rx="11" fill="#e7f0f6" stroke="#8baec4" stroke-width="1.5"/><text x="264" y="142" class="value">1</text>
+<rect x="310" y="115" width="64" height="54" rx="11" fill="#edf3f1" stroke="#9bb9af" stroke-width="1.5"/><text x="342" y="142" class="value">−1</text>
+<rect x="388" y="115" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="420" y="142" class="value zero">0</text>
+<rect x="466" y="115" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="498" y="142" class="value zero">0</text>
+<rect x="544" y="115" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="576" y="142" class="value zero">0</text>
+<text x="637" y="150" class="dots">⋯</text>
+<text x="114" y="216" class="label" text-anchor="middle">3</text>
+<rect x="154" y="181" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="186" y="208" class="value zero">0</text>
+<rect x="232" y="181" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="264" y="208" class="value zero">0</text>
+<rect x="310" y="181" width="64" height="54" rx="11" fill="#e7f0f6" stroke="#8baec4" stroke-width="1.5"/><text x="342" y="208" class="value">1</text>
+<rect x="388" y="181" width="64" height="54" rx="11" fill="#edf3f1" stroke="#9bb9af" stroke-width="1.5"/><text x="420" y="208" class="value">−1</text>
+<rect x="466" y="181" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="498" y="208" class="value zero">0</text>
+<rect x="544" y="181" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="576" y="208" class="value zero">0</text>
+<text x="637" y="216" class="dots">⋯</text>
+<text x="114" y="282" class="label" text-anchor="middle">4</text>
+<rect x="154" y="247" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="186" y="274" class="value zero">0</text>
+<rect x="232" y="247" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="264" y="274" class="value zero">0</text>
+<rect x="310" y="247" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="342" y="274" class="value zero">0</text>
+<rect x="388" y="247" width="64" height="54" rx="11" fill="#e7f0f6" stroke="#8baec4" stroke-width="1.5"/><text x="420" y="274" class="value">1</text>
+<rect x="466" y="247" width="64" height="54" rx="11" fill="#edf3f1" stroke="#9bb9af" stroke-width="1.5"/><text x="498" y="274" class="value">−1</text>
+<rect x="544" y="247" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="576" y="274" class="value zero">0</text>
+<text x="637" y="282" class="dots">⋯</text>
+<text x="114" y="348" class="label" text-anchor="middle">5</text>
+<rect x="154" y="313" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="186" y="340" class="value zero">0</text>
+<rect x="232" y="313" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="264" y="340" class="value zero">0</text>
+<rect x="310" y="313" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="342" y="340" class="value zero">0</text>
+<rect x="388" y="313" width="64" height="54" rx="11" fill="#f8f9fa" stroke="#e1e6ea" stroke-width="1.5"/><text x="420" y="340" class="value zero">0</text>
+<rect x="466" y="313" width="64" height="54" rx="11" fill="#e7f0f6" stroke="#8baec4" stroke-width="1.5"/><text x="498" y="340" class="value">1</text>
+<rect x="544" y="313" width="64" height="54" rx="11" fill="#edf3f1" stroke="#9bb9af" stroke-width="1.5"/><text x="576" y="340" class="value">−1</text>
+<text x="637" y="348" class="dots">⋯</text>
+<text x="186" y="402" class="dots">⋮</text>
+<text x="264" y="402" class="dots">⋮</text>
+<text x="342" y="402" class="dots">⋮</text>
+<text x="420" y="402" class="dots">⋮</text>
+<text x="498" y="402" class="dots">⋮</text>
+<text x="576" y="402" class="dots">⋮</text>
+<text x="86" y="444" class="note">Rows: 1 − 1 = 0</text>
+<text x="362" y="444" class="note">Columns: 1, then −1 + 1 = 0</text>
+<text x="86" y="469" class="note">The array continues downwards and to the right.</text>
+</svg>

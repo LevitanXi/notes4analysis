@@ -1,11 +1,14 @@
 project:
   type: website
   render:
-    - CH01.md
+    - functional-analysis/CH01.md
+    - functional-analysis/CH02.md
+    - CH01.qmd
     - gallery.qmd
   resources:
     - recall.js
     - components/tail-explorer.js
+    - components/linear-interpolation.js
   preview:
     host: 127.0.0.1
     port: 4242
@@ -18,8 +21,10 @@ website:
     location: navbar
     type: overlay
   navbar:
-    logo-href: CH01.md
+    logo-href: /functional-analysis/CH01.html
     right:
+      - text: Main Text
+        href: functional-analysis/CH01.md#ch01-main-text
       - text: Gallery
         href: gallery.qmd
   sidebar:
@@ -27,26 +32,46 @@ website:
     collapse-level: 2
     pinned: true
     contents:
-      - section: Chapter 1 · Sequences and Series
+      - section: Functional Analysis
         contents:
-          - text: Main Text
-            href: CH01.md#ch01-main-text
-          - text: Applications
-            href: CH01.md#ch01-applications
-          - text: Exploration
-            href: CH01.md#ch01-exploration
+          - section: Chapter 1 · Sequences and Series
+            contents:
+              - text: Main Text
+                href: functional-analysis/CH01.md#ch01-main-text
+              - text: Applications
+                href: functional-analysis/CH01.md#ch01-applications
+              - text: Exercises
+                href: functional-analysis/CH01.md#ch01-exercises
+              - text: Exploration
+                href: functional-analysis/CH01.md#ch01-exploration
+          - section: Chapter 2 · Convexity and Inequalities
+            contents:
+              - text: Main Text
+                href: functional-analysis/CH02.md#ch02-main-text
 
 format:
   html:
-    pagetitle: Sequences, Series and Completeness
     theme: [default, manual.scss]
-    css: components/tail-explorer.css
+    css:
+      - components/tail-explorer.css
+      - components/linear-interpolation.css
     toc: true
     toc-depth: 4
     include-after-body:
       - text: |
-          <script src="recall.js" defer></script>
-          <script src="components/tail-explorer.js" type="module"></script>
+          <script>
+          (() => {
+            const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+            const recall = document.createElement("script");
+            recall.src = offset + "recall.js";
+            recall.defer = true;
+            document.head.append(recall);
+            const explorer = document.createElement("script");
+            explorer.type = "module";
+            explorer.src = offset + "components/tail-explorer.js";
+            document.head.append(explorer);
+          })();
+          </script>
     grid:
       sidebar-width: 252px
       body-width: 740px
