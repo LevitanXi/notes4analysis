@@ -205,6 +205,18 @@ window.Quarto = {
  <span class="menu-text">Main Text</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH02.html#ch02-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH02.html#ch02-exploration" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploration</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -223,7 +235,21 @@ window.Quarto = {
   <ul>
   <li><a href="#limits-and-continuity" id="toc-limits-and-continuity" class="nav-link" data-scroll-target="#limits-and-continuity">2.1 Limits and Continuity</a></li>
   <li><a href="#differentiation-and-estimates" id="toc-differentiation-and-estimates" class="nav-link" data-scroll-target="#differentiation-and-estimates">2.2 Differentiation and Estimates</a></li>
+  <li><a href="#basic-inequalities-between-means" id="toc-basic-inequalities-between-means" class="nav-link" data-scroll-target="#basic-inequalities-between-means">2.3 Basic Inequalities Between Means</a></li>
+  <li><a href="#convex-sets" id="toc-convex-sets" class="nav-link" data-scroll-target="#convex-sets">2.4 Convex Sets</a></li>
+  <li><a href="#convex-functions" id="toc-convex-functions" class="nav-link" data-scroll-target="#convex-functions">2.5 Convex Functions</a></li>
+  <li><a href="#jensens-inequality" id="toc-jensens-inequality" class="nav-link" data-scroll-target="#jensens-inequality">2.6 Jensen’s Inequality</a>
+  <ul class="collapse">
+  <li><a href="#returning-to-amgm" id="toc-returning-to-amgm" class="nav-link" data-scroll-target="#returning-to-amgm">Returning to AM–GM</a></li>
   </ul></li>
+  <li><a href="#weighted-amgm-and-youngs-inequality" id="toc-weighted-amgm-and-youngs-inequality" class="nav-link" data-scroll-target="#weighted-amgm-and-youngs-inequality">2.7 Weighted AM–GM and Young’s Inequality</a></li>
+  <li><a href="#hölder-and-cauchyschwarz" id="toc-hölder-and-cauchyschwarz" class="nav-link" data-scroll-target="#hölder-and-cauchyschwarz">2.8 Hölder and Cauchy–Schwarz</a></li>
+  <li><a href="#minkowskis-inequality" id="toc-minkowskis-inequality" class="nav-link" data-scroll-target="#minkowskis-inequality">2.9 Minkowski’s Inequality</a></li>
+  <li><a href="#generalised-means" id="toc-generalised-means" class="nav-link" data-scroll-target="#generalised-means">2.10 Generalised Means</a></li>
+  <li><a href="#power-means" id="toc-power-means" class="nav-link" data-scroll-target="#power-means">2.11 Power Means</a></li>
+  </ul></li>
+  <li><a href="#ch02-applications" id="toc-ch02-applications" class="nav-link" data-scroll-target="#ch02-applications">Applications</a></li>
+  <li><a href="#ch02-exploration" id="toc-ch02-exploration" class="nav-link" data-scroll-target="#ch02-exploration">Exploration</a></li>
   </ul>
 </nav>
     </div>
@@ -249,6 +275,7 @@ window.Quarto = {
 </header>
 
 
+<p>这一章在整本笔记的主线中是一章工具：我们从熟悉的均值不等式出发，研究凸性如何比较函数值与平均，再建立后面会反复使用的 Hölder 和 Minkowski 不等式。这些结果也为进入泛函分析提供自然的逻辑接口：凸组合让我们能够讨论空间中的凸性，Cauchy–Schwarz 与内积相连，而 Minkowski 给出范数的三角不等式。它们如何用于更一般的对象，以及需要补充哪些条件，我们会在 Applications 和 Exploration 中具体讨论。</p>
 <section id="ch02-main-text" class="level1">
 <h1>Main Text</h1>
 <section id="limits-and-continuity" class="level2">
@@ -492,10 +519,489 @@ C=\frac{f(x)-P_m(x)}{(x-a)^{m+1}},
 </div>
 </div>
 </div>
-<p>例如，若 <span class="math inline">\(f\)</span> 在一个区间内可微且 <span class="math inline">\(|f'|\le M\)</span>，中值定理就给出该区间内任意两点之间的估计 <span class="math inline">\(|f(y)-f(x)|\le M|y-x|\)</span>。后面讨论凸函数时，我们会从估计一条割线的斜率，转到比较不同割线的斜率。为此，先要看清两点之间的线段，以及线段上的点怎样用两个端点表示。</p>
-
-
+<p>例如，若 <span class="math inline">\(f\)</span> 在一个区间内可微且 <span class="math inline">\(|f'|\le M\)</span>，中值定理就给出该区间内任意两点之间的估计 <span class="math inline">\(|f(y)-f(x)|\le M|y-x|\)</span>。后面讨论凸函数时，我们会从估计一条割线的斜率，转到比较不同割线的斜率。</p>
 </section>
+<section id="basic-inequalities-between-means" class="level2">
+<h2 class="anchored" data-anchor-id="basic-inequalities-between-means">2.3 Basic Inequalities Between Means</h2>
+<p>先看一个已经熟悉的问题：给定若干正数，算术平均、几何平均和调和平均为什么总是按照固定的顺序排列？这些平均值对同一组数据采取了不同的运算，但它们之间的比较并不是偶然的计算结果。我们先给出一个代数证明，再追问这种不等式背后的共同结构。</p>
+<div id="def-basic-means" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Arithmetic, Geometric and Harmonic Means)</strong></span> For <span class="math inline">\(a_1,\ldots,a_n&gt;0\)</span>, define <span class="math display">\[
+A_n=\frac1n\sum_{i=1}^n a_i,\qquad
+G_n=\left(\prod_{i=1}^n a_i\right)^{1/n},\qquad
+H_n=\frac{n}{\sum_{i=1}^n a_i^{-1}}.
+\]</span></p>
+</div>
+<div id="thm-basic-means" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (AM–GM–HM)</strong></span> For <span class="math inline">\(a_1,\ldots,a_n&gt;0\)</span>, <span class="math display">\[
+A_n\ge G_n\ge H_n.
+\]</span> Equality in either inequality holds if and only if <span class="math inline">\(a_1=\cdots=a_n\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For two nonnegative numbers, <span class="math inline">\((\sqrt{x}-\sqrt y)^2\ge0\)</span> gives <span class="math inline">\((x+y)/2\ge\sqrt{xy}\)</span>, with equality exactly when <span class="math inline">\(x=y\)</span>. Suppose AM–GM holds for <span class="math inline">\(m\)</span> positive numbers. Given <span class="math inline">\(2m\)</span> positive numbers, let <span class="math inline">\(G_1,G_2\)</span> and <span class="math inline">\(A_1,A_2\)</span> be the geometric and arithmetic means of the first and second halves. Then <span class="math display">\[
+\left(\prod_{i=1}^{2m}a_i\right)^{1/(2m)}
+=\sqrt{G_1G_2}\le\frac{G_1+G_2}{2}
+\le\frac{A_1+A_2}{2}.
+\]</span> The final expression is the arithmetic mean of all <span class="math inline">\(2m\)</span> entries. Equality requires equality in both applications of AM–GM and in the two-number inequality, so all entries are equal. Starting with <span class="math inline">\(m=1\)</span>, induction proves the claim for every power of two.</p>
+<p>For arbitrary <span class="math inline">\(n\)</span>, choose a power of two <span class="math inline">\(N\ge n\)</span> and put <span class="math inline">\(A=A_n\)</span>. Append <span class="math inline">\(N-n\)</span> copies of <span class="math inline">\(A\)</span> to <span class="math inline">\(a_1,\ldots,a_n\)</span>. The enlarged list still has arithmetic mean <span class="math inline">\(A\)</span>, so <span class="math display">\[
+\left(A^{N-n}\prod_{i=1}^n a_i\right)^{1/N}\le A.
+\]</span> Since <span class="math inline">\(A&gt;0\)</span>, this gives <span class="math inline">\(G_n\le A\)</span>. Equality holds exactly when all entries in the enlarged list, hence all <span class="math inline">\(a_i\)</span>, equal <span class="math inline">\(A\)</span>.</p>
+<p>Apply AM–GM to <span class="math inline">\(a_1^{-1},\ldots,a_n^{-1}\)</span>. Their arithmetic and geometric means are <span class="math inline">\(1/H_n\)</span> and <span class="math inline">\(1/G_n\)</span>, respectively. Taking reciprocals gives <span class="math inline">\(H_n\le G_n\)</span>, with the same equality condition.</p>
+</div>
+</div>
+</div>
+</div>
+<p>在补足到 <span class="math inline">\(2^m\)</span> 项的证明中，新添的数必须是<strong>原来 <span class="math inline">\(n\)</span> 个数的算术平均</strong>，这样补充后平均值才不会改变。上面的证明先利用两个数的比较，再扩展到任意有限多个数；下一个证明则从乘积为 <span class="math inline">\(1\)</span> 的情形出发。</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>An Alternative Proof of AM–GM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>First suppose <span class="math inline">\(x_1,\ldots,x_n&gt;0\)</span> and <span class="math inline">\(\prod_i x_i\ge1\)</span>. We prove <span class="math inline">\(\sum_i x_i\ge n\)</span> by induction. The assertion is immediate for <span class="math inline">\(n=1\)</span>. Assume it holds for <span class="math inline">\(n-1\)</span> numbers and order the <span class="math inline">\(n\)</span> entries as <span class="math inline">\(x_1\le\cdots\le x_n\)</span>. If <span class="math inline">\(x_1\ge1\)</span>, their sum is at least <span class="math inline">\(n\)</span>. Otherwise, the product condition implies <span class="math inline">\(x_n&gt;1\)</span>. Replace <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_n\)</span> by their product. The resulting <span class="math inline">\(n-1\)</span> numbers still have product at least <span class="math inline">\(1\)</span>, so <span class="math display">\[
+x_2+\cdots+x_{n-1}+x_1x_n\ge n-1.
+\]</span> Since <span class="math inline">\(x_1&lt;1&lt;x_n\)</span>, we also have <span class="math inline">\(x_1+x_n-x_1x_n=1+(x_n-1)(1-x_1)\ge1\)</span>. Adding gives <span class="math inline">\(\sum_i x_i\ge n\)</span>.</p>
+<p>For arbitrary <span class="math inline">\(a_i&gt;0\)</span>, put <span class="math inline">\(G=(\prod_i a_i)^{1/n}\)</span> and apply the result to <span class="math inline">\(x_i=a_i/G\)</span>. Their product is <span class="math inline">\(1\)</span>, hence <span class="math inline">\(\sum_i a_i/G\ge n\)</span>, which is AM–GM.</p>
+</div>
+</div>
+</div>
+<p>两种证明都依靠代数运算。现在换一种观察方式：由于 <span class="math inline">\(\log\)</span> 严格递增，对 <span class="math inline">\(G_n\le A_n\)</span> 两边取对数，得到一个等价的比较： <span class="math display">\[
+\frac1n\sum_{i=1}^n\log a_i
+=\log G_n
+\le\log A_n
+=\log\left(\frac1n\sum_{i=1}^n a_i\right).
+\]</span> 左边是先计算各个 <span class="math inline">\(\log a_i\)</span>，再取算术平均；右边是先取 <span class="math inline">\(a_i\)</span> 的算术平均，再计算对数。对于两个正数，这就变成 <span class="math display">\[
+\frac{\log x+\log y}{2}\le\log\left(\frac{x+y}{2}\right).
+\]</span> 为什么在对数函数下，先取平均的结果不小于先计算函数值再取平均？这是一个关于函数的普遍问题。为了讨论不只是中点、而是不同权重的平均，我们先从两点之间的线段开始；稍后会用凸性和 Jensen 不等式回到这个比较。</p>
+</section>
+<section id="convex-sets" class="level2">
+<h2 class="anchored" data-anchor-id="convex-sets">2.4 Convex Sets</h2>
+<p>在实数中，两点 <span class="math inline">\(x&lt;y\)</span> 之间的数可以通过大小关系描述。一般实向量空间没有这样的自然顺序，但我们仍然可以从 <span class="math inline">\(x\)</span> 沿位移 <span class="math inline">\(y-x\)</span> 移动： <span class="math display">\[
+x+t(y-x)=(1-t)x+ty.
+\]</span> 当 <span class="math inline">\(t=0\)</span> 或 <span class="math inline">\(t=1\)</span> 时，得到两个端点；当 <span class="math inline">\(0&lt;t&lt;1\)</span> 时，得到它们之间的点。允许 <span class="math inline">\(t&lt;0\)</span> 或 <span class="math inline">\(t&gt;1\)</span> 则会走到线段的延长线上。</p>
+<p>两个系数之和为 <span class="math inline">\(1\)</span> 还有一个作用：如果同时将 <span class="math inline">\(x,y\)</span> 平移 <span class="math inline">\(c\)</span>，组合点也恰好平移 <span class="math inline">\(c\)</span>。系数都非负则等价于 <span class="math inline">\(t\in[0,1]\)</span>。如果希望对一个集合中的点进行这样的组合，还需要保证所得的点不会离开集合。</p>
+<div id="def-ch2-convex-set" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Convex Set)</strong></span> Let <span class="math inline">\(V\)</span> be a real vector space. A subset <span class="math inline">\(D\subseteq V\)</span> is <strong>convex</strong> if, for all <span class="math inline">\(x,y\in D\)</span> and <span class="math inline">\(t\in[0,1]\)</span>, <span class="math display">\[
+(1-t)x+ty\in D.
+\]</span> Equivalently, the entire line segment joining any two points of <span class="math inline">\(D\)</span> lies in <span class="math inline">\(D\)</span>.</p>
+</div>
+<div id="exm-ch2-convex-sets" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Examples and a Non-example)</strong></span> Intervals in <span class="math inline">\(\mathbb R\)</span> and linear subspaces of a real vector space are convex. The disk <span class="math inline">\(D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}\)</span> is convex: if <span class="math inline">\(u,v\in D\)</span> and <span class="math inline">\(0\le t\le1\)</span>, then <span class="math display">\[
+\begin{aligned}
+|(1-t)u+tv|^2
+&amp;=(1-t)|u|^2+t|v|^2-t(1-t)|u-v|^2\\
+&amp;\le(1-t)|u|^2+t|v|^2\le1,
+\end{aligned}
+\]</span> where <span class="math inline">\(|u|^2\)</span> denotes the sum of the squares of the two coordinates. The circle <span class="math inline">\(\{(x,y):x^2+y^2=1\}\)</span> is not convex: it contains <span class="math inline">\((1,0)\)</span> and <span class="math inline">\((-1,0)\)</span> but not their midpoint.</p>
+</div>
+<p>定义只要求两点的组合留在集合中；而均值涉及任意有限多个数。我们需要先确认：两点的条件足以控制有限次组合。</p>
+<div id="prp-ch2-finite-convex-combinations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (Finite Convex Combinations)</strong></span> A set <span class="math inline">\(D\subseteq V\)</span> is convex if and only if, for every <span class="math inline">\(n\ge1\)</span>, every <span class="math inline">\(x_1,\ldots,x_n\in D\)</span>, and every <span class="math inline">\(t_i\ge0\)</span> with <span class="math inline">\(\sum_{i=1}^n t_i=1\)</span>, <span class="math display">\[
+\sum_{i=1}^n t_i x_i\in D.
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Assume <span class="math inline">\(D\)</span> is convex. The assertion is immediate for <span class="math inline">\(n=1,2\)</span>. Suppose it holds for <span class="math inline">\(n-1\)</span> points. If <span class="math inline">\(t_1=1\)</span>, the combination is <span class="math inline">\(x_1\)</span>. Otherwise define <span class="math inline">\(s_i=t_i/(1-t_1)\)</span> for <span class="math inline">\(2\le i\le n\)</span>. The <span class="math inline">\(s_i\)</span> are nonnegative and sum to <span class="math inline">\(1\)</span>, so <span class="math inline">\(z=\sum_{i=2}^n s_i x_i\in D\)</span> by induction. Convexity gives <span class="math display">\[
+\sum_{i=1}^n t_i x_i=t_1x_1+(1-t_1)z\in D.
+\]</span> Conversely, take <span class="math inline">\(n=2\)</span>, <span class="math inline">\(t_1=1-t\)</span> and <span class="math inline">\(t_2=t\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>这里的关键是把余下的系数重新归一化，让多个点的组合变成两个点的组合。证明 Jensen 不等式时，我们会再次使用同一方法。</p>
+</section>
+<section id="convex-functions" class="level2">
+<h2 class="anchored" data-anchor-id="convex-functions">2.5 Convex Functions</h2>
+<p>有了凸集，线段上的点都留在函数的定义域中，可以比较两种操作：先对输入取平均再计算函数值，或者先计算函数值再取平均。对一元函数，后者 <span class="math inline">\((1-t)f(x)+tf(y)\)</span> 正是图像上两点 <span class="math inline">\((x,f(x))\)</span>、<span class="math inline">\((y,f(y))\)</span> 之间的弦在横坐标 <span class="math inline">\((1-t)x+ty\)</span> 处的高度。如果函数值总不高于这条弦，我们称函数为凸函数。</p>
+<div id="def-ch2-convex-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Convex Function)</strong></span> Let <span class="math inline">\(D\)</span> be a convex subset of a real vector space. A function <span class="math inline">\(f:D\to\mathbb R\)</span> is <strong>convex</strong> if, for all <span class="math inline">\(x,y\in D\)</span> and <span class="math inline">\(t\in[0,1]\)</span>, <span class="math display">\[
+f((1-t)x+ty)\le(1-t)f(x)+tf(y).
+\]</span> It is <strong>strictly convex</strong> if the inequality is strict whenever <span class="math inline">\(x\ne y\)</span> and <span class="math inline">\(0&lt;t&lt;1\)</span>. The function <span class="math inline">\(f\)</span> is (strictly) <strong>concave</strong> if <span class="math inline">\(-f\)</span> is (strictly) convex.</p>
+</div>
+<div id="exm-ch2-convex-functions" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Examples)</strong></span> The function <span class="math inline">\(f(x)=x^2\)</span> is strictly convex on <span class="math inline">\(\mathbb R\)</span>, because <span class="math display">\[
+(1-t)x^2+ty^2-((1-t)x+ty)^2=t(1-t)(x-y)^2.
+\]</span> Every function <span class="math inline">\(f(x)=mx+b\)</span> on <span class="math inline">\(\mathbb R\)</span> is both convex and concave, since equality holds in the defining inequality. The function <span class="math inline">\(\log x\)</span> is strictly concave on <span class="math inline">\((0,\infty)\)</span>; this follows from its second derivative, as shown below.</p>
+</div>
+<p>凸函数的定义适用于一般实向量空间，不依赖坐标或导数。我们先保留这一本来的范围：凸性既可以通过每条线段上的限制来检查，也可以由函数图像上方的点组成的集合来判断。</p>
+<div id="prp-ch2-convex-geometric-characterisations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Convexity on Line Segments and the Epigraph)</strong></span> Let <span class="math inline">\(D\)</span> be a convex subset of a real vector space <span class="math inline">\(V\)</span> and <span class="math inline">\(f:D\to\mathbb R\)</span>. The following are equivalent:</p>
+<ol type="1">
+<li><span class="math inline">\(f\)</span> is convex on <span class="math inline">\(D\)</span>.</li>
+<li>For every <span class="math inline">\(x,y\in D\)</span>, the restriction of <span class="math inline">\(f\)</span> to the segment <span class="math inline">\([x,y]=\{(1-t)x+ty:0\le t\le1\}\)</span> is convex.</li>
+<li>The set <span class="math display">\[
+\operatorname{epi}(f)=\{(x,r)\in D\times\mathbb R:r\ge f(x)\}
+\]</span> is convex in <span class="math inline">\(V\times\mathbb R\)</span>.</li>
+</ol>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(f\)</span> is convex, its restriction to each segment is convex. Conversely, any <span class="math inline">\(x,y\in D\)</span> lie on <span class="math inline">\([x,y]\)</span>; convexity of that restriction gives the defining inequality for <span class="math inline">\(f\)</span> at <span class="math inline">\(x,y\)</span>.</p>
+<p>If <span class="math inline">\(f\)</span> is convex and <span class="math inline">\((x,r),(y,s)\in\operatorname{epi}(f)\)</span>, then for <span class="math inline">\(0\le t\le1\)</span>, <span class="math display">\[
+f((1-t)x+ty)\le(1-t)f(x)+tf(y)\le(1-t)r+ts.
+\]</span> Thus their convex combination belongs to the epigraph. Conversely, suppose the epigraph is convex. The points <span class="math inline">\((x,f(x))\)</span> and <span class="math inline">\((y,f(y))\)</span> belong to it, so their convex combination does too. The definition of the epigraph then gives <span class="math display">\[
+f((1-t)x+ty)\le(1-t)f(x)+tf(y),
+\]</span> and <span class="math inline">\(f\)</span> is convex.</p>
+</div>
+</div>
+</div>
+</div>
+<p>因此，凸性可以在线段上逐一检查；epigraph 的表述则把函数的不等式变成了一个集合的凸性。接下来把定义域限制到实数区间：此时两点间的弦还有斜率，可以通过比较割线斜率、导数和切线进一步刻画凸性。</p>
+<div id="prp-ch2-convex-characterisations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3 (Characterisations of Convexity)</strong></span> Let <span class="math inline">\(I\subseteq\mathbb R\)</span> be an interval and <span class="math inline">\(f:I\to\mathbb R\)</span>. The following are equivalent:</p>
+<ol type="1">
+<li><p><span class="math inline">\(f\)</span> is convex.</p></li>
+<li><p>For every <span class="math inline">\(x&lt;y&lt;z\)</span> in <span class="math inline">\(I\)</span>, <span class="math display">\[
+\frac{f(y)-f(x)}{y-x}\le\frac{f(z)-f(x)}{z-x}\le\frac{f(z)-f(y)}{z-y}.
+\]</span> If <span class="math inline">\(I\)</span> is open and <span class="math inline">\(f\)</span> is differentiable, these conditions are also equivalent to each of the following:</p></li>
+<li><p><span class="math inline">\(f'\)</span> is nondecreasing on <span class="math inline">\(I\)</span>.</p></li>
+<li><p>For every <span class="math inline">\(x,y\in I\)</span>, <span class="math inline">\(f(y)\ge f(x)+f'(x)(y-x)\)</span>.</p></li>
+</ol>
+<p>If <span class="math inline">\(I\)</span> is open and <span class="math inline">\(f\)</span> is twice differentiable, they are also equivalent to <span class="math inline">\(f''\ge0\)</span> on <span class="math inline">\(I\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Write <span class="math inline">\(y=(1-t)x+tz\)</span>, with <span class="math inline">\(t=(y-x)/(z-x)\)</span>. The convexity inequality becomes <span class="math display">\[
+(z-x)f(y)\le(z-y)f(x)+(y-x)f(z).
+\]</span> Rearranging this inequality gives each of the two displayed slope comparisons. Conversely, either comparison rearranges to the same inequality, which is convexity at an arbitrary interior point <span class="math inline">\(y\)</span> of <span class="math inline">\([x,z]\)</span>. The endpoints give equality. Thus the first two conditions are equivalent.</p>
+<p>If <span class="math inline">\(f\)</span> is differentiable and convex, fix <span class="math inline">\(x&lt;z\)</span> and let the interior point <span class="math inline">\(y\)</span> tend to <span class="math inline">\(x\)</span> and then to <span class="math inline">\(z\)</span>. The slope inequalities give <span class="math display">\[
+f'(x)\le\frac{f(z)-f(x)}{z-x}\le f'(z),
+\]</span> so <span class="math inline">\(f'\)</span> is nondecreasing. Conversely, if <span class="math inline">\(f'\)</span> is nondecreasing, the mean value theorem gives <span class="math inline">\(\xi\in(x,y)\)</span> and <span class="math inline">\(\eta\in(y,z)\)</span> such that <span class="math display">\[
+\frac{f(y)-f(x)}{y-x}=f'(\xi)\le f'(\eta)=\frac{f(z)-f(y)}{z-y}.
+\]</span> Rearranging proves the convexity inequality.</p>
+<p>For the tangent condition, the displayed derivative–slope inequalities give <span class="math inline">\(f(y)\ge f(x)+f'(x)(y-x)\)</span> when <span class="math inline">\(x&lt;y\)</span>; applying them with <span class="math inline">\(y&lt;x\)</span> gives the same result after multiplication by the negative number <span class="math inline">\(y-x\)</span>. Conversely, suppose the tangent condition holds. Given <span class="math inline">\(x&lt;y&lt;z\)</span>, apply it twice at <span class="math inline">\(y\)</span> to get <span class="math display">\[
+\frac{f(y)-f(x)}{y-x}\le f'(y)\le\frac{f(z)-f(y)}{z-y}.
+\]</span> This is the slope comparison used above, and therefore implies convexity. Finally, the mean value theorem shows that <span class="math inline">\(f''\ge0\)</span> implies <span class="math inline">\(f'\)</span> is nondecreasing; the converse follows by taking difference quotients of the nondecreasing function <span class="math inline">\(f'\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>对严格凸性需要小心：<span class="math inline">\(f''&gt;0\)</span> 足以推出严格凸，但严格凸函数的二阶导数不必处处严格为正，例如 <span class="math inline">\(f(x)=x^4\)</span> 在零点的二阶导数为零。由 <span class="math inline">\((\log x)''=-1/x^2&lt;0\)</span>，可知 <span class="math inline">\(\log\)</span> 严格凹。</p>
+</section>
+<section id="jensens-inequality" class="level2">
+<h2 class="anchored" data-anchor-id="jensens-inequality">2.6 Jensen’s Inequality</h2>
+<p>凸函数定义比较的是两个点。若输入是多个点的加权平均，能否仍然先比较函数值，再比较平均？凸集的有限组合命题告诉我们平均后的输入仍在定义域中；接下来对函数值使用相同的归一化方法。</p>
+<div id="thm-ch2-jensen" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Jensen’s Inequality)</strong></span> Let <span class="math inline">\(D\)</span> be a convex subset of a real vector space, <span class="math inline">\(f:D\to\mathbb R\)</span> convex, <span class="math inline">\(x_i\in D\)</span>, and <span class="math inline">\(t_i\ge0\)</span> with <span class="math inline">\(\sum_{i=1}^n t_i=1\)</span>. Then <span class="math display">\[
+f\left(\sum_{i=1}^n t_i x_i\right)\le\sum_{i=1}^n t_i f(x_i).
+\]</span> If <span class="math inline">\(f\)</span> is strictly convex, equality holds if and only if all <span class="math inline">\(x_i\)</span> with <span class="math inline">\(t_i&gt;0\)</span> are equal. For concave functions the inequality reverses, with the analogous equality condition under strict concavity.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Discard zero weights. For one or two remaining points the statement follows from the definition. Suppose it holds for <span class="math inline">\(n-1\)</span> positive weights and let <span class="math inline">\(n\ge3\)</span>. Put <span class="math inline">\(s_i=t_i/(1-t_1)\)</span> for <span class="math inline">\(i\ge2\)</span> and <span class="math inline">\(z=\sum_{i=2}^n s_i x_i\)</span>. Then <span class="math display">\[
+\begin{aligned}
+f\left(\sum_{i=1}^n t_i x_i\right)
+&amp;=f(t_1x_1+(1-t_1)z)\\
+&amp;\le t_1f(x_1)+(1-t_1)f(z)\\
+&amp;\le t_1f(x_1)+(1-t_1)\sum_{i=2}^n s_i f(x_i).
+\end{aligned}
+\]</span> The last expression is <span class="math inline">\(\sum_i t_i f(x_i)\)</span>. If <span class="math inline">\(f\)</span> is strictly convex and equality holds throughout, equality in the first step requires <span class="math inline">\(x_1=z\)</span>; equality in the second, by induction, requires <span class="math inline">\(x_2=\cdots=x_n=z\)</span>. Conversely, equal points give equality. Applying the result to <span class="math inline">\(-f\)</span> proves the concave case.</p>
+</div>
+</div>
+</div>
+</div>
+<p>严格情形的证明需要同时检查两次比较：即使 <span class="math inline">\(x_2,\ldots,x_n\)</span> 全部相等，只要它们与 <span class="math inline">\(x_1\)</span> 不同，第一步仍然是严格的。</p>
+<section id="returning-to-amgm" class="level3">
+<h3 class="anchored" data-anchor-id="returning-to-amgm">Returning to AM–GM</h3>
+<p>现在回到 2.3 节的问题：为什么对正数先取算术平均再取对数，所得的值不小于先取对数再平均？关键是 <span class="math inline">\(\log\)</span> 的凹性。对于两个正数 <span class="math inline">\(x,y\)</span>，取 <span class="math inline">\(t=1/2\)</span>，凹性的定义直接给出 <span class="math display">\[
+\frac{\log x+\log y}{2}\le\log\left(\frac{x+y}{2}\right).
+\]</span> 左边是两个端点的函数值的平均，也就是连接 <span class="math inline">\((x,\log x)\)</span> 和 <span class="math inline">\((y,\log y)\)</span> 的线段在中点处的高度；右边是函数在输入中点处的值。由于 <span class="math inline">\(\log\)</span> 严格凹，<span class="math inline">\(x\ne y\)</span> 时，图像上的这个点严格高于弦的中点。</p>
+<p>Jensen 不等式把同样的比较从两个点推广到任意有限多个点。对于 <span class="math inline">\(a_i&gt;0\)</span>，取相等的权重 <span class="math inline">\(1/n\)</span>，得到 <span class="math display">\[
+\frac1n\sum_{i=1}^n\log a_i
+\le\log\left(\frac1n\sum_{i=1}^n a_i\right).
+\]</span> 左边正是 <span class="math inline">\(\log G_n\)</span>，右边是 <span class="math inline">\(\log A_n\)</span>。由于指数函数严格递增，对两边取指数便得到 <span class="math inline">\(G_n\le A_n\)</span>。严格凹性还告诉我们，等号成立当且仅当所有 <span class="math inline">\(a_i\)</span> 相等。</p>
+<p>例如，取 <span class="math inline">\(x=1\)</span>、<span class="math inline">\(y=9\)</span>，先取对数再平均得到 <span class="math inline">\(\log3\)</span>，先平均再取对数得到 <span class="math inline">\(\log5\)</span>；取指数后，比较的正是几何平均 <span class="math inline">\(3\)</span> 和算术平均 <span class="math inline">\(5\)</span>。这个视角解释了前面代数证明中的不等号方向，也提示我们可以改变各点的权重。</p>
+</section>
+</section>
+<section id="weighted-amgm-and-youngs-inequality" class="level2">
+<h2 class="anchored" data-anchor-id="weighted-amgm-and-youngs-inequality">2.7 Weighted AM–GM and Young’s Inequality</h2>
+<p>刚才我们对每个点使用相同的权重。Jensen 不等式允许不同的权重，因此可以进一步比较加权几何平均和加权算术平均。下面也允许输入为零，但对数只在正数上定义，因此零值必须单独处理。</p>
+<div id="thm-ch2-weighted-amgm" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (Weighted AM–GM)</strong></span> Let <span class="math inline">\(a_i\ge0\)</span>, <span class="math inline">\(t_i&gt;0\)</span>, and <span class="math inline">\(\sum_{i=1}^n t_i=1\)</span>. Then <span class="math display">\[
+\prod_{i=1}^n a_i^{t_i}\le\sum_{i=1}^n t_i a_i,
+\]</span> with equality if and only if <span class="math inline">\(a_1=\cdots=a_n\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If every <span class="math inline">\(a_i&gt;0\)</span>, strict concavity of <span class="math inline">\(\log\)</span> and Jensen’s inequality give <span class="math display">\[
+\log\left(\prod_i a_i^{t_i}\right)=\sum_i t_i\log a_i
+\le\log\left(\sum_i t_i a_i\right).
+\]</span> Exponentiation gives the inequality, with equality exactly when all <span class="math inline">\(a_i\)</span> agree. If some <span class="math inline">\(a_i=0\)</span>, the product is zero and the right-hand side is nonnegative. Equality then holds exactly when every <span class="math inline">\(a_i=0\)</span>, since all weights are positive.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch2-young" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 10 (Young’s Inequality)</strong></span> If <span class="math inline">\(p,q&gt;1\)</span>, <span class="math inline">\(1/p+1/q=1\)</span>, and <span class="math inline">\(u,v\ge0\)</span>, then <span class="math display">\[
+uv\le\frac{u^p}{p}+\frac{v^q}{q}.
+\]</span> Equality holds if and only if <span class="math inline">\(u^p=v^q\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apply weighted AM–GM to <span class="math inline">\(u^p,v^q\)</span> with weights <span class="math inline">\(1/p,1/q\)</span>. The equality condition follows from weighted AM–GM.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Young 不等式把一个乘积拆成两个幂的和。接下来我们用它控制多个乘积的总和，再由此得到关于序列之和的估计。</p>
+</section>
+<section id="hölder-and-cauchyschwarz" class="level2">
+<h2 class="anchored" data-anchor-id="hölder-and-cauchyschwarz">2.8 Hölder and Cauchy–Schwarz</h2>
+<p>Young 不等式控制单个乘积；要控制一列乘积的和，需要先消除两个序列整体大小的影响。归一化后，Young 不等式的右边就可以求和为 <span class="math inline">\(1\)</span>。如果某个序列全为零，归一化的分母为零，这种情形需要先单独处理。</p>
+<div id="thm-ch2-holder" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 11 (Hölder’s Inequality)</strong></span> Let <span class="math inline">\(p,q&gt;1\)</span> with <span class="math inline">\(1/p+1/q=1\)</span>, and let <span class="math inline">\(a_i,b_i\in\mathbb C\)</span>. Then <span class="math display">\[
+\left|\sum_{i=1}^n a_i b_i\right|
+\le\sum_{i=1}^n|a_i b_i|
+\le\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}
+\left(\sum_{i=1}^n|b_i|^q\right)^{1/q}.
+\]</span> If neither sequence is identically zero, equality in the final inequality holds exactly when there are <span class="math inline">\(\lambda&gt;0\)</span> and <span class="math inline">\(\theta\in\mathbb R\)</span> such that <span class="math inline">\(|a_i|^p=\lambda|b_i|^q\)</span> and <span class="math inline">\(a_i b_i=e^{i\theta}|a_i b_i|\)</span> for every <span class="math inline">\(i\)</span>. If either sequence is zero, equality holds.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If either sequence is zero the assertion is immediate. Otherwise put <span class="math display">\[
+A=\left(\sum_i|a_i|^p\right)^{1/p},\qquad
+B=\left(\sum_i|b_i|^q\right)^{1/q},\qquad
+u_i=|a_i|/A,\quad v_i=|b_i|/B.
+\]</span> Young’s inequality gives <span class="math inline">\(u_i v_i\le u_i^p/p+v_i^q/q\)</span>. Summing gives <span class="math inline">\(\sum_i u_i v_i\le1\)</span>, and multiplication by <span class="math inline">\(AB\)</span> proves the second inequality. The first is the triangle inequality in <span class="math inline">\(\mathbb C\)</span>.</p>
+<p>Equality in the second inequality requires equality in Young’s inequality at every index, namely <span class="math inline">\(|a_i|^p/A^p=|b_i|^q/B^q\)</span>. Equality in the first requires the nonzero complex numbers <span class="math inline">\(a_i b_i\)</span> to have a common argument. Together these are the stated conditions.</p>
+</div>
+</div>
+</div>
+</div>
+<p>取 <span class="math inline">\(p=q=2\)</span> 得到 Cauchy–Schwarz；注意这里共轭指数是 <span class="math inline">\(2,2\)</span>。如果第二个序列取为 <span class="math inline">\(\overline{b_i}\)</span>，就得到通常的复内积形式。</p>
+<div id="thm-ch2-cauchy-schwarz" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12 (Cauchy–Schwarz for a Positive Hermitian Form)</strong></span> Let <span class="math inline">\(V\)</span> be a complex vector space and <span class="math inline">\(\varphi:V\times V\to\mathbb C\)</span> be linear in its first argument, satisfy <span class="math inline">\(\varphi(y,x)=\overline{\varphi(x,y)}\)</span>, and satisfy <span class="math inline">\(\varphi(x,x)&gt;0\)</span> for <span class="math inline">\(x\ne0\)</span>. Then <span class="math display">\[
+|\varphi(x,y)|^2\le\varphi(x,x)\varphi(y,y).
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(y=0\)</span>, both sides vanish. Otherwise let <span class="math inline">\(c=\varphi(x,y)/\varphi(y,y)\)</span>. Positivity gives <span class="math display">\[
+0\le\varphi(x-cy,x-cy)
+=\varphi(x,x)-\frac{|\varphi(x,y)|^2}{\varphi(y,y)}.
+\]</span> Multiplying by <span class="math inline">\(\varphi(y,y)&gt;0\)</span> proves the inequality.</p>
+</div>
+</div>
+</div>
+</div>
+<p>有限序列的 Cauchy–Schwarz 可以通过取 <span class="math inline">\(\varphi(x,y)=\sum_i x_i\overline{y_i}\)</span> 得到；上面的证明只用到了正定性和 Hermitian 形式的运算规则。这意味着同样的估计也可以在具有这些性质的其他空间中成立。我们将在后续章节讨论这样的空间。</p>
+</section>
+<section id="minkowskis-inequality" class="level2">
+<h2 class="anchored" data-anchor-id="minkowskis-inequality">2.9 Minkowski’s Inequality</h2>
+<p>Hölder 控制乘积的和。现在把它用于两个序列之和：先用 <span class="math inline">\(|a_i+b_i|\le |a_i|+|b_i|\)</span> 估计 <span class="math inline">\(|a_i+b_i|^p\)</span>，再分别对 <span class="math inline">\(|a_i|\,|a_i+b_i|^{p-1}\)</span> 和 <span class="math inline">\(|b_i|\,|a_i+b_i|^{p-1}\)</span> 使用 Hölder，就能得到整体大小的三角不等式。</p>
+<div id="thm-ch2-minkowski" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (Minkowski’s Inequality)</strong></span> Let <span class="math inline">\(1\le p&lt;\infty\)</span> and <span class="math inline">\(a_i,b_i\in\mathbb C\)</span>. Then <span class="math display">\[
+\left(\sum_{i=1}^n|a_i+b_i|^p\right)^{1/p}
+\le\left(\sum_{i=1}^n|a_i|^p\right)^{1/p}
++\left(\sum_{i=1}^n|b_i|^p\right)^{1/p}.
+\]</span> For <span class="math inline">\(p&gt;1\)</span>, equality holds if either sequence is zero or there is a <span class="math inline">\(t\ge0\)</span> such that <span class="math inline">\(b_i=ta_i\)</span> for every <span class="math inline">\(i\)</span>. For <span class="math inline">\(p=1\)</span>, equality holds exactly when, for each <span class="math inline">\(i\)</span>, <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span> have the same argument whenever both are nonzero.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(p=1\)</span>, sum the complex triangle inequality. Assume <span class="math inline">\(p&gt;1\)</span> and set <span class="math inline">\(q=p/(p-1)\)</span> and <span class="math inline">\(C=(\sum_i|a_i+b_i|^p)^{1/p}\)</span>. If <span class="math inline">\(C=0\)</span> the inequality is immediate. Otherwise, <span class="math display">\[
+\begin{aligned}
+C^p
+&amp;\le\sum_i |a_i|\,|a_i+b_i|^{p-1}
++\sum_i |b_i|\,|a_i+b_i|^{p-1}\\
+&amp;\le\left(\|a\|_p+\|b\|_p\right)
+\left(\sum_i|a_i+b_i|^{(p-1)q}\right)^{1/q}\\
+&amp;=\left(\|a\|_p+\|b\|_p\right)C^{p-1},
+\end{aligned}
+\]</span> where <span class="math inline">\(\|a\|_p=(\sum_i|a_i|^p)^{1/p}\)</span> and similarly for <span class="math inline">\(b\)</span>. Divide by <span class="math inline">\(C^{p-1}\)</span>.</p>
+<p>For equality with both sequences nonzero, equality in both applications of Hölder makes <span class="math inline">\(|a_i|^p\)</span> and <span class="math inline">\(|b_i|^p\)</span> proportional to <span class="math inline">\(|a_i+b_i|^p\)</span>, hence to each other. Equality in the termwise triangle inequalities requires <span class="math inline">\(a_i\)</span> and <span class="math inline">\(b_i\)</span> to have the same argument wherever both are nonzero. Together these imply <span class="math inline">\(b_i=ta_i\)</span> for one <span class="math inline">\(t&gt;0\)</span>. Conversely, this relation, and either zero-sequence case, give equality. The <span class="math inline">\(p=1\)</span> condition follows from equality in each termwise triangle inequality.</p>
+</div>
+</div>
+</div>
+</div>
+<p>由此我们得到有限序列上的量 <span class="math inline">\(\|a\|_p=(\sum_i|a_i|^p)^{1/p}\)</span> 的三角不等式。它将成为后面定义和研究范数空间的直接例子；在进入无限维时，还需要重新讨论哪些序列或函数使这些表达式有限。</p>
+</section>
+<section id="generalised-means" class="level2">
+<h2 class="anchored" data-anchor-id="generalised-means">2.10 Generalised Means</h2>
+<p>我们已经看到算术平均、几何平均和调和平均。能否把它们放进同一个框架，并进一步比较其他形式的平均？换一个视角：先用函数 <span class="math inline">\(\varphi\)</span> 改变刻度，在新刻度上取加权算术平均，最后用反函数回到原来的刻度。这得到一族均值，也让我们能够通过比较函数来比较均值。</p>
+<div id="def-ch2-phi-mean" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (<span class="math inline">\(\varphi\)</span>-Mean)</strong></span> Let <span class="math inline">\(\varphi:(0,\infty)\to\mathbb R\)</span> be continuous and strictly monotone, and let <span class="math inline">\(a_i&gt;0\)</span>, <span class="math inline">\(t_i&gt;0\)</span>, <span class="math inline">\(\sum_i t_i=1\)</span>. Define <span class="math display">\[
+M_\varphi(a)=\varphi^{-1}\left(\sum_{i=1}^n t_i\varphi(a_i)\right).
+\]</span> The argument of <span class="math inline">\(\varphi^{-1}\)</span> belongs to its domain: it lies between the smallest and largest of the <span class="math inline">\(\varphi(a_i)\)</span>, and <span class="math inline">\(\varphi((0,\infty))\)</span> is an interval. Moreover, <span class="math display">\[
+\min_i a_i\le M_\varphi(a)\le\max_i a_i.
+\]</span></p>
+</div>
+<p>权重与各个输入配对；如果权重不同，只置换输入而不相应置换权重，均值不一定保持不变。</p>
+<p>例如，取 <span class="math inline">\(\varphi(x)=x\)</span> 得到加权算术平均，取 <span class="math inline">\(\varphi(x)=\log x\)</span> 则得到加权几何平均。既然不同的函数给出了不同的均值，我们可以问：能否从两个函数之间的关系判断均值的大小？</p>
+<div id="thm-ch2-mean-comparison" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 14 (Comparison of Generalised Means)</strong></span> Let <span class="math inline">\(\varphi,\psi:(0,\infty)\to\mathbb R\)</span> be continuous and strictly monotone, and let <span class="math inline">\(h=\varphi\circ\psi^{-1}\)</span> on <span class="math inline">\(\psi((0,\infty))\)</span>. If either</p>
+<ul>
+<li><span class="math inline">\(\varphi\)</span> is increasing and <span class="math inline">\(h\)</span> is concave, or</li>
+<li><span class="math inline">\(\varphi\)</span> is decreasing and <span class="math inline">\(h\)</span> is convex,</li>
+</ul>
+<p>then <span class="math inline">\(M_\varphi(a)\le M_\psi(a)\)</span>. If the relevant convexity or concavity is strict, equality holds if and only if all <span class="math inline">\(a_i\)</span> are equal.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Set <span class="math inline">\(b_i=\psi(a_i)\)</span> and <span class="math inline">\(z=\sum_i t_i b_i\)</span>. Then <span class="math display">\[
+M_\varphi(a)=\varphi^{-1}\left(\sum_i t_i h(b_i)\right),
+\qquad
+M_\psi(a)=\varphi^{-1}(h(z)).
+\]</span> If <span class="math inline">\(\varphi\)</span> is increasing and <span class="math inline">\(h\)</span> is concave, Jensen gives <span class="math inline">\(\sum_i t_i h(b_i)\le h(z)\)</span>, and the increasing map <span class="math inline">\(\varphi^{-1}\)</span> preserves the inequality. If <span class="math inline">\(\varphi\)</span> is decreasing and <span class="math inline">\(h\)</span> is convex, Jensen gives the reverse inequality, which the decreasing map <span class="math inline">\(\varphi^{-1}\)</span> reverses again. In either case <span class="math inline">\(M_\varphi(a)\le M_\psi(a)\)</span>. Strict Jensen and the injectivity of <span class="math inline">\(\psi\)</span> give the equality condition.</p>
+</div>
+</div>
+</div>
+</div>
+<p>例如，取 <span class="math inline">\(\varphi=\log\)</span>、<span class="math inline">\(\psi=\mathrm{id}\)</span>，复合函数 <span class="math inline">\(\log\)</span> 为严格凹函数，比较定理给出加权几何平均不超过加权算术平均。这与前面直接对 <span class="math inline">\(\log\)</span> 使用 Jensen 得到的结果一致。</p>
+</section>
+<section id="power-means" class="level2">
+<h2 class="anchored" data-anchor-id="power-means">2.11 Power Means</h2>
+<p>在 <span class="math inline">\(\varphi\)</span>-mean 中取 <span class="math inline">\(\varphi(x)=x^r\)</span>（<span class="math inline">\(r\ne0\)</span>），就得到随参数 <span class="math inline">\(r\)</span> 变化的一族幂平均：先取 <span class="math inline">\(r\)</span> 次幂，求加权平均后再取 <span class="math inline">\(1/r\)</span> 次幂。参数变化时，均值如何移动？算术平均、几何平均和调和平均是否只是同一条连续曲线上的不同位置？</p>
+<div id="def-ch2-power-means" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Power Means)</strong></span> For <span class="math inline">\(a_i&gt;0\)</span>, positive weights <span class="math inline">\(t_i\)</span> with <span class="math inline">\(\sum_i t_i=1\)</span>, and <span class="math inline">\(r\ne0\)</span>, define <span class="math display">\[
+M_r(a)=\left(\sum_{i=1}^n t_i a_i^r\right)^{1/r}.
+\]</span> Set <span class="math display">\[
+M_0(a)=\prod_i a_i^{t_i},\qquad M_{\infty}(a)=\max_i a_i,\qquad M_{-\infty}(a)=\min_i a_i.
+\]</span> Thus <span class="math inline">\(M_1\)</span> is the weighted arithmetic mean and <span class="math inline">\(M_{-1}\)</span> the weighted harmonic mean.</p>
+</div>
+<div id="thm-ch2-power-means" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 15 (Monotonicity and Limits of Power Means)</strong></span> For positive entries and weights, <span class="math inline">\(r\mapsto M_r(a)\)</span> is nondecreasing on <span class="math inline">\([-\infty,\infty]\)</span> and continuous there, with the usual one-sided interpretation at the endpoints. It is strictly increasing if the entries are not all equal; if they are all equal, every power mean is that common value.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(0&lt;r&lt;s\)</span>, apply Jensen to the strictly convex function <span class="math inline">\(u\mapsto u^{s/r}\)</span> at <span class="math inline">\(u_i=a_i^r\)</span>. This gives <span class="math inline">\(M_r\le M_s\)</span>, strictly unless all entries coincide. For <span class="math inline">\(r&lt;0\)</span>, weighted Jensen applied to the concave logarithm yields <span class="math display">\[
+\log\left(\sum_i t_i a_i^r\right)\ge r\sum_i t_i\log a_i;
+\]</span> therefore <span class="math inline">\(M_r\le M_0\)</span>, since division by <span class="math inline">\(r\)</span> reverses the inequality. For <span class="math inline">\(s&gt;0\)</span> the same argument gives <span class="math inline">\(M_0\le M_s\)</span>. The case <span class="math inline">\(r&lt;s&lt;0\)</span> follows from the positive case applied to <span class="math inline">\(a_i^{-1}\)</span> and <span class="math inline">\(M_r(a)=1/M_{-r}(a^{-1})\)</span>. The inequalities are strict for unequal entries.</p>
+<p>For <span class="math inline">\(r\ne0\)</span>, <span class="math display">\[
+\log M_r=\frac{\log(\sum_i t_i e^{r\log a_i})}{r}.
+\]</span> The numerator has value zero at <span class="math inline">\(r=0\)</span> and derivative <span class="math inline">\(\sum_i t_i\log a_i\)</span> there. Thus <span class="math inline">\(M_r\to M_0\)</span> as <span class="math inline">\(r\to0\)</span>. Continuity at nonzero finite <span class="math inline">\(r\)</span> follows directly from the formula.</p>
+<p>Let <span class="math inline">\(a_j=\max_i a_i\)</span>. For <span class="math inline">\(r&gt;0\)</span>, <span class="math display">\[
+t_j^{1/r}a_j\le M_r\le a_j,
+\]</span> so <span class="math inline">\(M_r\to\max_i a_i\)</span> as <span class="math inline">\(r\to\infty\)</span>. The reciprocal identity gives <span class="math inline">\(M_r\to\min_i a_i\)</span> as <span class="math inline">\(r\to-\infty\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ch02-applications" class="level1">
+<h1>Applications</h1>
+<p>本章的凸性与不等式可以用于构造和比较具体的估计。我们将在这里进一步研究这些工具如何作用于函数、序列以及后续的空间结构。</p>
+</section>
+<section id="ch02-exploration" class="level1">
+<h1>Exploration</h1>
+<p>进入泛函分析后，我们会重新考察凸性、内积和范数之间的关系，并讨论有限和中的不等式在更一般对象上需要怎样的条件。</p>
+
+
 </section>
 
 </main> <!-- /main -->
