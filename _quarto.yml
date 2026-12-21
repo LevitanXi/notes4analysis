@@ -4,6 +4,7 @@ project:
     - functional-analysis/CH01.md
     - functional-analysis/CH02.md
     - functional-analysis/CH03.md
+    - functional-analysis/CH04.md
     - CH01.qmd
     - gallery.qmd
   resources:
@@ -59,6 +60,14 @@ website:
                 href: functional-analysis/CH03.md#ch03-main-text
               - text: Supplement
                 href: functional-analysis/CH03.md#ch03-supplement
+          - section: Chapter 4 · Sequences and Series of Functions
+            contents:
+              - text: Main Text
+                href: functional-analysis/CH04.md#ch04-main-text
+              - text: Applications
+                href: functional-analysis/CH04.md#ch04-applications
+              - text: Function Spaces and Norms
+                href: functional-analysis/CH04.md#ch04-supplement-function-spaces
 
 format:
   html:
