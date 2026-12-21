@@ -3,6 +3,7 @@ project:
   render:
     - functional-analysis/CH01.md
     - functional-analysis/CH02.md
+    - functional-analysis/CH03.md
     - CH01.qmd
     - gallery.qmd
   resources:
@@ -52,6 +53,12 @@ website:
                 href: functional-analysis/CH02.md#ch02-applications
               - text: Exploration
                 href: functional-analysis/CH02.md#ch02-exploration
+          - section: Chapter 3 · Norms, Metrics and Topology
+            contents:
+              - text: Main Text
+                href: functional-analysis/CH03.md#ch03-main-text
+              - text: Supplement
+                href: functional-analysis/CH03.md#ch03-supplement
 
 format:
   html:
