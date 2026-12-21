@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Sequences and Series of Functions – Notes for Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-22bcd19b7f714132786faa5a099324af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../components/tail-explorer.css">
+<link rel="stylesheet" href="../components/linear-interpolation.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../functional-analysis/CH01.html">
+    <span class="navbar-title">Notes for Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../functional-analysis/CH01.html#ch01-main-text" aria-current="page"> 
+<span class="menu-text">Main Text</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../gallery.html"> 
+<span class="menu-text">Gallery</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Sequences and Series of Functions</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Functional Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Chapter 1 · Sequences and Series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH01.html#ch01-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH01.html#ch01-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH01.html#ch01-exercises" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH01.html#ch01-exploration" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploration</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Chapter 2 · Convexity and Inequalities</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH02.html#ch02-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH02.html#ch02-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH02.html#ch02-exploration" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploration</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Chapter 3 · Norms, Metrics and Topology</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH03.html#ch03-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH03.html#ch03-supplement" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Supplement</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Chapter 4 · Sequences and Series of Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-supplement-function-spaces" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Function Spaces and Norms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#ch04-main-text" id="toc-ch04-main-text" class="nav-link active" data-scroll-target="#ch04-main-text">Main Text</a>
+  <ul>
+  <li><a href="#pointwise-and-uniform-convergence" id="toc-pointwise-and-uniform-convergence" class="nav-link" data-scroll-target="#pointwise-and-uniform-convergence">4.1 Pointwise and Uniform Convergence</a>
+  <ul class="collapse">
+  <li><a href="#sequences-of-functions" id="toc-sequences-of-functions" class="nav-link" data-scroll-target="#sequences-of-functions">Sequences of Functions</a></li>
+  </ul></li>
+  <li><a href="#criteria-for-uniform-convergence" id="toc-criteria-for-uniform-convergence" class="nav-link" data-scroll-target="#criteria-for-uniform-convergence">4.2 Criteria for Uniform Convergence</a></li>
+  <li><a href="#interchange-of-limits" id="toc-interchange-of-limits" class="nav-link" data-scroll-target="#interchange-of-limits">4.3 Interchange of Limits</a>
+  <ul class="collapse">
+  <li><a href="#limits-and-integration" id="toc-limits-and-integration" class="nav-link" data-scroll-target="#limits-and-integration">Limits and Integration</a></li>
+  <li><a href="#limits-and-differentiation" id="toc-limits-and-differentiation" class="nav-link" data-scroll-target="#limits-and-differentiation">Limits and Differentiation</a></li>
+  </ul></li>
+  <li><a href="#series-of-functions" id="toc-series-of-functions" class="nav-link" data-scroll-target="#series-of-functions">4.4 Series of Functions</a></li>
+  </ul></li>
+  <li><a href="#ch04-applications" id="toc-ch04-applications" class="nav-link" data-scroll-target="#ch04-applications">Applications</a>
+  <ul>
+  <li><a href="#application-1-picardlindelöf-for-a-scalar-ode" id="toc-application-1-picardlindelöf-for-a-scalar-ode" class="nav-link" data-scroll-target="#application-1-picardlindelöf-for-a-scalar-ode">Application 1 — Picard–Lindelöf for a Scalar ODE</a></li>
+  <li><a href="#application-2-power-series" id="toc-application-2-power-series" class="nav-link" data-scroll-target="#application-2-power-series">Application 2 — Power Series</a></li>
+  <li><a href="#application-3-fourier-series" id="toc-application-3-fourier-series" class="nav-link" data-scroll-target="#application-3-fourier-series">Application 3 — Fourier Series</a></li>
+  </ul></li>
+  <li><a href="#ch04-supplement-function-spaces" id="toc-ch04-supplement-function-spaces" class="nav-link" data-scroll-target="#ch04-supplement-function-spaces">Supplement — Function Spaces and Norms</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Sequences and Series of Functions</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>在前几章中，我们研究了数列和度量空间中的收敛。现在，每个指标对应的不再只是一个数，而是一个函数。对于同一个函数列，我们可以先固定输入再看数列是否收敛，也可以要求函数在整个定义域上同时接近某个极限。两种要求的差别将决定我们能否保留连续性、交换极限与积分，或者逐项求导。</p>
+<section id="ch04-main-text" class="level1">
+<h1>Main Text</h1>
+<section id="pointwise-and-uniform-convergence" class="level2">
+<h2 class="anchored" data-anchor-id="pointwise-and-uniform-convergence">4.1 Pointwise and Uniform Convergence</h2>
+<section id="sequences-of-functions" class="level3">
+<h3 class="anchored" data-anchor-id="sequences-of-functions">Sequences of Functions</h3>
+<p>设 <span class="math inline">\(E\)</span> 是一个非空集合。函数列 <span class="math inline">\((f_n)\)</span> 给每个指标 <span class="math inline">\(n\)</span> 一个定义在 <span class="math inline">\(E\)</span> 上的函数。固定 <span class="math inline">\(x\in E\)</span> 后，<span class="math inline">\(f_1(x),f_2(x),\ldots\)</span> 才是一列实数。首先我们可以逐点询问这列数是否收敛；如果每点都收敛，极限随 <span class="math inline">\(x\)</span> 变化，便得到一个新函数。</p>
+<div id="def-ch4-pointwise" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Pointwise Convergence)</strong></span> Let <span class="math inline">\(f_n,f:E\to\mathbb R\)</span>. The sequence <span class="math inline">\((f_n)\)</span> <strong>converges pointwise</strong> to <span class="math inline">\(f\)</span> on <span class="math inline">\(E\)</span> if, for every <span class="math inline">\(x\in E\)</span> and every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N=N(x,\varepsilon)\)</span> such that <span class="math display">\[
+|f_n(x)-f(x)|&lt;\varepsilon\qquad(n\ge N).
+\]</span></p>
+</div>
+<p>这里 <span class="math inline">\(N\)</span> 可以依赖所固定的点。不同位置可能需要等待不同的时间；知道每个点最终都会进入误差范围，并不表示同一个尾部能够同时控制所有点。</p>
+<div id="def-ch4-uniform" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Uniform Convergence)</strong></span> Let <span class="math inline">\(f_n,f:E\to\mathbb R\)</span>. The sequence <span class="math inline">\((f_n)\)</span> <strong>converges uniformly</strong> to <span class="math inline">\(f\)</span> on <span class="math inline">\(E\)</span> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is one <span class="math inline">\(N=N(\varepsilon)\)</span> such that <span class="math display">\[
+|f_n(x)-f(x)|&lt;\varepsilon\qquad(n\ge N,\ x\in E).
+\]</span> We write <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(E\)</span>.</p>
+</div>
+<p>一致收敛与逐点收敛的区别在于量词：前者选择 <span class="math inline">\(N\)</span> 后，必须对定义域中<strong>每一个</strong> <span class="math inline">\(x\)</span> 都有效。两者的被比较函数和极限函数相同，改变的是一个指标能否控制整个定义域。</p>
+<div id="exm-ch4-powers" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The Same Formula on Different Domains)</strong></span> Let <span class="math inline">\(f_n(x)=x^n\)</span>. On <span class="math inline">\([0,1]\)</span>, the pointwise limit is <span class="math display">\[
+f(x)=\begin{cases}0,&amp;0\le x&lt;1,\\1,&amp;x=1.\end{cases}
+\]</span> The convergence is not uniform on <span class="math inline">\([0,1]\)</span>: for each <span class="math inline">\(n\)</span>, <span class="math inline">\(x_n=2^{-1/n}&lt;1\)</span> gives <span class="math inline">\(|f_n(x_n)-f(x_n)|=1/2\)</span>.</p>
+<p>On <span class="math inline">\([0,1)\)</span> the pointwise limit is <span class="math inline">\(0\)</span>, but <span class="math inline">\(\sup_{0\le x&lt;1}x^n=1\)</span> for every <span class="math inline">\(n\)</span>, so convergence is still not uniform. By contrast, for every fixed <span class="math inline">\(r\in[0,1)\)</span>, <span class="math display">\[
+\sup_{0\le x\le r}|f_n(x)|=r^n\longrightarrow0,
+\]</span> so convergence is uniform on <span class="math inline">\([0,r]\)</span>.</p>
+</div>
+<p>这个例子中，每个固定的 <span class="math inline">\(x&lt;1\)</span> 都有 <span class="math inline">\(x^n\to0\)</span>，但我们总能随着 <span class="math inline">\(n\)</span> 改变观察点，让它越来越靠近 <span class="math inline">\(1\)</span>。因此一致收敛不仅与公式有关，也与所要求控制的定义域有关。</p>
+<div id="exm-ch4-domain-linear" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (An Unbounded Domain)</strong></span> Let <span class="math inline">\(f_n(x)=x/n\)</span> on <span class="math inline">\(\mathbb R\)</span>. For every fixed <span class="math inline">\(x\)</span>, <span class="math inline">\(f_n(x)\to0\)</span>, and on any bounded interval <span class="math inline">\([-R,R]\)</span> the convergence is uniform because <span class="math inline">\(\sup_{|x|\le R}|f_n(x)|\le R/n\)</span>. On <span class="math inline">\(\mathbb R\)</span> it is not uniform: <span class="math inline">\(|f_n(n)|=1\)</span> for every <span class="math inline">\(n\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="criteria-for-uniform-convergence" class="level2">
+<h2 class="anchored" data-anchor-id="criteria-for-uniform-convergence">4.2 Criteria for Uniform Convergence</h2>
+<p>判断数列收敛时，Cauchy 条件让我们不必先猜出极限。对于函数列，也可以比较尾部的两个函数；但既然目标是一致收敛，就必须让同一个指标同时控制所有输入点。我们先考虑一个函数在整个定义域上的最大偏差，并用上确界把这些逐点误差合在一起。</p>
+<div id="prp-ch4-supremum" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (Supremum Criterion)</strong></span> Let <span class="math inline">\(f_n,f:E\to\mathbb R\)</span>, where <span class="math inline">\(E\ne\varnothing\)</span>, and define <span class="math display">\[
+e_n=\sup_{x\in E}|f_n(x)-f(x)|\in[0,\infty].
+\]</span> Then <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(E\)</span> if and only if <span class="math inline">\(e_n\to0\)</span> in the extended sense. The differences need not be bounded for every <span class="math inline">\(n\)</span>; uniform convergence implies that they are bounded for all sufficiently large <span class="math inline">\(n\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If the convergence is uniform, choose <span class="math inline">\(N\)</span> for <span class="math inline">\(\varepsilon/2\)</span>. For <span class="math inline">\(n\ge N\)</span>, every error is less than <span class="math inline">\(\varepsilon/2\)</span>, so <span class="math inline">\(e_n\le\varepsilon/2&lt;\varepsilon\)</span>. Conversely, if <span class="math inline">\(e_n\to0\)</span>, then for sufficiently large <span class="math inline">\(n\)</span> every error is at most <span class="math inline">\(e_n&lt;\varepsilon\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>到这里，我们一直先固定一个 <span class="math inline">\(x\)</span>，再比较 <span class="math inline">\(f_n(x)\)</span> 与 <span class="math inline">\(f(x)\)</span>。但一致收敛要求同时控制整个定义域上的误差。这提示我们换一个研究对象：把定义在 <span class="math inline">\(E\)</span> 上的函数收集成一个集合，直接比较其中的两个函数。</p>
+<p>这里说“函数空间中的一个点是一个函数”，意思是这个集合的<strong>元素</strong>是函数；与我们以前把一个向量当作空间的一个点一样，我们要先说清楚元素是什么，再决定如何衡量两个元素之间的差别。对取值于度量空间 <span class="math inline">\((Y,d_Y)\)</span> 的函数，一个自然的选择是比较它们在所有输入处的距离： <span class="math display">\[
+d_\infty(f,g)=\sup_{x\in E}d_Y(f(x),g(x)).
+\]</span> 如果只考虑像集有界的函数，这个上确界有限。它确实给出度量：正定性和对称性逐点继承自 <span class="math inline">\(d_Y\)</span>，三角不等式来自 <span class="math inline">\(d_Y(f(x),h(x))\le d_Y(f(x),g(x))+d_Y(g(x),h(x))\)</span>，再对 <span class="math inline">\(x\)</span> 取上确界。这个度量下的收敛恰好就是一致收敛。</p>
+<p>而且，如果 <span class="math inline">\(Y\)</span> 是完备度量空间，那么这个有界函数的度量空间也完备：对 sup distance 的 Cauchy 函数列，先在每个 <span class="math inline">\(x\)</span> 用 <span class="math inline">\(Y\)</span> 的完备性取极限；同一个 Cauchy 估计再保证一致收敛，而与某个有界函数一致接近的极限也有界。因此，一致收敛和压缩映射的距离估计本身并不要求线性结构。</p>
+<p>不过，这本笔记接下来要处理的不只是两个函数之间的距离。高维 ODE 中需要对向量值函数做加法、数乘和积分；再往后若研究线性算子、线性泛函、Hahn–Banach 定理及对偶，也要保留函数之间的线性运算。一般度量本身没有提供这些运算。因此我们现在让值域 <span class="math inline">\(Y\)</span> 是范数空间，在同一个 sup distance 的基础上，同时保留逐点加法、数乘与范数。ODE 的映射未必是线性的；选择范数空间是为了保留这些可用的运算，而不是提前假定方程线性。</p>
+<div id="def-ch4-bounded-function-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (The Supremum Norm)</strong></span> Let <span class="math inline">\(E\ne\varnothing\)</span> and let <span class="math inline">\((Y,\|\cdot\|_Y)\)</span> be a real or complex normed space. Write <span class="math inline">\(B(E,Y)\)</span> for the vector space of bounded functions <span class="math inline">\(f:E\to Y\)</span> and define <span class="math display">\[
+\|f\|_\infty=\sup_{x\in E}\|f(x)\|_Y.
+\]</span> This is a norm. The supremum is finite by boundedness; it is zero exactly when <span class="math inline">\(f\)</span> is the zero function. Absolute homogeneity follows from that of <span class="math inline">\(\|\cdot\|_Y\)</span>, and the triangle inequality follows by taking suprema in <span class="math inline">\(\|f(x)+g(x)\|_Y\le\|f(x)\|_Y+\|g(x)\|_Y\)</span>.</p>
+</div>
+<p>函数空间中的一个点是一个函数，而两个点之间的距离是 <span class="math inline">\(\|f-g\|_\infty\)</span>。因此，对于 <span class="math inline">\(f_n,f\in B(E,Y)\)</span>， <span class="math display">\[
+f_n\to f\text{ uniformly on }E
+\quad\Longleftrightarrow\quad
+\|f_n-f\|_\infty\to0.
+\]</span> 左边的“一致”仍表示同一个 <span class="math inline">\(N\)</span> 对所有输入有效，函数值之间的误差现在用 <span class="math inline">\(Y\)</span> 的范数衡量。右边则是 CH03 中范数收敛的定义：我们不是引入了另一种极限，而是在一个具体的范数空间里重新认识它。</p>
+<p>但一般函数不一定有界。即使 <span class="math inline">\(f_n\)</span> 和 <span class="math inline">\(f\)</span> 自身都无界，它们的差仍可能有有限上确界：例如 <span class="math inline">\(f_n(x)=x+1/n\)</span> 在 <span class="math inline">\(\mathbb R\)</span> 上一致收敛到 <span class="math inline">\(f(x)=x\)</span>。上确界判别法仍可用于一般函数，允许某些误差上确界为 <span class="math inline">\(+\infty\)</span>；而 <span class="math inline">\(B(E,Y)\)</span> 上的范数距离只用于空间中的有界函数。</p>
+<p>一致收敛对应函数空间中的收敛，那么一致 Cauchy 条件正是控制两个函数之间的距离。能否从 Cauchy 条件得到极限，取决于值域的完备性。</p>
+<div id="thm-ch4-uniform-cauchy" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Uniform Cauchy Criterion)</strong></span> Let <span class="math inline">\(Y\)</span> be a Banach space and <span class="math inline">\(f_n:E\to Y\)</span>, without assuming the functions are bounded. The sequence <span class="math inline">\((f_n)\)</span> converges uniformly on <span class="math inline">\(E\)</span> if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that <span class="math display">\[
+\|f_n(x)-f_m(x)\|_Y&lt;\varepsilon
+\qquad(m,n\ge N,\ x\in E).
+\]</span> Equivalently, <span class="math display">\[
+\sup_{x\in E}\|f_n(x)-f_m(x)\|_Y\longrightarrow0
+\qquad(m,n\to\infty),
+\]</span> where the supremum may be <span class="math inline">\(+\infty\)</span> for some pairs. If <span class="math inline">\(f_n\in B(E,Y)\)</span>, this says precisely that <span class="math inline">\((f_n)\)</span> is Cauchy in the supremum norm.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Uniform convergence to <span class="math inline">\(f\)</span> and the triangle inequality give the condition using error <span class="math inline">\(\varepsilon/2\)</span>. The pointwise bound is equivalent to the supremum statement: a bound <span class="math inline">\(\varepsilon/2\)</span> at every point gives a supremum at most <span class="math inline">\(\varepsilon/2\)</span>, while a supremum below <span class="math inline">\(\varepsilon\)</span> bounds every pointwise difference.</p>
+<p>Conversely, the condition makes <span class="math inline">\((f_n(x))\)</span> Cauchy in <span class="math inline">\(Y\)</span> for each fixed <span class="math inline">\(x\)</span>. Completeness of <span class="math inline">\(Y\)</span> gives a limit, which we denote by <span class="math inline">\(f(x)\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> for <span class="math inline">\(\varepsilon/2\)</span>. Fix <span class="math inline">\(n\ge N\)</span> and let <span class="math inline">\(m\to\infty\)</span> in the Cauchy inequality. Continuity of the norm gives <span class="math inline">\(\|f_n(x)-f(x)\|_Y\le\varepsilon/2&lt;\varepsilon\)</span> for every <span class="math inline">\(x\)</span>. Hence convergence to <span class="math inline">\(f\)</span> is uniform. For bounded <span class="math inline">\(f_n\)</span>, the supremum is exactly <span class="math inline">\(\|f_n-f_m\|_\infty\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch4-bounded-complete" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Completeness of the Supremum Norm)</strong></span> If <span class="math inline">\(Y\)</span> is a Banach space, then <span class="math inline">\((B(E,Y),\|\cdot\|_\infty)\)</span> is a Banach space.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((f_n)\)</span> be Cauchy in the supremum norm. The uniform Cauchy criterion gives a uniform limit <span class="math inline">\(f:E\to Y\)</span>. For some <span class="math inline">\(N\)</span>, <span class="math inline">\(\sup_x\|f(x)-f_N(x)\|_Y&lt;1\)</span>. Since <span class="math inline">\(f_N\)</span> is bounded, <span class="math display">\[
+\|f(x)\|_Y\le\|f(x)-f_N(x)\|_Y+\|f_N(x)\|_Y
+\le1+\|f_N\|_\infty
+\]</span> for every <span class="math inline">\(x\)</span>, so <span class="math inline">\(f\in B(E,Y)\)</span>. Uniform convergence is convergence in the supremum norm; hence the original Cauchy sequence converges in <span class="math inline">\(B(E,Y)\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>因此，函数空间的完备性不是凭空出现的：对每个 <span class="math inline">\(x\)</span>，先使用 <span class="math inline">\(Y\)</span> 的完备性取得 <span class="math inline">\(f_n(x)\)</span> 的极限；一致 Cauchy 估计再把这些点上的极限组合成一次一致收敛。如果只要求值域是度量空间而不要求它完备，这一步可能失败：例如把一个在 <span class="math inline">\(\mathbb Q\)</span> 中不收敛的 Cauchy 列看成取值于 <span class="math inline">\(\mathbb Q\)</span> 的常值函数列。</p>
+<div id="thm-ch4-dini" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Dini’s Theorem)</strong></span> Let <span class="math inline">\(K\)</span> be a compact metric space. Suppose <span class="math inline">\(f_n:K\to\mathbb R\)</span> are continuous and, for every <span class="math inline">\(x\in K\)</span>, <span class="math display">\[
+f_1(x)\ge f_2(x)\ge\cdots\longrightarrow f(x),
+\]</span> where <span class="math inline">\(f\)</span> is continuous. Then <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(K\)</span>. The analogous result holds for pointwise increasing sequences.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The result is immediate if <span class="math inline">\(K=\varnothing\)</span>. Otherwise set <span class="math inline">\(g_n=f_n-f\)</span>. Then <span class="math inline">\(g_n\)</span> is continuous, <span class="math inline">\(g_n\ge0\)</span>, and <span class="math inline">\(g_n(x)\downarrow0\)</span> for each <span class="math inline">\(x\)</span>. Given <span class="math inline">\(\varepsilon&gt;0\)</span>, the open sets <span class="math inline">\(U_n=\{x:g_n(x)&lt;\varepsilon\}\)</span> cover <span class="math inline">\(K\)</span>. Compactness gives a finite subcover. Since <span class="math inline">\(g_{n+1}\le g_n\)</span>, the sets <span class="math inline">\(U_n\)</span> increase; the largest index in the finite subcover therefore gives <span class="math inline">\(U_N=K\)</span>. For every <span class="math inline">\(n\ge N\)</span> and <span class="math inline">\(x\in K\)</span>, <span class="math inline">\(0\le g_n(x)&lt;\varepsilon\)</span>. Apply this result to <span class="math inline">\(-f_n\)</span> for an increasing sequence.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Dini 定理并不是说紧致定义域上的逐点收敛自动一致：上面的 <span class="math inline">\(x^n\)</span> 在 <span class="math inline">\([0,1]\)</span> 上逐点收敛，却不一致，其极限也不连续。定理同时使用紧致性、单调性与极限函数的连续性。</p>
+</section>
+<section id="interchange-of-limits" class="level2">
+<h2 class="anchored" data-anchor-id="interchange-of-limits">4.3 Interchange of Limits</h2>
+<p>两种极限可能从不同方向作用于同一对象：先固定 <span class="math inline">\(n\)</span> 让 <span class="math inline">\(x\)</span> 趋近某点，再让 <span class="math inline">\(n\)</span> 趋于无穷；或者先求函数列极限，再让 <span class="math inline">\(x\)</span> 趋近该点。逐点收敛分别控制每个 <span class="math inline">\(x\)</span>，不自动允许交换这两个过程。一致收敛给出一个与 <span class="math inline">\(x\)</span> 无关的尾部估计。</p>
+<div id="thm-ch4-interchange-limits" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Interchanging Two Limits)</strong></span> Let <span class="math inline">\(E\)</span> be a subset of a metric space <span class="math inline">\(X\)</span>, let <span class="math inline">\(a\)</span> be an accumulation point of <span class="math inline">\(E\)</span>, and let <span class="math inline">\(Y\)</span> be a Banach space. Suppose <span class="math inline">\(f_n:E\to Y\)</span> converge uniformly to <span class="math inline">\(f\)</span> on <span class="math inline">\(E\)</span>, and for each <span class="math inline">\(n\)</span> the limit <span class="math inline">\(L_n=\lim_{x\to a,\,x\in E\setminus\{a\}}f_n(x)\)</span> exists in <span class="math inline">\(Y\)</span>. Then <span class="math inline">\((L_n)\)</span> converges and <span class="math display">\[
+\lim_{x\to a}f(x)=\lim_{n\to\infty}L_n.
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Uniform convergence gives, for large <span class="math inline">\(m,n\)</span>, a uniform bound on <span class="math inline">\(\|f_m(x)-f_n(x)\|_Y\)</span>. Letting <span class="math inline">\(x\to a\)</span> shows <span class="math inline">\((L_n)\)</span> is Cauchy, hence <span class="math inline">\(L_n\to L\)</span> for some <span class="math inline">\(L\in Y\)</span> by completeness.</p>
+<p>Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> with <span class="math inline">\(\|f_N(x)-f(x)\|_Y&lt;\varepsilon/3\)</span> for all <span class="math inline">\(x\in E\)</span> and <span class="math inline">\(\|L_N-L\|_Y&lt;\varepsilon/3\)</span>. For <span class="math inline">\(x\)</span> sufficiently close to <span class="math inline">\(a\)</span> with <span class="math inline">\(x\ne a\)</span>, also <span class="math inline">\(\|f_N(x)-L_N\|_Y&lt;\varepsilon/3\)</span>. The triangle inequality gives <span class="math inline">\(\|f(x)-L\|_Y&lt;\varepsilon\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch4-uniform-continuity" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Uniform Limits Preserve Continuity)</strong></span> If <span class="math inline">\(E\)</span> is a metric space, <span class="math inline">\(Y\)</span> is a normed space, every <span class="math inline">\(f_n:E\to Y\)</span> is continuous at <span class="math inline">\(a\in E\)</span>, and <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\(E\)</span>, then <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(a\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Given <span class="math inline">\(\varepsilon&gt;0\)</span>, choose <span class="math inline">\(N\)</span> so that <span class="math inline">\(\|f_N(x)-f(x)\|_Y&lt;\varepsilon/3\)</span> for every <span class="math inline">\(x\in E\)</span>. Continuity of the fixed function <span class="math inline">\(f_N\)</span> at <span class="math inline">\(a\)</span> gives a neighbourhood in which <span class="math inline">\(\|f_N(x)-f_N(a)\|_Y&lt;\varepsilon/3\)</span>. In that neighbourhood, <span class="math display">\[
+\|f(x)-f(a)\|_Y\le \|f(x)-f_N(x)\|_Y+\|f_N(x)-f_N(a)\|_Y+\|f_N(a)-f(a)\|_Y&lt;\varepsilon.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<p>当 <span class="math inline">\(Y\)</span> 完备且 <span class="math inline">\(a\)</span> 是聚点时，这也是上一个换序定理的应用；上面的直接证明不需要值域完备，同样覆盖孤立点。<span class="math inline">\(x^n\)</span> 在 <span class="math inline">\([0,1]\)</span> 的例子表明，若只逐点收敛，即使每个 <span class="math inline">\(f_n\)</span> 连续，极限也可能不连续。</p>
+<p>现在可以把这个结论重新放回函数空间：在紧致度量空间上，连续映射有界，因此是 <span class="math inline">\(B(K,Y)\)</span> 的元素；一致极限保持连续，则说明连续映射组成的子空间在 sup norm 下是闭的。</p>
+<div id="prp-ch4-continuous-functions-complete" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (A Complete Space of Continuous Functions)</strong></span> Let <span class="math inline">\(K\)</span> be a nonempty compact metric space and <span class="math inline">\(Y\)</span> a Banach space. The vector space <span class="math inline">\(C(K,Y)\)</span> of continuous functions <span class="math inline">\(K\to Y\)</span> is a closed subspace of <span class="math inline">\(B(K,Y)\)</span> and is complete in the supremum norm.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A continuous image of a compact space is compact, hence bounded, so <span class="math inline">\(C(K,Y)\subseteq B(K,Y)\)</span>. The uniform limit theorem shows that a supremum-norm limit of functions in <span class="math inline">\(C(K,Y)\)</span> is continuous; thus this subspace is closed. A Cauchy sequence in it converges in <span class="math inline">\(B(K,Y)\)</span> by completeness, and closedness puts the limit back in <span class="math inline">\(C(K,Y)\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<section id="limits-and-integration" class="level3">
+<h3 class="anchored" data-anchor-id="limits-and-integration">Limits and Integration</h3>
+<p>本章在闭有界区间上使用 Riemann 积分。一个均匀误差界可以直接控制积分误差：如果 <span class="math inline">\(|f_n-f|\le\varepsilon\)</span>，那么积分之差的绝对值不超过区间长度乘以 <span class="math inline">\(\varepsilon\)</span>。</p>
+<div id="thm-ch4-uniform-integration" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Uniform Convergence and Integration)</strong></span> Let <span class="math inline">\(f_n:[a,b]\to\mathbb R\)</span> be Riemann integrable and suppose <span class="math inline">\(f_n\to f\)</span> uniformly on <span class="math inline">\([a,b]\)</span>. Then <span class="math inline">\(f\)</span> is Riemann integrable and <span class="math display">\[
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(a=b\)</span>, the conclusion is immediate. For <span class="math inline">\(a&lt;b\)</span>, choose <span class="math inline">\(N\)</span> with <span class="math inline">\(\sup|f-f_N|&lt;\eta\)</span>. Since <span class="math inline">\(f_N\)</span> is bounded, so is <span class="math inline">\(f\)</span>. For every partition <span class="math inline">\(P\)</span>, its upper and lower Darboux sums satisfy <span class="math display">\[
+U(f,P)-L(f,P)\le U(f_N,P)-L(f_N,P)+2\eta(b-a).
+\]</span> Choose <span class="math inline">\(\eta\)</span> small and then a partition for which the first difference on the right is small. The Darboux criterion shows <span class="math inline">\(f\)</span> is integrable. Finally, <span class="math display">\[
+\left|\int_a^b f_n-\int_a^b f\right|
+\le(b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|\longrightarrow0.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<div id="exm-ch4-integral-failure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Pointwise Convergence Does Not Control Integrals)</strong></span> For <span class="math inline">\(n\ge2\)</span>, define on <span class="math inline">\([0,1]\)</span> <span class="math display">\[
+f_n(x)=\begin{cases}
+n^2x,&amp;0\le x\le1/n,\\
+n^2(2/n-x),&amp;1/n&lt;x\le2/n,\\
+0,&amp;2/n&lt;x\le1.
+\end{cases}
+\]</span> Each <span class="math inline">\(f_n\)</span> is continuous and <span class="math inline">\(f_n(x)\to0\)</span> for every <span class="math inline">\(x\in[0,1]\)</span>, but its triangular graph has base <span class="math inline">\(2/n\)</span> and height <span class="math inline">\(n\)</span>, so <span class="math inline">\(\int_0^1f_n=1\)</span>. Hence the integrals do not converge to the integral of the pointwise limit.</p>
+</div>
+</section>
+<section id="limits-and-differentiation" class="level3">
+<h3 class="anchored" data-anchor-id="limits-and-differentiation">Limits and Differentiation</h3>
+<p>对导数不能只照搬上一个结论：求导涉及两个不断靠近的函数值之差，原函数的小误差除以很小的步长后未必仍然小。我们需要控制的是<strong>导数列</strong>，而一个基点的函数值则确定极限函数的常数部分。</p>
+<div id="exm-ch4-derivative-failure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Uniform Convergence Alone Does Not Control Derivatives)</strong></span> On <span class="math inline">\(\mathbb R\)</span>, let <span class="math inline">\(f_n(x)=\sin(nx)/n\)</span>. Then <span class="math inline">\(f_n\to0\)</span> uniformly because <span class="math inline">\(|f_n(x)|\le1/n\)</span>, but <span class="math inline">\(f_n'(0)=1\)</span> for every <span class="math inline">\(n\)</span>, whereas the derivative of the limit at <span class="math inline">\(0\)</span> is <span class="math inline">\(0\)</span>.</p>
+</div>
+<div id="thm-ch4-uniform-derivative" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Uniform Convergence of Derivatives)</strong></span> Let <span class="math inline">\(f_n\in C^1([a,b])\)</span>, with derivatives at the endpoints interpreted one-sidedly. Suppose <span class="math inline">\((f_n(x_0))\)</span> converges for some <span class="math inline">\(x_0\in[a,b]\)</span> and <span class="math inline">\(f_n'\to g\)</span> uniformly on <span class="math inline">\([a,b]\)</span>. Then <span class="math inline">\((f_n)\)</span> converges uniformly to a function <span class="math inline">\(f\)</span>, and <span class="math display">\[
+f(x)=\lim_{n\to\infty}f_n(x_0)+\int_{x_0}^{x}g(t)\,dt,
+\qquad f'(x)=g(x)\quad(x\in(a,b)).
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Uniform convergence makes <span class="math inline">\((f_n')\)</span> uniformly Cauchy. By the fundamental theorem of calculus, <span class="math display">\[
+|f_n(x)-f_m(x)|\le |f_n(x_0)-f_m(x_0)|
++(b-a)\sup_{t\in[a,b]}|f_n'(t)-f_m'(t)|.
+\]</span> The right-hand side tends to zero independently of <span class="math inline">\(x\)</span>. Thus <span class="math inline">\((f_n)\)</span> is uniformly Cauchy and converges uniformly to some <span class="math inline">\(f\)</span>. The uniform limit <span class="math inline">\(g\)</span> of continuous functions is continuous. Passing to the limit in <span class="math display">\[
+f_n(x)=f_n(x_0)+\int_{x_0}^{x}f_n'(t)\,dt
+\]</span> using the integral theorem gives the displayed formula. The fundamental theorem of calculus gives <span class="math inline">\(f'=g\)</span> on <span class="math inline">\((a,b)\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>只知道 <span class="math inline">\(f_n'\)</span> 收敛也不够：<span class="math inline">\(f_n(x)=n\)</span> 的导数恒为零，但函数值在每一点都发散。这就是为什么还要在一个基点控制函数值。</p>
+</section>
+</section>
+<section id="series-of-functions" class="level2">
+<h2 class="anchored" data-anchor-id="series-of-functions">4.4 Series of Functions</h2>
+<p>函数项级数不是新的极限运算：给定各项 <span class="math inline">\(u_k:E\to Y\)</span>，先构造部分和函数 <span class="math inline">\(S_n=\sum_{k=1}^n u_k\)</span>，再判断函数列 <span class="math inline">\((S_n)\)</span> 的收敛方式。当各项有界时，<span class="math inline">\(S_n\)</span> 是 <span class="math inline">\(B(E,Y)\)</span> 中的序列；一致收敛就是这些部分和在 sup norm 下收敛。级数尾部现在必须作为函数一起受到控制。</p>
+<div id="def-ch4-function-series" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Pointwise and Uniform Convergence of a Series)</strong></span> Let <span class="math inline">\(Y\)</span> be a normed space and <span class="math inline">\(u_k:E\to Y\)</span>. The series <span class="math inline">\(\sum_{k=1}^{\infty}u_k(x)\)</span> converges pointwise or uniformly on <span class="math inline">\(E\)</span> when its partial sums <span class="math inline">\(S_n(x)=\sum_{k=1}^n u_k(x)\)</span> do so. In the uniform case, its sum is the uniform limit <span class="math inline">\(S\)</span> of <span class="math inline">\((S_n)\)</span>.</p>
+</div>
+<div id="thm-ch4-series-cauchy" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Uniform Cauchy Criterion for Series)</strong></span> Let <span class="math inline">\(Y\)</span> be a Banach space. A series of functions <span class="math inline">\(u_k:E\to Y\)</span> converges uniformly on <span class="math inline">\(E\)</span> if and only if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that <span class="math display">\[
+\left\|\sum_{k=m+1}^{n}u_k(x)\right\|_Y&lt;\varepsilon
+\qquad(n&gt;m\ge N,\ x\in E).
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apply the uniform Cauchy criterion for <span class="math inline">\(Y\)</span>-valued functions to the partial sums and use <span class="math inline">\(S_n-S_m=\sum_{k=m+1}^{n}u_k\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch4-m-test" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (Weierstrass M-Test)</strong></span> Let <span class="math inline">\(Y\)</span> be a Banach space. Suppose <span class="math inline">\(u_k:E\to Y\)</span> and <span class="math inline">\(\|u_k(x)\|_Y\le M_k\)</span> for every <span class="math inline">\(x\in E\)</span>, where <span class="math inline">\(M_k\ge0\)</span> and <span class="math inline">\(\sum_k M_k\)</span> converges. Then <span class="math inline">\(\sum_k u_k\)</span> converges in <span class="math inline">\(B(E,Y)\)</span> and hence uniformly on <span class="math inline">\(E\)</span>. At each <span class="math inline">\(x\)</span>, the series of norms <span class="math inline">\(\sum_k\|u_k(x)\|_Y\)</span> also converges.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(n&gt;m\)</span>, <span class="math display">\[
+\left\|\sum_{k=m+1}^{n}u_k(x)\right\|_Y
+\le\sum_{k=m+1}^{n}M_k,
+\]</span> which tends to zero uniformly in <span class="math inline">\(x\)</span> as <span class="math inline">\(m\to\infty\)</span>. Each <span class="math inline">\(u_k\)</span> is bounded, so the partial sums form a Cauchy sequence in <span class="math inline">\(B(E,Y)\)</span>. Completeness gives convergence in that norm, equivalently uniform convergence. For each fixed <span class="math inline">\(x\)</span>, comparison with <span class="math inline">\(\sum M_k\)</span> gives convergence of the series of norms.</p>
+</div>
+</div>
+</div>
+</div>
+<p>M-test 是充分条件，不是必要条件：它要求各项的统一上界组成一个收敛的正项级数，而一致收敛还可能来自各项之间的抵消。</p>
+<div id="exm-ch4-mtest-not-necessary" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Uniform Convergence Without a Summable Majorant)</strong></span> On <span class="math inline">\([0,1]\)</span>, consider <span class="math inline">\(\sum_{n=1}^{\infty}(-1)^{n+1}x^n/n\)</span>. For every fixed <span class="math inline">\(x\)</span>, the terms <span class="math inline">\(x^n/n\)</span> decrease to zero, so the alternating-series remainder estimate gives <span class="math display">\[
+\left|\sum_{n=N+1}^{\infty}\frac{(-1)^{n+1}x^n}{n}\right|
+\le\frac{x^{N+1}}{N+1}\le\frac1{N+1}.
+\]</span> Hence the convergence is uniform. Nevertheless, any numbers <span class="math inline">\(M_n\)</span> bounding <span class="math inline">\(|x^n/n|\)</span> on <span class="math inline">\([0,1]\)</span> must satisfy <span class="math inline">\(M_n\ge1/n\)</span>, so no such majorants have a convergent sum.</p>
+</div>
+<div id="thm-ch4-series-operations" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 10 (Termwise Integration and Differentiation)</strong></span> Let <span class="math inline">\(u_k\in C([a,b])\)</span>. If <span class="math inline">\(\sum_k u_k\)</span> converges uniformly to <span class="math inline">\(S\)</span> on <span class="math inline">\([a,b]\)</span>, then <span class="math display">\[
+\int_a^b S(x)\,dx=\sum_{k=1}^{\infty}\int_a^b u_k(x)\,dx.
+\]</span> If instead <span class="math inline">\(u_k\in C^1([a,b])\)</span>, <span class="math inline">\(\sum_k u_k(x_0)\)</span> converges at some <span class="math inline">\(x_0\in[a,b]\)</span>, and <span class="math inline">\(\sum_k u_k'\)</span> converges uniformly on <span class="math inline">\([a,b]\)</span>, then the original series converges uniformly to a function <span class="math inline">\(S\)</span> and <span class="math display">\[
+S'(x)=\sum_{k=1}^{\infty}u_k'(x)\qquad(x\in(a,b)).
+\]</span></p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apply the integration theorem to the partial sums for the first statement. For the second, apply the uniform-derivative theorem to the partial sums <span class="math inline">\(S_n\)</span>: their values at <span class="math inline">\(x_0\)</span> converge and their derivatives are the partial sums of <span class="math inline">\(\sum u_k'\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ch04-applications" class="level1">
+<h1>Applications</h1>
+<section id="application-1-picardlindelöf-for-a-scalar-ode" class="level2">
+<h2 class="anchored" data-anchor-id="application-1-picardlindelöf-for-a-scalar-ode">Application 1 — Picard–Lindelöf for a Scalar ODE</h2>
+<p>前面的一致 Cauchy 条件可以用来构造函数：先生成一列函数，证明相邻函数的 sup norm 足够小，再利用连续函数空间的完备性取得极限。对于初值问题，我们希望构造的极限还满足某个方程。</p>
+<p>考虑 <span class="math display">\[
+y'(t)=F(t,y(t)),\qquad y(t_0)=y_0.
+\]</span> 如果 <span class="math inline">\(y\)</span> 是解，积分后它满足 <span class="math display">\[
+y(t)=y_0+\int_{t_0}^{t}F(s,y(s))\,ds.
+\]</span> 因此可以从常值函数出发，把右边反复当作下一次的近似。下面用一致收敛证明这个过程确实给出局部解。</p>
+<p>更具体地说，我们要在合适的连续函数集合上定义一个映射，再验证它满足 CH03 的<a href="../functional-analysis/CH03.html#thm-ch3-contraction">压缩映射定理</a>。这里的映射作用于整个函数；它的迭代是一列函数，而不是一列实数。</p>
+<div id="thm-ch4-picard" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 11 (Picard–Lindelöf Theorem: Local Scalar Form)</strong></span> Let <span class="math inline">\(a,b&gt;0\)</span> and let <span class="math inline">\(F\)</span> be continuous on <span class="math inline">\(R=[t_0-a,t_0+a]\times[y_0-b,y_0+b]\)</span>. Assume that, for some <span class="math inline">\(L\ge0\)</span>, <span class="math display">\[
+|F(t,u)-F(t,v)|\le L|u-v|
+\]</span> for all <span class="math inline">\((t,u),(t,v)\in R\)</span>. Then there is <span class="math inline">\(h&gt;0\)</span> such that the initial value problem has a unique <span class="math inline">\(C^1\)</span> solution on <span class="math inline">\([t_0-h,t_0+h]\)</span> whose values lie in <span class="math inline">\([y_0-b,y_0+b]\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Continuity on the compact rectangle gives <span class="math inline">\(|F|\le M\)</span> for some <span class="math inline">\(M\ge0\)</span>. Choose <span class="math inline">\(0&lt;h\le a\)</span> with <span class="math inline">\(hM\le b\)</span> and <span class="math inline">\(Lh&lt;1\)</span>, and put <span class="math inline">\(I=[t_0-h,t_0+h]\)</span>. Consider <span class="math display">\[
+\mathcal D=\{u\in C(I,\mathbb R):|u(t)-y_0|\le b\text{ for all }t\in I\}
+\]</span> with the supremum metric. It is nonempty because it contains the constant function <span class="math inline">\(y_0\)</span>. It is complete: a Cauchy sequence in <span class="math inline">\(\mathcal D\)</span> converges uniformly in the Banach space <span class="math inline">\(C(I,\mathbb R)\)</span>, and its limit still satisfies <span class="math inline">\(|u(t)-y_0|\le b\)</span> at every <span class="math inline">\(t\)</span>.</p>
+<p>For <span class="math inline">\(u\in\mathcal D\)</span>, define the Picard map <span class="math display">\[
+(Tu)(t)=y_0+\int_{t_0}^{t}F(s,u(s))\,ds.
+\]</span> The function <span class="math inline">\(Tu\)</span> is continuous and <span class="math inline">\(|(Tu)(t)-y_0|\le Mh\le b\)</span>, so <span class="math inline">\(T\)</span> maps <span class="math inline">\(\mathcal D\)</span> into itself. For <span class="math inline">\(u,v\in\mathcal D\)</span>, the Lipschitz condition gives <span class="math display">\[
+\begin{aligned}
+|(Tu)(t)-(Tv)(t)|
+&amp;\le\left|\int_{t_0}^{t}|F(s,u(s))-F(s,v(s))|\,ds\right|\\
+&amp;\le Lh\,\|u-v\|_\infty.
+\end{aligned}
+\]</span> Here the absolute value on the integral covers both <span class="math inline">\(t\ge t_0\)</span> and <span class="math inline">\(t&lt;t_0\)</span>. Taking the supremum shows <span class="math inline">\(\|Tu-Tv\|_\infty\le q\|u-v\|_\infty\)</span>, where <span class="math inline">\(q=Lh&lt;1\)</span>. By the contraction mapping theorem, <span class="math inline">\(T\)</span> has a unique fixed point <span class="math inline">\(y\in\mathcal D\)</span>.</p>
+<p>The fixed-point equation is the integral equation <span class="math display">\[
+y(t)=y_0+\int_{t_0}^{t}F(s,y(s))\,ds.
+\]</span> Since its integrand is continuous, the fundamental theorem of calculus gives <span class="math inline">\(y'=F(t,y)\)</span> and <span class="math inline">\(y(t_0)=y_0\)</span>. Conversely, any <span class="math inline">\(C^1\)</span> solution taking values in <span class="math inline">\([y_0-b,y_0+b]\)</span> satisfies the same integral equation and hence is a fixed point in <span class="math inline">\(\mathcal D\)</span>. Uniqueness of the fixed point proves uniqueness of the solution.</p>
+<p>In particular, starting from <span class="math inline">\(y_0^{*}\equiv y_0\)</span> and setting <span class="math inline">\(y_{n+1}^{*}=Ty_n^{*}\)</span> gives the estimate <span class="math display">\[
+\|y_n^{*}-y\|_\infty\le\frac{q^n}{1-q}\|y_1^{*}-y_0^{*}\|_\infty.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<p>这里的结论是局部的：<span class="math inline">\(h\)</span> 需要同时保证迭代留在矩形内，并使相邻近似的误差按固定比例缩小。连续性保证积分表达式有意义；对第二个变量的一致 Lipschitz 条件用于控制误差和证明唯一性。</p>
+<div id="exm-ch4-picard-exp" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Successive Approximations for <span class="math inline">\(y'=y\)</span>)</strong></span> For <span class="math inline">\(y'=y\)</span>, <span class="math inline">\(y(0)=1\)</span>, the iteration starting from <span class="math inline">\(y_0^{*}=1\)</span> gives <span class="math display">\[
+y_n^{*}(t)=\sum_{k=0}^{n}\frac{t^k}{k!}.
+\]</span> This follows by induction and termwise integration of finite sums. On every bounded interval the exponential series converges uniformly by the M-test, so the local construction recovers <span class="math inline">\(e^t\)</span>.</p>
+</div>
+</section>
+<section id="application-2-power-series" class="level2">
+<h2 class="anchored" data-anchor-id="application-2-power-series">Application 2 — Power Series</h2>
+<p>CH01 中幂级数的收敛半径告诉我们每一点是否收敛。现在进一步问：在收敛区间内部，能否同时控制一整段上的尾部，从而把连续、积分和求导结论用于幂级数？</p>
+<div id="thm-ch4-power-uniform" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12 (Uniform Convergence Inside the Radius)</strong></span> Let <span class="math inline">\(\sum_{n=0}^{\infty}a_n(x-c)^n\)</span> have radius of convergence <span class="math inline">\(R&gt;0\)</span>. For every <span class="math inline">\(0&lt;r&lt;R\)</span>, it converges absolutely and uniformly on <span class="math inline">\([c-r,c+r]\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Choose <span class="math inline">\(s\)</span> with <span class="math inline">\(r&lt;s&lt;R\)</span>. Since <span class="math inline">\(\sum a_ns^n\)</span> converges, its terms are bounded: <span class="math inline">\(|a_n|s^n\le M\)</span> for some <span class="math inline">\(M\)</span>. On <span class="math inline">\(|x-c|\le r\)</span>, <span class="math display">\[
+|a_n(x-c)^n|\le M(r/s)^n.
+\]</span> The geometric series on the right converges, so the M-test applies.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch4-power-operations" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (Differentiation and Integration of a Power Series)</strong></span> For a power series with radius <span class="math inline">\(R&gt;0\)</span>, the derivative series <span class="math inline">\(\sum_{n=1}^{\infty}na_n(x-c)^{n-1}\)</span> and the integrated series <span class="math inline">\(\sum_{n=0}^{\infty}a_n(x-c)^{n+1}/(n+1)\)</span> have radius <span class="math inline">\(R\)</span>. On <span class="math inline">\(|x-c|&lt;R\)</span>, the sum may be differentiated and integrated term by term on every closed interval contained in that domain.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The root test formula gives the same radius for the original, derivative and integrated series, since <span class="math inline">\(n^{1/n}\to1\)</span> and <span class="math inline">\((n+1)^{1/n}\to1\)</span>. On every <span class="math inline">\(|x-c|\le r&lt;R\)</span>, all three series converge uniformly by the preceding theorem. Apply the termwise integration and differentiation results; for differentiation, the original series converges at <span class="math inline">\(x=c\)</span>. Arbitrary closed subintervals inside <span class="math inline">\((c-R,c+R)\)</span> lie in such a symmetric interval.</p>
+</div>
+</div>
+</div>
+</div>
+<p>这里的结论只控制收敛区间<strong>内部</strong>的闭区间。端点 <span class="math inline">\(c\pm R\)</span> 的收敛性和能否延伸相关结论，需要另外检查。</p>
+</section>
+<section id="application-3-fourier-series" class="level2">
+<h2 class="anchored" data-anchor-id="application-3-fourier-series">Application 3 — Fourier Series</h2>
+<p>把一个函数表示为三角函数的级数时，也会遇到同样的问题：部分和是连续函数，但无限级数是否一致收敛？如果要逐项积分或求导，还需要对系数或导数项给出足够的控制。</p>
+<div id="def-ch4-fourier-coefficients" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Fourier Coefficients and Series)</strong></span> For a continuous <span class="math inline">\(2\pi\)</span>-periodic real function <span class="math inline">\(f\)</span>, define <span class="math display">\[
+a_0=\frac1\pi\int_{-\pi}^{\pi}f(t)\,dt,\quad
+a_n=\frac1\pi\int_{-\pi}^{\pi}f(t)\cos(nt)\,dt,\quad
+b_n=\frac1\pi\int_{-\pi}^{\pi}f(t)\sin(nt)\,dt\quad(n\ge1).
+\]</span> Its Fourier series is the function series <span class="math display">\[
+\frac{a_0}{2}+\sum_{n=1}^{\infty}\bigl(a_n\cos(nx)+b_n\sin(nx)\bigr).
+\]</span></p>
+</div>
+<div id="prp-ch4-fourier-mtest" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3 (A Sufficient Condition for Uniform Convergence)</strong></span> If <span class="math inline">\(\sum_{n=1}^{\infty}(|a_n|+|b_n|)&lt;\infty\)</span>, the trigonometric series above converges absolutely and uniformly on <span class="math inline">\(\mathbb R\)</span> to a continuous <span class="math inline">\(2\pi\)</span>-periodic function <span class="math inline">\(g\)</span>. If in addition <span class="math inline">\(\sum_{n=1}^{\infty}n(|a_n|+|b_n|)&lt;\infty\)</span>, then <span class="math inline">\(g\)</span> is continuously differentiable and its derivative is obtained term by term.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The absolute value of the <span class="math inline">\(n\)</span>th summand is at most <span class="math inline">\(|a_n|+|b_n|\)</span>, so the M-test gives uniform convergence. Continuity follows from the uniform limit theorem, and periodicity passes to the limit. The derivative of the <span class="math inline">\(n\)</span>th summand is bounded by <span class="math inline">\(n(|a_n|+|b_n|)\)</span>, so the M-test also gives uniform convergence of the derivative series. Apply the termwise differentiation theorem on each bounded interval.</p>
+</div>
+</div>
+</div>
+</div>
+<p>上述判别法保证一个三角级数一致收敛，但“所得函数 <span class="math inline">\(g\)</span> 等于原来的 <span class="math inline">\(f\)</span>”是另一个需要论证的问题，不能仅凭 M-test 推出。下面从级数定义函数，再利用逐项积分验证它确实是这个函数的 Fourier 级数。</p>
+<div id="exm-ch4-fourier-series" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A Uniformly Convergent Fourier Series)</strong></span> Define <span class="math display">\[
+f(x)=\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}.
+\]</span> The M-test shows that <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(2\pi\)</span>-periodic. By uniform convergence we can integrate term by term on <span class="math inline">\([-\pi,\pi]\)</span>. The orthogonality relations <span class="math display">\[
+\frac1\pi\int_{-\pi}^{\pi}\cos(nx)\cos(mx)\,dx=\begin{cases}1,&amp;m=n,\\0,&amp;m\ne n,\end{cases}
+\qquad
+\int_{-\pi}^{\pi}\cos(nx)\sin(mx)\,dx=0
+\]</span> for <span class="math inline">\(m,n\ge1\)</span>, together with <span class="math inline">\(\int_{-\pi}^{\pi}\cos(nx)\,dx=0\)</span>, give <span class="math inline">\(a_n=1/n^2\)</span> and <span class="math inline">\(a_0=b_n=0\)</span>. Thus the displayed series is indeed the Fourier series of <span class="math inline">\(f\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="ch04-supplement-function-spaces" class="level1">
+<h1>Supplement — Function Spaces and Norms</h1>
+<p>在 4.2 节中，我们在有界函数空间 <span class="math inline">\(B(E,Y)\)</span> 上定义了上确界范数，并证明值域完备时这个空间也完备。现在看改变范数后会控制哪些信息。</p>
+<div id="exm-ch4-c1-norm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (A Norm that Also Controls Derivatives)</strong></span> On <span class="math inline">\(C^1([a,b])\)</span>, define <span class="math display">\[
+\|f\|_{C^1}=\sup_{[a,b]}|f|+\sup_{[a,b]}|f'|.
+\]</span> This is a norm: positivity and homogeneity follow from those of the supremum norm, and the triangle inequality follows by applying it to both functions and derivatives. Convergence in this norm is exactly uniform convergence of both <span class="math inline">\(f_n\)</span> and <span class="math inline">\(f_n'\)</span>. The space is complete: for a Cauchy sequence, the functions and derivatives are uniformly Cauchy; their uniform limits exist, and the uniform-derivative theorem identifies the latter as the derivative of the former.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/LevitanXi\.github\.io\/notes4analysis\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>
+(() => {
+  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+  const recall = document.createElement("script");
+  recall.src = offset + "recall.js";
+  recall.defer = true;
+  document.head.append(recall);
+  const explorer = document.createElement("script");
+  explorer.type = "module";
+  explorer.src = offset + "components/tail-explorer.js";
+  document.head.append(explorer);
+})();
+</script>
+
+
+
+
+</body></html>

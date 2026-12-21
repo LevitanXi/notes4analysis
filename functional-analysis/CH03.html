@@ -239,6 +239,32 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Chapter 4 · Sequences and Series of Functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-main-text" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Text</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-applications" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Applications</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../functional-analysis/CH04.html#ch04-supplement-function-spaces" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Function Spaces and Norms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -258,7 +284,10 @@ window.Quarto = {
   <li><a href="#inner-products-and-length" id="toc-inner-products-and-length" class="nav-link" data-scroll-target="#inner-products-and-length">Inner Products and Length</a></li>
   <li><a href="#norms" id="toc-norms" class="nav-link" data-scroll-target="#norms">Norms</a></li>
   </ul></li>
-  <li><a href="#metric-spaces" id="toc-metric-spaces" class="nav-link" data-scroll-target="#metric-spaces">3.2 Metric Spaces</a></li>
+  <li><a href="#metric-spaces" id="toc-metric-spaces" class="nav-link" data-scroll-target="#metric-spaces">3.2 Metric Spaces</a>
+  <ul class="collapse">
+  <li><a href="#contraction-and-recursive-sequences" id="toc-contraction-and-recursive-sequences" class="nav-link" data-scroll-target="#contraction-and-recursive-sequences">Contraction and Recursive Sequences</a></li>
+  </ul></li>
   <li><a href="#topology-of-metric-spaces" id="toc-topology-of-metric-spaces" class="nav-link" data-scroll-target="#topology-of-metric-spaces">3.3 Topology of Metric Spaces</a></li>
   <li><a href="#compactness-and-completeness" id="toc-compactness-and-completeness" class="nav-link" data-scroll-target="#compactness-and-completeness">3.4 Compactness and Completeness</a></li>
   <li><a href="#finite-dimensional-spaces" id="toc-finite-dimensional-spaces" class="nav-link" data-scroll-target="#finite-dimensional-spaces">3.5 Finite-Dimensional Spaces</a></li>
@@ -410,12 +439,19 @@ B(x,r)=\{y:\|y-x\|&lt;r\}=x+rB(0,1).
 \]</span> 这里用到了向量的加法和数乘：先看原点处的单位球，再把它缩放、平移，就得到任意球。范数还决定球的形状；例如在 <span class="math inline">\(\mathbb R^2\)</span> 中，<span class="math inline">\(\|\cdot\|_2\)</span> 的单位球是圆盘，<span class="math inline">\(\|\cdot\|_1\)</span> 和 <span class="math inline">\(\|\cdot\|_\infty\)</span> 的单位球分别是菱形和正方形的内部。一般度量空间有距离和球，却不一定有平移或数乘这些运算。</p>
 <div id="def-ch3-metric-sequences" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Convergence, Cauchy Sequences and Completeness)</strong></span> A sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span> <strong>converges</strong> to <span class="math inline">\(x\in X\)</span> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that <span class="math inline">\(d(x_n,x)&lt;\varepsilon\)</span> for all <span class="math inline">\(n\ge N\)</span>. It is <strong>Cauchy</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(N\)</span> such that <span class="math inline">\(d(x_m,x_n)&lt;\varepsilon\)</span> for all <span class="math inline">\(m,n\ge N\)</span>.</p>
-<p>The metric space is <strong>complete</strong> if every Cauchy sequence in <span class="math inline">\(X\)</span> converges to a point of <span class="math inline">\(X\)</span>. A <strong>Banach space</strong> is a normed space complete in its induced metric.</p>
+<p>The metric space is <strong>complete</strong> if every Cauchy sequence in <span class="math inline">\(X\)</span> converges to a point of <span class="math inline">\(X\)</span>.</p>
 </div>
 <p>当度量由范数诱导时，<span class="math inline">\(x_n\to x\)</span> 就是 <span class="math inline">\(\|x_n-x\|\to0\)</span>，Cauchy 条件也变成 <span class="math inline">\(\|x_m-x_n\|\to0\)</span>（<span class="math inline">\(m,n\to\infty\)</span>）。此外，向量运算允许我们比较两个收敛过程：若 <span class="math inline">\(x_n\to x\)</span>、<span class="math inline">\(y_n\to y\)</span>，则 <span class="math display">\[
 \|(x_n+y_n)-(x+y)\|\le\|x_n-x\|+\|y_n-y\|\longrightarrow0.
 \]</span> 因此 <span class="math inline">\(x_n+y_n\to x+y\)</span>；对固定标量 <span class="math inline">\(\alpha\)</span>，齐次性同样给出 <span class="math inline">\(\alpha x_n\to\alpha x\)</span>。这些结论使用了距离之外的线性运算。</p>
 <p>这里的完备性属于空间本身：只知道标量域 <span class="math inline">\(\mathbb R\)</span> 或 <span class="math inline">\(\mathbb C\)</span> 完备，并不能直接断定一个范数空间完备。</p>
+<div id="def-ch3-banach" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Banach Space)</strong></span> A <strong>Banach space</strong> is a normed vector space <span class="math inline">\((V,\|\cdot\|)\)</span> that is complete in the metric <span class="math inline">\(d(x,y)=\|x-y\|\)</span> induced by its norm. Explicitly, every sequence satisfying <span class="math display">\[
+\forall\varepsilon&gt;0\ \exists N\ \forall m,n\ge N:
+\quad\|x_m-x_n\|&lt;\varepsilon
+\]</span> converges in norm to some <span class="math inline">\(x\in V\)</span>.</p>
+</div>
+<p>范数让我们可以衡量向量差，也可以使用向量的线性运算；Banach 空间再要求这些范数 Cauchy 序列的极限留在空间里。下面的 <span class="math inline">\(\ell^\infty\)</span> 和有限支撑序列给出两个相互对照的例子。</p>
 <div id="prp-ch3-convergence-cauchy" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (Convergence and Cauchy Behaviour)</strong></span> In any metric space, a convergent sequence has a unique limit and is Cauchy. A Cauchy sequence with a convergent subsequence converges to the same limit.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
@@ -441,16 +477,15 @@ B(x,r)=\{y:\|y-x\|&lt;r\}=x+rB(0,1).
 <p>The space <span class="math inline">\(\ell^\infty\)</span> is complete. Indeed, let <span class="math inline">\(x^{(m)}=(x^{(m)}_k)\)</span> be Cauchy in the supremum norm. For each <span class="math inline">\(k\)</span>, the scalar sequence <span class="math inline">\((x^{(m)}_k)_m\)</span> is Cauchy, so it converges to some <span class="math inline">\(x_k\)</span>. Choosing one <span class="math inline">\(m_0\)</span> from a Cauchy tail shows that <span class="math inline">\(|x_k-x^{(m_0)}_k|\)</span> is uniformly bounded in <span class="math inline">\(k\)</span>, hence <span class="math inline">\(x\in\ell^\infty\)</span>. For each <span class="math inline">\(\varepsilon&gt;0\)</span>, the Cauchy estimate <span class="math inline">\(\sup_k|x^{(m)}_k-x^{(j)}_k|&lt;\varepsilon/2\)</span> on a sufficiently late tail survives <span class="math inline">\(j\to\infty\)</span>, giving <span class="math inline">\(\|x^{(m)}-x\|_\infty&lt;\varepsilon\)</span> for sufficiently large <span class="math inline">\(m\)</span>.</p>
 <p>By contrast, the space of finitely supported sequences with the same supremum norm is incomplete: the truncations of <span class="math inline">\((2^{-k})_{k\ge1}\)</span> are Cauchy but do not converge to a finitely supported sequence.</p>
 </div>
-</section>
-<section id="topology-of-metric-spaces" class="level2">
-<h2 class="anchored" data-anchor-id="topology-of-metric-spaces">3.3 Topology of Metric Spaces</h2>
-<p>从这里到 3.4，我们在<strong>一般度量空间</strong>中讨论：只假设有距离，不要求向量加法、数乘或范数。距离让我们能够说某点的附近包含哪些点；现在把注意力从具体距离值转向集合，问哪些点在集合内部、哪些点能被集合中的点任意接近。开集及其相关概念由度量给出的开球定义，本节暂不展开一般拓扑空间。到了 3.5，我们再回头看线性结构和有限维性带来了什么额外结论。</p>
-<div id="def-ch3-open-closed" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Open Sets, Closed Sets and Neighbourhoods)</strong></span> A set <span class="math inline">\(U\subseteq X\)</span> is <strong>open</strong> if every <span class="math inline">\(x\in U\)</span> has a ball <span class="math inline">\(B(x,r)\subseteq U\)</span>. A set <span class="math inline">\(F\subseteq X\)</span> is <strong>closed</strong> if <span class="math inline">\(X\setminus F\)</span> is open. A set <span class="math inline">\(N\subseteq X\)</span> is a <strong>neighbourhood</strong> of <span class="math inline">\(x\)</span> if it contains an open ball <span class="math inline">\(B(x,r)\)</span> for some <span class="math inline">\(r&gt;0\)</span>.</p>
-</div>
-<p>开球本身是开集：如果 <span class="math inline">\(y\in B(x,r)\)</span>，取 <span class="math inline">\(\rho=r-d(x,y)&gt;0\)</span>，三角不等式给出 <span class="math inline">\(B(y,\rho)\subseteq B(x,r)\)</span>。</p>
-<div id="prp-ch3-open-operations" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 2 (Operations on Open and Closed Sets)</strong></span> Arbitrary unions and finite intersections of open sets are open. Consequently, arbitrary intersections and finite unions of closed sets are closed. The empty set and <span class="math inline">\(X\)</span> are both open and closed.</p>
+<section id="contraction-and-recursive-sequences" class="level3">
+<h3 class="anchored" data-anchor-id="contraction-and-recursive-sequences">Contraction and Recursive Sequences</h3>
+<p>现在利用 Cauchy 条件研究递推序列。设 <span class="math inline">\(x_{n+1}=T(x_n)\)</span>：若 <span class="math inline">\(T\)</span> 使任意两点之间的距离都缩小到原来的固定比例，那么相邻两项的距离会按几何速度减小。这里的“固定比例”很重要：仅有 <span class="math inline">\(d(x_{n+1},x_n)\to0\)</span> 并不足以保证序列收敛，例如调和级数的部分和就有这个性质，却不是 Cauchy 列。</p>
+<div id="thm-ch3-contraction" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Contraction Mapping Theorem)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a nonempty complete metric space, and let <span class="math inline">\(T:X\to X\)</span> satisfy <span class="math display">\[
+d(Tx,Ty)\le q\,d(x,y)\qquad(x,y\in X)
+\]</span> for some constant <span class="math inline">\(0\le q&lt;1\)</span>. For any <span class="math inline">\(x_0\in X\)</span>, define <span class="math inline">\(x_{n+1}=T(x_n)\)</span>. Then <span class="math inline">\((x_n)\)</span> converges to the unique fixed point <span class="math inline">\(x_*\in X\)</span> of <span class="math inline">\(T\)</span>, and <span class="math display">\[
+d(x_n,x_*)\le\frac{q^n}{1-q}\,d(x_1,x_0).
+\]</span></p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -463,23 +498,38 @@ B(x,r)=\{y:\|y-x\|&lt;r\}=x+rB(0,1).
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A point in a union belongs to one open set in the union, which supplies a ball contained in that union. For a point in finitely many open sets, choose a ball inside each and take the smallest radius. The statements about closed sets follow by taking complements.</p>
+<p>Repeatedly applying the contraction inequality gives <span class="math display">\[
+d(x_{k+1},x_k)\le q^k d(x_1,x_0).
+\]</span> If <span class="math inline">\(m&gt;n\)</span>, the triangle inequality and a geometric sum yield <span class="math display">\[
+d(x_m,x_n)\le\sum_{k=n}^{m-1}d(x_{k+1},x_k)
+\le\frac{q^n}{1-q}\,d(x_1,x_0).
+\]</span> The right-hand side tends to zero as <span class="math inline">\(n\to\infty\)</span>, uniformly in <span class="math inline">\(m&gt;n\)</span>. Thus <span class="math inline">\((x_n)\)</span> is Cauchy. Completeness gives <span class="math inline">\(x_n\to x_*\in X\)</span>.</p>
+<p>The contraction inequality also gives <span class="math inline">\(d(Tx_n,Tx_*)\le qd(x_n,x_*)\to0\)</span>. Since <span class="math inline">\(Tx_n=x_{n+1}\to x_*\)</span>, uniqueness of limits implies <span class="math inline">\(Tx_*=x_*\)</span>. If <span class="math inline">\(y_*\)</span> is another fixed point, then <span class="math inline">\(d(x_*,y_*)=d(Tx_*,Ty_*)\le qd(x_*,y_*)\)</span>, so <span class="math inline">\(x_*=y_*\)</span>. Finally, let <span class="math inline">\(m\to\infty\)</span> in the displayed Cauchy estimate to obtain the error bound.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="def-ch3-closure-boundary" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Interior, Closure and Boundary)</strong></span> For <span class="math inline">\(A\subseteq X\)</span> define <span class="math display">\[
-\begin{aligned}
-A^\circ&amp;=\{x:\exists r&gt;0,\ B(x,r)\subseteq A\},\\
-\overline A&amp;=\{x:\forall r&gt;0,\ B(x,r)\cap A\ne\varnothing\},\\
-\partial A&amp;=\overline A\setminus A^\circ.
-\end{aligned}
-\]</span> They are called the <strong>interior</strong>, <strong>closure</strong>, and <strong>boundary</strong> of <span class="math inline">\(A\)</span>. A point <span class="math inline">\(x\)</span> is an <strong>accumulation point</strong> of <span class="math inline">\(A\)</span> if every <span class="math inline">\(B(x,r)\)</span> contains a point of <span class="math inline">\(A\setminus\{x\}\)</span>. The set <span class="math inline">\(A\)</span> is <strong>dense</strong> in <span class="math inline">\(X\)</span> if <span class="math inline">\(\overline A=X\)</span>.</p>
+<p>这个定理只使用距离和完备性，不需要向量运算；因此 Banach 空间只是它的一个重要应用场景。证明的核心是从<strong>相邻项的几何估计</strong>得到对整个尾部的统一控制。</p>
+<div id="exm-ch3-contraction-recurrence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (A Recursive Sequence)</strong></span> Let <span class="math inline">\(x_0\in[1,2]\)</span> and define <span class="math inline">\(x_{n+1}=\sqrt{2+x_n}\)</span>. We determine its limit and estimate the error.</p>
+<p>Set <span class="math inline">\(T(x)=\sqrt{2+x}\)</span>. For <span class="math inline">\(x\in[1,2]\)</span>, <span class="math inline">\(\sqrt3\le T(x)\le2\)</span>, so <span class="math inline">\(T\)</span> maps <span class="math inline">\([1,2]\)</span> into itself. The interval is complete with its usual distance: a Cauchy sequence in it converges in <span class="math inline">\(\mathbb R\)</span>, and its limit remains in <span class="math inline">\([1,2]\)</span>. Moreover, <span class="math display">\[
+|T'(x)|=\frac1{2\sqrt{2+x}}\le\frac1{2\sqrt3}=:q&lt;1.
+\]</span> The mean value theorem therefore gives <span class="math inline">\(|T(x)-T(y)|\le q|x-y|\)</span> on <span class="math inline">\([1,2]\)</span>. The contraction theorem shows that <span class="math inline">\((x_n)\)</span> converges to the unique solution in <span class="math inline">\([1,2]\)</span> of <span class="math inline">\(x=\sqrt{2+x}\)</span>. Squaring gives <span class="math inline">\((x-2)(x+1)=0\)</span>, so the limit is <span class="math inline">\(2\)</span>. In addition, <span class="math display">\[
+|x_n-2|\le\frac{q^n}{1-q}|x_1-x_0|.
+\]</span></p>
 </div>
-<p>闭包允许球在 <span class="math inline">\(x\in A\)</span> 时只碰到 <span class="math inline">\(x\)</span> 自身；集合的聚点则要求找到另一个点。因此，单点集的闭包包含该点，但它没有聚点。边界点的每个开球同时碰到 <span class="math inline">\(A\)</span> 和 <span class="math inline">\(X\setminus A\)</span>。</p>
-<div id="prp-ch3-closure-properties" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 3 (Interior and Closure)</strong></span> <span class="math inline">\(A^\circ\)</span> is the largest open set contained in <span class="math inline">\(A\)</span>, and <span class="math inline">\(\overline A\)</span> is the smallest closed set containing <span class="math inline">\(A\)</span>. In particular, <span class="math inline">\(A\)</span> is open if and only if <span class="math inline">\(A=A^\circ\)</span>, and closed if and only if <span class="math inline">\(A=\overline A\)</span>.</p>
+<p>接下来回到一般度量空间的开集和拓扑；这个递推定理会在下一章用于以函数为元素的空间。</p>
+</section>
+</section>
+<section id="topology-of-metric-spaces" class="level2">
+<h2 class="anchored" data-anchor-id="topology-of-metric-spaces">3.3 Topology of Metric Spaces</h2>
+<p>从这里到 3.4，我们在<strong>一般度量空间</strong>中讨论：只假设有距离，不要求向量加法、数乘或范数。距离让我们能够说某点的附近包含哪些点；现在把注意力从具体距离值转向集合，问哪些点在集合内部、哪些点能被集合中的点任意接近。开集及其相关概念由度量给出的开球定义，本节暂不展开一般拓扑空间。到了 3.5，我们再回头看线性结构和有限维性带来了什么额外结论。</p>
+<div id="def-ch3-open-closed" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Open Sets, Closed Sets and Neighbourhoods)</strong></span> A set <span class="math inline">\(U\subseteq X\)</span> is <strong>open</strong> if every <span class="math inline">\(x\in U\)</span> has a ball <span class="math inline">\(B(x,r)\subseteq U\)</span>. A set <span class="math inline">\(F\subseteq X\)</span> is <strong>closed</strong> if <span class="math inline">\(X\setminus F\)</span> is open. A set <span class="math inline">\(N\subseteq X\)</span> is a <strong>neighbourhood</strong> of <span class="math inline">\(x\)</span> if it contains an open ball <span class="math inline">\(B(x,r)\)</span> for some <span class="math inline">\(r&gt;0\)</span>.</p>
+</div>
+<p>开球本身是开集：如果 <span class="math inline">\(y\in B(x,r)\)</span>，取 <span class="math inline">\(\rho=r-d(x,y)&gt;0\)</span>，三角不等式给出 <span class="math inline">\(B(y,\rho)\subseteq B(x,r)\)</span>。</p>
+<div id="prp-ch3-open-operations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Operations on Open and Closed Sets)</strong></span> Arbitrary unions and finite intersections of open sets are open. Consequently, arbitrary intersections and finite unions of closed sets are closed. The empty set and <span class="math inline">\(X\)</span> are both open and closed.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -491,6 +541,35 @@ A^\circ&amp;=\{x:\exists r&gt;0,\ B(x,r)\subseteq A\},\\
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A point in a union belongs to one open set in the union, which supplies a ball contained in that union. For a point in finitely many open sets, choose a ball inside each and take the smallest radius. The statements about closed sets follow by taking complements.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="def-ch3-closure-boundary" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Interior, Closure and Boundary)</strong></span> For <span class="math inline">\(A\subseteq X\)</span> define <span class="math display">\[
+\begin{aligned}
+A^\circ&amp;=\{x:\exists r&gt;0,\ B(x,r)\subseteq A\},\\
+\overline A&amp;=\{x:\forall r&gt;0,\ B(x,r)\cap A\ne\varnothing\},\\
+\partial A&amp;=\overline A\setminus A^\circ.
+\end{aligned}
+\]</span> They are called the <strong>interior</strong>, <strong>closure</strong>, and <strong>boundary</strong> of <span class="math inline">\(A\)</span>. A point <span class="math inline">\(x\)</span> is an <strong>accumulation point</strong> of <span class="math inline">\(A\)</span> if every <span class="math inline">\(B(x,r)\)</span> contains a point of <span class="math inline">\(A\setminus\{x\}\)</span>. The set <span class="math inline">\(A\)</span> is <strong>dense</strong> in <span class="math inline">\(X\)</span> if <span class="math inline">\(\overline A=X\)</span>.</p>
+</div>
+<p>闭包允许球在 <span class="math inline">\(x\in A\)</span> 时只碰到 <span class="math inline">\(x\)</span> 自身；集合的聚点则要求找到另一个点。因此，单点集的闭包包含该点，但它没有聚点。边界点的每个开球同时碰到 <span class="math inline">\(A\)</span> 和 <span class="math inline">\(X\setminus A\)</span>。</p>
+<div id="prp-ch3-closure-properties" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3 (Interior and Closure)</strong></span> <span class="math inline">\(A^\circ\)</span> is the largest open set contained in <span class="math inline">\(A\)</span>, and <span class="math inline">\(\overline A\)</span> is the smallest closed set containing <span class="math inline">\(A\)</span>. In particular, <span class="math inline">\(A\)</span> is open if and only if <span class="math inline">\(A=A^\circ\)</span>, and closed if and only if <span class="math inline">\(A=\overline A\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>If <span class="math inline">\(B(x,r)\subseteq A\)</span> and <span class="math inline">\(y\in B(x,r)\)</span>, then <span class="math inline">\(B(y,r-d(x,y))\subseteq B(x,r)\)</span>. Thus <span class="math inline">\(A^\circ\)</span> is open; any open subset of <span class="math inline">\(A\)</span> is contained in it. If <span class="math inline">\(x\notin\overline A\)</span>, some ball about <span class="math inline">\(x\)</span> misses <span class="math inline">\(A\)</span>; a smaller ball about every point of that ball also misses <span class="math inline">\(A\)</span>. Hence <span class="math inline">\(X\setminus\overline A\)</span> is open. Clearly <span class="math inline">\(A\subseteq\overline A\)</span>. If <span class="math inline">\(F\)</span> is closed and contains <span class="math inline">\(A\)</span>, every <span class="math inline">\(x\notin F\)</span> has a ball missing <span class="math inline">\(A\)</span>, so <span class="math inline">\(\overline A\subseteq F\)</span>.</p>
 </div>
@@ -505,28 +584,6 @@ A^\circ&amp;=\{x:\exists r&gt;0,\ B(x,r)\subseteq A\},\\
 <li><span class="math inline">\(A\)</span> is closed if and only if every sequence in <span class="math inline">\(A\)</span> that converges in <span class="math inline">\(X\)</span> has its limit in <span class="math inline">\(A\)</span>.</li>
 </ol>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>In either of the first two statements, choose one allowed point in each ball <span class="math inline">\(B(x,1/n)\)</span>. Conversely, a convergent sequence is eventually in every ball about its limit. The third statement follows from the first and <span class="math inline">\(A=\overline A\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<p>这里要区分集合的聚点和 CH01 中序列的极限点。集合不记录重复次数；例如常值序列 <span class="math inline">\((x,x,\ldots)\)</span> 以 <span class="math inline">\(x\)</span> 为序列极限点，而集合 <span class="math inline">\(\{x\}\)</span> 没有聚点。</p>
-<div id="def-ch3-subspace" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Metric Subspaces)</strong></span> If <span class="math inline">\(Y\subseteq X\)</span>, the restriction of <span class="math inline">\(d\)</span> to <span class="math inline">\(Y\times Y\)</span> is a metric on <span class="math inline">\(Y\)</span>. Its open balls satisfy <span class="math display">\[
-B_Y(y,r)=Y\cap B_X(y,r).
-\]</span> Consequently, <span class="math inline">\(U\subseteq Y\)</span> is open in <span class="math inline">\(Y\)</span> if and only if <span class="math inline">\(U=Y\cap V\)</span> for some open <span class="math inline">\(V\subseteq X\)</span>. Similarly, <span class="math inline">\(F\subseteq Y\)</span> is closed in <span class="math inline">\(Y\)</span> if and only if <span class="math inline">\(F=Y\cap H\)</span> for some closed <span class="math inline">\(H\subseteq X\)</span>.</p>
-<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -538,23 +595,16 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For the nontrivial direction for open sets, choose for each <span class="math inline">\(y\in U\)</span> a ball <span class="math inline">\(B_Y(y,r_y)\subseteq U\)</span> and let <span class="math inline">\(V=\bigcup_{y\in U}B_X(y,r_y)\)</span>. The closed-set statement follows by taking complements relative to <span class="math inline">\(Y\)</span>.</p>
+<p>In either of the first two statements, choose one allowed point in each ball <span class="math inline">\(B(x,1/n)\)</span>. Conversely, a convergent sequence is eventually in every ball about its limit. The third statement follows from the first and <span class="math inline">\(A=\overline A\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<p>“开”与“闭”依赖所讨论的空间。例如 <span class="math inline">\([0,1)\)</span> 在子空间 <span class="math inline">\([0,1]\)</span> 中是开集，因为它等于 <span class="math inline">\([0,1]\cap(-1,1)\)</span>；它不是 <span class="math inline">\(\mathbb R\)</span> 中的开集。</p>
-</section>
-<section id="compactness-and-completeness" class="level2">
-<h2 class="anchored" data-anchor-id="compactness-and-completeness">3.4 Compactness and Completeness</h2>
-<p>在 <span class="math inline">\(\mathbb R\)</span> 中，有界序列总有收敛子列。但一个一般度量空间里的有界集合未必有这种性质。我们先直接要求每个序列有收敛子列，再寻找保证这一要求所需的条件。</p>
-<div id="def-ch3-seq-compact" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Sequential Compactness and Total Boundedness)</strong></span> A metric space <span class="math inline">\(X\)</span> is <strong>sequentially compact</strong> if every sequence in <span class="math inline">\(X\)</span> has a subsequence converging to a point of <span class="math inline">\(X\)</span>. A subset <span class="math inline">\(K\subseteq X\)</span> is sequentially compact when this holds in the metric subspace <span class="math inline">\(K\)</span>.</p>
-<p><span class="math inline">\(X\)</span> is <strong>totally bounded</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, finitely many open balls of radius <span class="math inline">\(\varepsilon\)</span> cover <span class="math inline">\(X\)</span>. A subset is totally bounded when the same condition holds for its metric subspace.</p>
-</div>
-<p>全有界不只要求整个空间装进一个大球：无论选多小的尺度，都要求有限个该尺度的球足以覆盖空间。例如，无限集合上的离散度量空间有界，却不能用有限个半径 <span class="math inline">\(1/2\)</span> 的球覆盖，也不具有序列紧致性。</p>
-<div id="thm-ch3-seq-compact-complete" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Sequential Compactness, Completeness and Total Boundedness)</strong></span> A metric space is sequentially compact if and only if it is complete and totally bounded.</p>
+<p>这里要区分集合的聚点和 CH01 中序列的极限点。集合不记录重复次数；例如常值序列 <span class="math inline">\((x,x,\ldots)\)</span> 以 <span class="math inline">\(x\)</span> 为序列极限点，而集合 <span class="math inline">\(\{x\}\)</span> 没有聚点。</p>
+<div id="def-ch3-subspace" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Metric Subspaces)</strong></span> If <span class="math inline">\(Y\subseteq X\)</span>, the restriction of <span class="math inline">\(d\)</span> to <span class="math inline">\(Y\times Y\)</span> is a metric on <span class="math inline">\(Y\)</span>. Its open balls satisfy <span class="math display">\[
+B_Y(y,r)=Y\cap B_X(y,r).
+\]</span> Consequently, <span class="math inline">\(U\subseteq Y\)</span> is open in <span class="math inline">\(Y\)</span> if and only if <span class="math inline">\(U=Y\cap V\)</span> for some open <span class="math inline">\(V\subseteq X\)</span>. Similarly, <span class="math inline">\(F\subseteq Y\)</span> is closed in <span class="math inline">\(Y\)</span> if and only if <span class="math inline">\(F=Y\cap H\)</span> for some closed <span class="math inline">\(H\subseteq X\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -567,19 +617,23 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Suppose <span class="math inline">\(X\)</span> is sequentially compact. Every Cauchy sequence has a convergent subsequence, and therefore converges; hence <span class="math inline">\(X\)</span> is complete. If <span class="math inline">\(X\)</span> were not totally bounded, there would be an <span class="math inline">\(\varepsilon&gt;0\)</span> such that no finite family of <span class="math inline">\(\varepsilon\)</span>-balls covers <span class="math inline">\(X\)</span>. Choose <span class="math inline">\(x_1\)</span>, then recursively choose <span class="math inline">\(x_{n+1}\)</span> outside <span class="math inline">\(\bigcup_{i=1}^nB(x_i,\varepsilon)\)</span>. Distinct selected points are at distance at least <span class="math inline">\(\varepsilon\)</span>, so the sequence has no convergent subsequence, a contradiction.</p>
-<p>Conversely, assume <span class="math inline">\(X\)</span> is complete and totally bounded, and let <span class="math inline">\((x_n)\)</span> be a sequence. Finitely many balls of radius <span class="math inline">\(1\)</span> cover <span class="math inline">\(X\)</span>, so one contains infinitely many terms. From those terms select infinitely many lying in one ball of radius <span class="math inline">\(1/2\)</span>; continue with radii <span class="math inline">\(1/k\)</span>. Choose <span class="math inline">\(x_{n_k}\)</span> successively from these nested infinite collections with strictly increasing indices. For <span class="math inline">\(j,\ell\ge k\)</span>, both <span class="math inline">\(x_{n_j}\)</span> and <span class="math inline">\(x_{n_\ell}\)</span> lie in the chosen ball of radius <span class="math inline">\(1/k\)</span>, so their distance is less than <span class="math inline">\(2/k\)</span>. The subsequence is Cauchy and converges by completeness.</p>
+<p>For the nontrivial direction for open sets, choose for each <span class="math inline">\(y\in U\)</span> a ball <span class="math inline">\(B_Y(y,r_y)\subseteq U\)</span> and let <span class="math inline">\(V=\bigcup_{y\in U}B_X(y,r_y)\)</span>. The closed-set statement follows by taking complements relative to <span class="math inline">\(Y\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<p>完备性保证 Cauchy 子列有极限；全有界性保证我们能够在越来越小的尺度上选出这样的子列。两者各自解决不同的问题。</p>
-<div id="def-ch3-compact" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Compactness by Open Covers)</strong></span> An <strong>open cover</strong> of <span class="math inline">\(K\subseteq X\)</span> is a family of sets open in <span class="math inline">\(X\)</span> whose union contains <span class="math inline">\(K\)</span>. The set <span class="math inline">\(K\)</span> is <strong>compact</strong> if every open cover of <span class="math inline">\(K\)</span> has a finite subcover.</p>
+<p>“开”与“闭”依赖所讨论的空间。例如 <span class="math inline">\([0,1)\)</span> 在子空间 <span class="math inline">\([0,1]\)</span> 中是开集，因为它等于 <span class="math inline">\([0,1]\cap(-1,1)\)</span>；它不是 <span class="math inline">\(\mathbb R\)</span> 中的开集。</p>
+</section>
+<section id="compactness-and-completeness" class="level2">
+<h2 class="anchored" data-anchor-id="compactness-and-completeness">3.4 Compactness and Completeness</h2>
+<p>在 <span class="math inline">\(\mathbb R\)</span> 中，有界序列总有收敛子列。但一个一般度量空间里的有界集合未必有这种性质。我们先直接要求每个序列有收敛子列，再寻找保证这一要求所需的条件。</p>
+<div id="def-ch3-seq-compact" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Sequential Compactness and Total Boundedness)</strong></span> A metric space <span class="math inline">\(X\)</span> is <strong>sequentially compact</strong> if every sequence in <span class="math inline">\(X\)</span> has a subsequence converging to a point of <span class="math inline">\(X\)</span>. A subset <span class="math inline">\(K\subseteq X\)</span> is sequentially compact when this holds in the metric subspace <span class="math inline">\(K\)</span>.</p>
+<p><span class="math inline">\(X\)</span> is <strong>totally bounded</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, finitely many open balls of radius <span class="math inline">\(\varepsilon\)</span> cover <span class="math inline">\(X\)</span>. A subset is totally bounded when the same condition holds for its metric subspace.</p>
 </div>
-<p>一个开覆盖中，每个点附近都有一个小球落在某个覆盖成员内。但这些球的半径通常随点改变。若空间具有紧致性，能否找到一个统一的尺度，使每个点周围同样大小的球都能装进某个覆盖成员？这个尺度称为 Lebesgue number；覆盖成员可以随点改变。</p>
-<div id="lem-ch3-lebesgue-number" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (Lebesgue Number Lemma)</strong></span> Let <span class="math inline">\(K\)</span> be a compact or sequentially compact metric space, and let <span class="math inline">\(\mathcal U\)</span> be an open cover of <span class="math inline">\(K\)</span>. Then there is a <span class="math inline">\(\delta&gt;0\)</span> such that, for every <span class="math inline">\(x\in K\)</span>, the ball <span class="math inline">\(B_K(x,\delta)\)</span> is contained in some member of <span class="math inline">\(\mathcal U\)</span>. Consequently, every nonempty subset of <span class="math inline">\(K\)</span> with diameter less than <span class="math inline">\(\delta\)</span> is contained in a member of the cover. Such a <span class="math inline">\(\delta\)</span> is called a <strong>Lebesgue number</strong> of the cover.</p>
+<p>全有界不只要求整个空间装进一个大球：无论选多小的尺度，都要求有限个该尺度的球足以覆盖空间。例如，无限集合上的离散度量空间有界，却不能用有限个半径 <span class="math inline">\(1/2\)</span> 的球覆盖，也不具有序列紧致性。</p>
+<div id="thm-ch3-seq-compact-complete" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Sequential Compactness, Completeness and Total Boundedness)</strong></span> A metric space is sequentially compact if and only if it is complete and totally bounded.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -592,15 +646,19 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(K\)</span> is empty, any positive <span class="math inline">\(\delta\)</span> works. First suppose <span class="math inline">\(K\)</span> is compact. For each <span class="math inline">\(x\in K\)</span>, choose <span class="math inline">\(U_x\in\mathcal U\)</span> and <span class="math inline">\(r_x&gt;0\)</span> with <span class="math inline">\(B_K(x,r_x)\subseteq U_x\)</span>. Finitely many balls <span class="math inline">\(B_K(x_i,r_{x_i}/2)\)</span> cover <span class="math inline">\(K\)</span>. Put <span class="math inline">\(\delta=\frac12\min_i r_{x_i}&gt;0\)</span>. If <span class="math inline">\(x\)</span> lies in <span class="math inline">\(B_K(x_i,r_{x_i}/2)\)</span>, the triangle inequality gives <span class="math inline">\(B_K(x,\delta)\subseteq B_K(x_i,r_{x_i})\subseteq U_{x_i}\)</span>.</p>
-<p>Alternatively, suppose <span class="math inline">\(K\)</span> is sequentially compact. If no such <span class="math inline">\(\delta\)</span> existed, choose <span class="math inline">\(x_n\in K\)</span> so that <span class="math inline">\(B_K(x_n,1/n)\)</span> is contained in no member of <span class="math inline">\(\mathcal U\)</span>. A subsequence <span class="math inline">\(x_{n_j}\)</span> converges to some <span class="math inline">\(x\in U\)</span> for a cover member <span class="math inline">\(U\)</span>. Choose <span class="math inline">\(r&gt;0\)</span> with <span class="math inline">\(B_K(x,r)\subseteq U\)</span>. For sufficiently large <span class="math inline">\(j\)</span>, both <span class="math inline">\(d(x_{n_j},x)&lt;r/2\)</span> and <span class="math inline">\(1/n_j&lt;r/2\)</span>, so <span class="math inline">\(B_K(x_{n_j},1/n_j)\subseteq U\)</span>, a contradiction.</p>
-<p>Finally, if a nonempty set <span class="math inline">\(A\)</span> has diameter less than <span class="math inline">\(\delta\)</span>, choose <span class="math inline">\(x\in A\)</span>. Then <span class="math inline">\(A\subseteq B_K(x,\delta)\)</span>, so <span class="math inline">\(A\)</span> lies in a member of the cover.</p>
+<p>Suppose <span class="math inline">\(X\)</span> is sequentially compact. Every Cauchy sequence has a convergent subsequence, and therefore converges; hence <span class="math inline">\(X\)</span> is complete. If <span class="math inline">\(X\)</span> were not totally bounded, there would be an <span class="math inline">\(\varepsilon&gt;0\)</span> such that no finite family of <span class="math inline">\(\varepsilon\)</span>-balls covers <span class="math inline">\(X\)</span>. Choose <span class="math inline">\(x_1\)</span>, then recursively choose <span class="math inline">\(x_{n+1}\)</span> outside <span class="math inline">\(\bigcup_{i=1}^nB(x_i,\varepsilon)\)</span>. Distinct selected points are at distance at least <span class="math inline">\(\varepsilon\)</span>, so the sequence has no convergent subsequence, a contradiction.</p>
+<p>Conversely, assume <span class="math inline">\(X\)</span> is complete and totally bounded, and let <span class="math inline">\((x_n)\)</span> be a sequence. Finitely many balls of radius <span class="math inline">\(1\)</span> cover <span class="math inline">\(X\)</span>, so one contains infinitely many terms. From those terms select infinitely many lying in one ball of radius <span class="math inline">\(1/2\)</span>; continue with radii <span class="math inline">\(1/k\)</span>. Choose <span class="math inline">\(x_{n_k}\)</span> successively from these nested infinite collections with strictly increasing indices. For <span class="math inline">\(j,\ell\ge k\)</span>, both <span class="math inline">\(x_{n_j}\)</span> and <span class="math inline">\(x_{n_\ell}\)</span> lie in the chosen ball of radius <span class="math inline">\(1/k\)</span>, so their distance is less than <span class="math inline">\(2/k\)</span>. The subsequence is Cauchy and converges by completeness.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-compact-sequential" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Compactness and Sequential Compactness)</strong></span> For a subset of a metric space, compactness and sequential compactness are equivalent.</p>
+<p>完备性保证 Cauchy 子列有极限；全有界性保证我们能够在越来越小的尺度上选出这样的子列。两者各自解决不同的问题。</p>
+<div id="def-ch3-compact" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Compactness by Open Covers)</strong></span> An <strong>open cover</strong> of <span class="math inline">\(K\subseteq X\)</span> is a family of sets open in <span class="math inline">\(X\)</span> whose union contains <span class="math inline">\(K\)</span>. The set <span class="math inline">\(K\)</span> is <strong>compact</strong> if every open cover of <span class="math inline">\(K\)</span> has a finite subcover.</p>
+</div>
+<p>一个开覆盖中，每个点附近都有一个小球落在某个覆盖成员内。但这些球的半径通常随点改变。若空间具有紧致性，能否找到一个统一的尺度，使每个点周围同样大小的球都能装进某个覆盖成员？这个尺度称为 Lebesgue number；覆盖成员可以随点改变。</p>
+<div id="lem-ch3-lebesgue-number" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (Lebesgue Number Lemma)</strong></span> Let <span class="math inline">\(K\)</span> be a compact or sequentially compact metric space, and let <span class="math inline">\(\mathcal U\)</span> be an open cover of <span class="math inline">\(K\)</span>. Then there is a <span class="math inline">\(\delta&gt;0\)</span> such that, for every <span class="math inline">\(x\in K\)</span>, the ball <span class="math inline">\(B_K(x,\delta)\)</span> is contained in some member of <span class="math inline">\(\mathcal U\)</span>. Consequently, every nonempty subset of <span class="math inline">\(K\)</span> with diameter less than <span class="math inline">\(\delta\)</span> is contained in a member of the cover. Such a <span class="math inline">\(\delta\)</span> is called a <strong>Lebesgue number</strong> of the cover.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -613,14 +671,15 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Work in the metric subspace <span class="math inline">\(K\)</span>; its open covers are exactly the restrictions of ambient open covers. Suppose <span class="math inline">\(K\)</span> is compact and a sequence has no convergent subsequence. Every <span class="math inline">\(x\in K\)</span> then has a ball containing only finitely many terms: otherwise choose distinct indices with <span class="math inline">\(d(x_{n_j},x)&lt;1/j\)</span>, obtaining a convergent subsequence. Finitely many such balls cover <span class="math inline">\(K\)</span>, but together contain only finitely many terms, a contradiction.</p>
-<p>Conversely, suppose <span class="math inline">\(K\)</span> is sequentially compact. By <a href="#thm-ch3-seq-compact-complete" class="quarto-xref">Theorem&nbsp;1</a> it is totally bounded. Given an open cover, <a href="#lem-ch3-lebesgue-number" class="quarto-xref">Lemma&nbsp;1</a> gives a <span class="math inline">\(\delta&gt;0\)</span> such that every <span class="math inline">\(\delta\)</span>-ball lies in a cover member. Cover <span class="math inline">\(K\)</span> by finitely many such balls and choose a cover member containing each. These members form a finite subcover.</p>
+<p>If <span class="math inline">\(K\)</span> is empty, any positive <span class="math inline">\(\delta\)</span> works. First suppose <span class="math inline">\(K\)</span> is compact. For each <span class="math inline">\(x\in K\)</span>, choose <span class="math inline">\(U_x\in\mathcal U\)</span> and <span class="math inline">\(r_x&gt;0\)</span> with <span class="math inline">\(B_K(x,r_x)\subseteq U_x\)</span>. Finitely many balls <span class="math inline">\(B_K(x_i,r_{x_i}/2)\)</span> cover <span class="math inline">\(K\)</span>. Put <span class="math inline">\(\delta=\frac12\min_i r_{x_i}&gt;0\)</span>. If <span class="math inline">\(x\)</span> lies in <span class="math inline">\(B_K(x_i,r_{x_i}/2)\)</span>, the triangle inequality gives <span class="math inline">\(B_K(x,\delta)\subseteq B_K(x_i,r_{x_i})\subseteq U_{x_i}\)</span>.</p>
+<p>Alternatively, suppose <span class="math inline">\(K\)</span> is sequentially compact. If no such <span class="math inline">\(\delta\)</span> existed, choose <span class="math inline">\(x_n\in K\)</span> so that <span class="math inline">\(B_K(x_n,1/n)\)</span> is contained in no member of <span class="math inline">\(\mathcal U\)</span>. A subsequence <span class="math inline">\(x_{n_j}\)</span> converges to some <span class="math inline">\(x\in U\)</span> for a cover member <span class="math inline">\(U\)</span>. Choose <span class="math inline">\(r&gt;0\)</span> with <span class="math inline">\(B_K(x,r)\subseteq U\)</span>. For sufficiently large <span class="math inline">\(j\)</span>, both <span class="math inline">\(d(x_{n_j},x)&lt;r/2\)</span> and <span class="math inline">\(1/n_j&lt;r/2\)</span>, so <span class="math inline">\(B_K(x_{n_j},1/n_j)\subseteq U\)</span>, a contradiction.</p>
+<p>Finally, if a nonempty set <span class="math inline">\(A\)</span> has diameter less than <span class="math inline">\(\delta\)</span>, choose <span class="math inline">\(x\in A\)</span>. Then <span class="math inline">\(A\subseteq B_K(x,\delta)\)</span>, so <span class="math inline">\(A\)</span> lies in a member of the cover.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-cantor-intersection" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Cantor’s Intersection Theorem)</strong></span> Let <span class="math inline">\(X\)</span> be complete and let <span class="math inline">\(F_1\supseteq F_2\supseteq\cdots\)</span> be nonempty closed subsets with <span class="math inline">\(\operatorname{diam}(F_n)\to0\)</span>. Then <span class="math inline">\(\bigcap_{n=1}^\infty F_n\)</span> contains exactly one point.</p>
+<div id="thm-ch3-compact-sequential" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Compactness and Sequential Compactness)</strong></span> For a subset of a metric space, compactness and sequential compactness are equivalent.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -632,6 +691,26 @@ B_Y(y,r)=Y\cap B_X(y,r).
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Work in the metric subspace <span class="math inline">\(K\)</span>; its open covers are exactly the restrictions of ambient open covers. Suppose <span class="math inline">\(K\)</span> is compact and a sequence has no convergent subsequence. Every <span class="math inline">\(x\in K\)</span> then has a ball containing only finitely many terms: otherwise choose distinct indices with <span class="math inline">\(d(x_{n_j},x)&lt;1/j\)</span>, obtaining a convergent subsequence. Finitely many such balls cover <span class="math inline">\(K\)</span>, but together contain only finitely many terms, a contradiction.</p>
+<p>Conversely, suppose <span class="math inline">\(K\)</span> is sequentially compact. By <a href="#thm-ch3-seq-compact-complete" class="quarto-xref">Theorem&nbsp;2</a> it is totally bounded. Given an open cover, <a href="#lem-ch3-lebesgue-number" class="quarto-xref">Lemma&nbsp;1</a> gives a <span class="math inline">\(\delta&gt;0\)</span> such that every <span class="math inline">\(\delta\)</span>-ball lies in a cover member. Cover <span class="math inline">\(K\)</span> by finitely many such balls and choose a cover member containing each. These members form a finite subcover.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch3-cantor-intersection" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Cantor’s Intersection Theorem)</strong></span> Let <span class="math inline">\(X\)</span> be complete and let <span class="math inline">\(F_1\supseteq F_2\supseteq\cdots\)</span> be nonempty closed subsets with <span class="math inline">\(\operatorname{diam}(F_n)\to0\)</span>. Then <span class="math inline">\(\bigcap_{n=1}^\infty F_n\)</span> contains exactly one point.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Choose <span class="math inline">\(x_n\in F_n\)</span>. For <span class="math inline">\(m,n\ge N\)</span>, both terms belong to <span class="math inline">\(F_N\)</span>, so <span class="math inline">\(d(x_m,x_n)\le\operatorname{diam}(F_N)\)</span>. The sequence is Cauchy and converges to some <span class="math inline">\(x\in X\)</span>. For every fixed <span class="math inline">\(N\)</span>, its tail lies in the closed set <span class="math inline">\(F_N\)</span>, hence <span class="math inline">\(x\in F_N\)</span>. If <span class="math inline">\(y\)</span> is another point in every <span class="math inline">\(F_N\)</span>, then <span class="math inline">\(d(x,y)\le\operatorname{diam}(F_N)\to0\)</span>, so <span class="math inline">\(x=y\)</span>.</p>
 </div>
@@ -646,27 +725,6 @@ B_Y(y,r)=Y\cap B_X(y,r).
 <div id="prp-ch3-rd-convergence" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 5 (Coordinatewise Convergence and Completeness)</strong></span> A sequence <span class="math inline">\(x_n=(x_{n,1},\ldots,x_{n,d})\)</span> converges to <span class="math inline">\(x\)</span> in the Euclidean norm if and only if <span class="math inline">\(x_{n,i}\to x_i\)</span> for every coordinate <span class="math inline">\(i\)</span>. The space <span class="math inline">\(\mathbb R^d\)</span> is complete.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The estimates <span class="math display">\[
-|x_i-y_i|\le\|x-y\|_2\le\sqrt d\,\max_i|x_i-y_i|
-\]</span> show the equivalence; finitely many coordinate estimates can be made simultaneous. If <span class="math inline">\((x_n)\)</span> is Cauchy, each coordinate sequence is Cauchy in <span class="math inline">\(\mathbb R\)</span> and hence converges. Coordinatewise convergence then gives convergence in <span class="math inline">\(\mathbb R^d\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="thm-ch3-bw-rd" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Bolzano–Weierstrass in <span class="math inline">\(\mathbb R^d\)</span>)</strong></span> Every bounded sequence in <span class="math inline">\(\mathbb R^d\)</span> has a convergent subsequence.</p>
-<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -678,13 +736,15 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The first coordinate is bounded, so CH01 gives a subsequence along which it converges. From that subsequence extract one along which the second coordinate converges, and continue through the finitely many coordinates. Earlier coordinate limits persist under subsequences. The final subsequence converges by coordinatewise convergence.</p>
+<p>The estimates <span class="math display">\[
+|x_i-y_i|\le\|x-y\|_2\le\sqrt d\,\max_i|x_i-y_i|
+\]</span> show the equivalence; finitely many coordinate estimates can be made simultaneous. If <span class="math inline">\((x_n)\)</span> is Cauchy, each coordinate sequence is Cauchy in <span class="math inline">\(\mathbb R\)</span> and hence converges. Coordinatewise convergence then gives convergence in <span class="math inline">\(\mathbb R^d\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-heine-borel" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Heine–Borel Theorem)</strong></span> A subset of <span class="math inline">\(\mathbb R^d\)</span> is compact if and only if it is closed and bounded.</p>
+<div id="thm-ch3-bw-rd" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Bolzano–Weierstrass in <span class="math inline">\(\mathbb R^d\)</span>)</strong></span> Every bounded sequence in <span class="math inline">\(\mathbb R^d\)</span> has a convergent subsequence.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -697,16 +757,13 @@ B_Y(y,r)=Y\cap B_X(y,r).
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(K\)</span> is compact, sequential compactness shows that <span class="math inline">\(K\)</span> is closed: a sequence in <span class="math inline">\(K\)</span> converging in <span class="math inline">\(\mathbb R^d\)</span> has a subsequence converging to a point of <span class="math inline">\(K\)</span>, which must be its original limit. It is bounded; otherwise choose <span class="math inline">\(x_n\in K\)</span> with <span class="math inline">\(\|x_n\|_2&gt;n\)</span>, contradicting the existence of a convergent subsequence.</p>
-<p>Conversely, if <span class="math inline">\(K\)</span> is closed and bounded, every sequence in <span class="math inline">\(K\)</span> has a subsequence converging in <span class="math inline">\(\mathbb R^d\)</span> by Bolzano–Weierstrass. Closedness places the limit in <span class="math inline">\(K\)</span>, so <span class="math inline">\(K\)</span> is sequentially compact and therefore compact.</p>
+<p>The first coordinate is bounded, so CH01 gives a subsequence along which it converges. From that subsequence extract one along which the second coordinate converges, and continue through the finitely many coordinates. Earlier coordinate limits persist under subsequences. The final subsequence converges by coordinatewise convergence.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-norm-equivalence" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Equivalence of Norms in Finite Dimensions)</strong></span> On a finite-dimensional real or complex vector space <span class="math inline">\(V\)</span>, any two norms are equivalent: for norms <span class="math inline">\(\|\cdot\|_a,\|\cdot\|_b\)</span> there are constants <span class="math inline">\(c,C&gt;0\)</span> such that <span class="math display">\[
-c\|x\|_a\le\|x\|_b\le C\|x\|_a\qquad(x\in V).
-\]</span> Consequently they give the same convergent and Cauchy sequences, the same open sets, and the same completeness and compactness properties.</p>
+<div id="thm-ch3-heine-borel" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Heine–Borel Theorem)</strong></span> A subset of <span class="math inline">\(\mathbb R^d\)</span> is compact if and only if it is closed and bounded.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -719,15 +776,16 @@ c\|x\|_a\le\|x\|_b\le C\|x\|_a\qquad(x\in V).
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Fix a basis <span class="math inline">\(e_1,\ldots,e_d\)</span> and write <span class="math inline">\(x=\sum_i x_i e_i\)</span>. For any norm <span class="math inline">\(\|\cdot\|\)</span>, the triangle inequality gives <span class="math display">\[
-\|x\|\le\left(\sum_i\|e_i\|\right)\max_i|x_i|.
-\]</span> Thus <span class="math inline">\(x\mapsto\|x\|\)</span> is continuous in the coordinate maximum norm, by the reverse triangle inequality. On the coordinate unit sphere <span class="math inline">\(S=\{x:\max_i|x_i|=1\}\)</span>, which is compact by Heine–Borel (identifying <span class="math inline">\(\mathbb C^d\)</span> with <span class="math inline">\(\mathbb R^{2d}\)</span>), this continuous function has a minimum <span class="math inline">\(c&gt;0\)</span>: it is positive on <span class="math inline">\(S\)</span> and attains its minimum by sequential compactness. Scaling gives <span class="math inline">\(c\max_i|x_i|\le\|x\|\)</span>. Comparing each given norm with the coordinate maximum norm proves the displayed inequalities. The stated consequences follow directly from these bounds and the definitions.</p>
+<p>If <span class="math inline">\(K\)</span> is compact, sequential compactness shows that <span class="math inline">\(K\)</span> is closed: a sequence in <span class="math inline">\(K\)</span> converging in <span class="math inline">\(\mathbb R^d\)</span> has a subsequence converging to a point of <span class="math inline">\(K\)</span>, which must be its original limit. It is bounded; otherwise choose <span class="math inline">\(x_n\in K\)</span> with <span class="math inline">\(\|x_n\|_2&gt;n\)</span>, contradicting the existence of a convergent subsequence.</p>
+<p>Conversely, if <span class="math inline">\(K\)</span> is closed and bounded, every sequence in <span class="math inline">\(K\)</span> has a subsequence converging in <span class="math inline">\(\mathbb R^d\)</span> by Bolzano–Weierstrass. Closedness places the limit in <span class="math inline">\(K\)</span>, so <span class="math inline">\(K\)</span> is sequentially compact and therefore compact.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="prp-ch3-finite-dimensional-complete" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6 (Finite-Dimensional Normed Spaces Are Complete)</strong></span> Every finite-dimensional real or complex normed space is complete.</p>
+<div id="thm-ch3-norm-equivalence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Equivalence of Norms in Finite Dimensions)</strong></span> On a finite-dimensional real or complex vector space <span class="math inline">\(V\)</span>, any two norms are equivalent: for norms <span class="math inline">\(\|\cdot\|_a,\|\cdot\|_b\)</span> there are constants <span class="math inline">\(c,C&gt;0\)</span> such that <span class="math display">\[
+c\|x\|_a\le\|x\|_b\le C\|x\|_a\qquad(x\in V).
+\]</span> Consequently they give the same convergent and Cauchy sequences, the same open sets, and the same completeness and compactness properties.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -740,24 +798,15 @@ c\|x\|_a\le\|x\|_b\le C\|x\|_a\qquad(x\in V).
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>In a fixed basis, norm equivalence makes a Cauchy sequence coordinatewise Cauchy. Every coordinate converges in <span class="math inline">\(\mathbb R\)</span> or <span class="math inline">\(\mathbb C\)</span>, and norm equivalence gives convergence to the vector with those coordinates.</p>
+<p>Fix a basis <span class="math inline">\(e_1,\ldots,e_d\)</span> and write <span class="math inline">\(x=\sum_i x_i e_i\)</span>. For any norm <span class="math inline">\(\|\cdot\|\)</span>, the triangle inequality gives <span class="math display">\[
+\|x\|\le\left(\sum_i\|e_i\|\right)\max_i|x_i|.
+\]</span> Thus <span class="math inline">\(x\mapsto\|x\|\)</span> is continuous in the coordinate maximum norm, by the reverse triangle inequality. On the coordinate unit sphere <span class="math inline">\(S=\{x:\max_i|x_i|=1\}\)</span>, which is compact by Heine–Borel (identifying <span class="math inline">\(\mathbb C^d\)</span> with <span class="math inline">\(\mathbb R^{2d}\)</span>), this continuous function has a minimum <span class="math inline">\(c&gt;0\)</span>: it is positive on <span class="math inline">\(S\)</span> and attains its minimum by sequential compactness. Scaling gives <span class="math inline">\(c\max_i|x_i|\le\|x\|\)</span>. Comparing each given norm with the coordinate maximum norm proves the displayed inequalities. The stated consequences follow directly from these bounds and the definitions.</p>
 </div>
 </div>
 </div>
 </div>
-</section>
-<section id="continuous-mappings" class="level2">
-<h2 class="anchored" data-anchor-id="continuous-mappings">3.6 Continuous Mappings</h2>
-<p>前面我们观察了一个空间内部的序列与集合。现在考虑两个度量空间之间的映射：如果输入在一个空间中靠近某点，输出是否也在另一个空间中靠近相应的值？</p>
-<div id="def-ch3-mapping-limits" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Limits and Continuity of Mappings)</strong></span> Let <span class="math inline">\(f:D\to Y\)</span>, where <span class="math inline">\(D\subseteq X\)</span> and <span class="math inline">\(X,Y\)</span> are metric spaces. If <span class="math inline">\(a\)</span> is an accumulation point of <span class="math inline">\(D\)</span>, then <span class="math inline">\(f(x)\to L\)</span> as <span class="math inline">\(x\to a\)</span> in <span class="math inline">\(D\)</span> means that, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math display">\[
-x\in D,\quad 0&lt;d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),L)&lt;\varepsilon.
-\]</span> If <span class="math inline">\(a\in D\)</span>, <span class="math inline">\(f\)</span> is <strong>continuous at <span class="math inline">\(a\)</span></strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, some <span class="math inline">\(\delta&gt;0\)</span> satisfies <span class="math display">\[
-x\in D,\quad d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),f(a))&lt;\varepsilon.
-\]</span> Continuity on <span class="math inline">\(D\)</span> means continuity at every point of <span class="math inline">\(D\)</span>.</p>
-</div>
-<div id="prp-ch3-mapping-limit-sequential" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 7 (Sequential Characterisation of a Mapping Limit)</strong></span> Let <span class="math inline">\(a\)</span> be an accumulation point of <span class="math inline">\(D\subseteq X\)</span>. Then <span class="math inline">\(f(x)\to L\)</span> as <span class="math inline">\(x\to a\)</span> in <span class="math inline">\(D\)</span> if and only if <span class="math inline">\(f(x_n)\to L\)</span> for every sequence <span class="math inline">\(x_n\in D\setminus\{a\}\)</span> with <span class="math inline">\(x_n\to a\)</span>.</p>
+<div id="prp-ch3-finite-dimensional-complete" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6 (Finite-Dimensional Normed Spaces Are Complete)</strong></span> Every finite-dimensional real or complex normed space is complete.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -770,18 +819,24 @@ x\in D,\quad d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),f(a))&lt;\vare
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The forward implication follows directly from the definition. If the limit condition fails, some <span class="math inline">\(\varepsilon&gt;0\)</span> has the property that, for every <span class="math inline">\(n\)</span>, there is <span class="math inline">\(x_n\in D\)</span> with <span class="math inline">\(0&lt;d_X(x_n,a)&lt;1/n\)</span> and <span class="math inline">\(d_Y(f(x_n),L)\ge\varepsilon\)</span>. This sequence tends to <span class="math inline">\(a\)</span>, but its image does not tend to <span class="math inline">\(L\)</span>.</p>
+<p>In a fixed basis, norm equivalence makes a Cauchy sequence coordinatewise Cauchy. Every coordinate converges in <span class="math inline">\(\mathbb R\)</span> or <span class="math inline">\(\mathbb C\)</span>, and norm equivalence gives convergence to the vector with those coordinates.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-continuity-characterisations" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Characterisations of Continuity)</strong></span> For <span class="math inline">\(f:X\to Y\)</span> between metric spaces, the following are equivalent:</p>
-<ol type="1">
-<li><span class="math inline">\(f\)</span> is continuous at every point of <span class="math inline">\(X\)</span>.</li>
-<li>Whenever <span class="math inline">\(x_n\to x\)</span> in <span class="math inline">\(X\)</span>, one has <span class="math inline">\(f(x_n)\to f(x)\)</span> in <span class="math inline">\(Y\)</span>.</li>
-<li>For every open <span class="math inline">\(V\subseteq Y\)</span>, the preimage <span class="math inline">\(f^{-1}(V)\)</span> is open in <span class="math inline">\(X\)</span>.</li>
-</ol>
+</section>
+<section id="continuous-mappings" class="level2">
+<h2 class="anchored" data-anchor-id="continuous-mappings">3.6 Continuous Mappings</h2>
+<p>前面我们观察了一个空间内部的序列与集合。现在考虑两个度量空间之间的映射：如果输入在一个空间中靠近某点，输出是否也在另一个空间中靠近相应的值？</p>
+<div id="def-ch3-mapping-limits" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Limits and Continuity of Mappings)</strong></span> Let <span class="math inline">\(f:D\to Y\)</span>, where <span class="math inline">\(D\subseteq X\)</span> and <span class="math inline">\(X,Y\)</span> are metric spaces. If <span class="math inline">\(a\)</span> is an accumulation point of <span class="math inline">\(D\)</span>, then <span class="math inline">\(f(x)\to L\)</span> as <span class="math inline">\(x\to a\)</span> in <span class="math inline">\(D\)</span> means that, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, there is <span class="math inline">\(\delta&gt;0\)</span> such that <span class="math display">\[
+x\in D,\quad 0&lt;d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),L)&lt;\varepsilon.
+\]</span> If <span class="math inline">\(a\in D\)</span>, <span class="math inline">\(f\)</span> is <strong>continuous at <span class="math inline">\(a\)</span></strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, some <span class="math inline">\(\delta&gt;0\)</span> satisfies <span class="math display">\[
+x\in D,\quad d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),f(a))&lt;\varepsilon.
+\]</span> Continuity on <span class="math inline">\(D\)</span> means continuity at every point of <span class="math inline">\(D\)</span>.</p>
+</div>
+<div id="prp-ch3-mapping-limit-sequential" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7 (Sequential Characterisation of a Mapping Limit)</strong></span> Let <span class="math inline">\(a\)</span> be an accumulation point of <span class="math inline">\(D\subseteq X\)</span>. Then <span class="math inline">\(f(x)\to L\)</span> as <span class="math inline">\(x\to a\)</span> in <span class="math inline">\(D\)</span> if and only if <span class="math inline">\(f(x_n)\to L\)</span> for every sequence <span class="math inline">\(x_n\in D\setminus\{a\}\)</span> with <span class="math inline">\(x_n\to a\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -794,20 +849,18 @@ x\in D,\quad d_X(x,a)&lt;\delta\quad\Longrightarrow\quad d_Y(f(x),f(a))&lt;\vare
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> definition gives the sequential condition. If continuity fails at <span class="math inline">\(x\)</span>, there is an <span class="math inline">\(\varepsilon&gt;0\)</span> such that for each <span class="math inline">\(n\)</span> one can choose <span class="math inline">\(x_n\)</span> with <span class="math inline">\(d_X(x_n,x)&lt;1/n\)</span> but <span class="math inline">\(d_Y(f(x_n),f(x))\ge\varepsilon\)</span>; this contradicts the sequential condition.</p>
-<p>If <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(x\in f^{-1}(V)\)</span> for open <span class="math inline">\(V\)</span>, choose a ball about <span class="math inline">\(f(x)\)</span> contained in <span class="math inline">\(V\)</span>, then use continuity to find a ball about <span class="math inline">\(x\)</span> contained in <span class="math inline">\(f^{-1}(V)\)</span>. Conversely, the preimage of <span class="math inline">\(B_Y(f(x),\varepsilon)\)</span> is open and contains <span class="math inline">\(x\)</span>, so it contains a suitable ball about <span class="math inline">\(x\)</span>.</p>
+<p>The forward implication follows directly from the definition. If the limit condition fails, some <span class="math inline">\(\varepsilon&gt;0\)</span> has the property that, for every <span class="math inline">\(n\)</span>, there is <span class="math inline">\(x_n\in D\)</span> with <span class="math inline">\(0&lt;d_X(x_n,a)&lt;1/n\)</span> and <span class="math inline">\(d_Y(f(x_n),L)\ge\varepsilon\)</span>. This sequence tends to <span class="math inline">\(a\)</span>, but its image does not tend to <span class="math inline">\(L\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="def-ch3-uniform-continuity" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Uniform and Lipschitz Continuity)</strong></span> A mapping <span class="math inline">\(f:X\to Y\)</span> is <strong>uniformly continuous</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, one <span class="math inline">\(\delta&gt;0\)</span> works simultaneously for all <span class="math inline">\(x,y\in X\)</span>: <span class="math display">\[
-d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
-\]</span> It is <strong>Lipschitz continuous</strong> if some <span class="math inline">\(L\ge0\)</span> satisfies <span class="math inline">\(d_Y(f(x),f(y))\le Ld_X(x,y)\)</span> for all <span class="math inline">\(x,y\in X\)</span>. Every Lipschitz map is uniformly continuous.</p>
-</div>
-<p>普通连续性允许 <span class="math inline">\(\delta\)</span> 随所在点改变；一致连续要求一个 <span class="math inline">\(\delta\)</span> 对整个定义域有效。例如 <span class="math inline">\(x\mapsto x^2\)</span> 在 <span class="math inline">\(\mathbb R\)</span> 上连续，却不是一致连续：取 <span class="math inline">\(x_n=n\)</span>、<span class="math inline">\(y_n=n+1/n\)</span>，两者距离趋于零，而函数值之差趋于 <span class="math inline">\(2\)</span>。</p>
-<div id="thm-ch3-compact-image" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Continuous Images of Compact Spaces)</strong></span> If <span class="math inline">\(K\)</span> is compact and <span class="math inline">\(f:K\to Y\)</span> is continuous, then <span class="math inline">\(f(K)\)</span> is compact.</p>
+<div id="thm-ch3-continuity-characterisations" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Characterisations of Continuity)</strong></span> For <span class="math inline">\(f:X\to Y\)</span> between metric spaces, the following are equivalent:</p>
+<ol type="1">
+<li><span class="math inline">\(f\)</span> is continuous at every point of <span class="math inline">\(X\)</span>.</li>
+<li>Whenever <span class="math inline">\(x_n\to x\)</span> in <span class="math inline">\(X\)</span>, one has <span class="math inline">\(f(x_n)\to f(x)\)</span> in <span class="math inline">\(Y\)</span>.</li>
+<li>For every open <span class="math inline">\(V\subseteq Y\)</span>, the preimage <span class="math inline">\(f^{-1}(V)\)</span> is open in <span class="math inline">\(X\)</span>.</li>
+</ol>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -820,13 +873,20 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A sequence in <span class="math inline">\(f(K)\)</span> has the form <span class="math inline">\(f(x_n)\)</span> with <span class="math inline">\(x_n\in K\)</span>. A subsequence <span class="math inline">\(x_{n_k}\)</span> converges to some <span class="math inline">\(x\in K\)</span>; continuity gives <span class="math inline">\(f(x_{n_k})\to f(x)\in f(K)\)</span>. Thus <span class="math inline">\(f(K)\)</span> is sequentially compact and hence compact.</p>
+<p>The <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> definition gives the sequential condition. If continuity fails at <span class="math inline">\(x\)</span>, there is an <span class="math inline">\(\varepsilon&gt;0\)</span> such that for each <span class="math inline">\(n\)</span> one can choose <span class="math inline">\(x_n\)</span> with <span class="math inline">\(d_X(x_n,x)&lt;1/n\)</span> but <span class="math inline">\(d_Y(f(x_n),f(x))\ge\varepsilon\)</span>; this contradicts the sequential condition.</p>
+<p>If <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(x\in f^{-1}(V)\)</span> for open <span class="math inline">\(V\)</span>, choose a ball about <span class="math inline">\(f(x)\)</span> contained in <span class="math inline">\(V\)</span>, then use continuity to find a ball about <span class="math inline">\(x\)</span> contained in <span class="math inline">\(f^{-1}(V)\)</span>. Conversely, the preimage of <span class="math inline">\(B_Y(f(x),\varepsilon)\)</span> is open and contains <span class="math inline">\(x\)</span>, so it contains a suitable ball about <span class="math inline">\(x\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-heine-cantor" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (Heine–Cantor Theorem)</strong></span> A continuous map from a compact metric space to a metric space is uniformly continuous.</p>
+<div id="def-ch3-uniform-continuity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Uniform and Lipschitz Continuity)</strong></span> A mapping <span class="math inline">\(f:X\to Y\)</span> is <strong>uniformly continuous</strong> if, for every <span class="math inline">\(\varepsilon&gt;0\)</span>, one <span class="math inline">\(\delta&gt;0\)</span> works simultaneously for all <span class="math inline">\(x,y\in X\)</span>: <span class="math display">\[
+d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
+\]</span> It is <strong>Lipschitz continuous</strong> if some <span class="math inline">\(L\ge0\)</span> satisfies <span class="math inline">\(d_Y(f(x),f(y))\le Ld_X(x,y)\)</span> for all <span class="math inline">\(x,y\in X\)</span>. Every Lipschitz map is uniformly continuous.</p>
+</div>
+<p>普通连续性允许 <span class="math inline">\(\delta\)</span> 随所在点改变；一致连续要求一个 <span class="math inline">\(\delta\)</span> 对整个定义域有效。例如 <span class="math inline">\(x\mapsto x^2\)</span> 在 <span class="math inline">\(\mathbb R\)</span> 上连续，却不是一致连续：取 <span class="math inline">\(x_n=n\)</span>、<span class="math inline">\(y_n=n+1/n\)</span>，两者距离趋于零，而函数值之差趋于 <span class="math inline">\(2\)</span>。</p>
+<div id="thm-ch3-compact-image" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (Continuous Images of Compact Spaces)</strong></span> If <span class="math inline">\(K\)</span> is compact and <span class="math inline">\(f:K\to Y\)</span> is continuous, then <span class="math inline">\(f(K)\)</span> is compact.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -839,13 +899,13 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If not, some <span class="math inline">\(\varepsilon&gt;0\)</span> and points <span class="math inline">\(x_n,y_n\)</span> satisfy <span class="math inline">\(d_X(x_n,y_n)&lt;1/n\)</span> but <span class="math inline">\(d_Y(f(x_n),f(y_n))\ge\varepsilon\)</span>. A subsequence <span class="math inline">\(x_{n_k}\to x\)</span> exists by compactness, and <span class="math inline">\(y_{n_k}\to x\)</span> by the triangle inequality. Continuity forces both image subsequences to converge to <span class="math inline">\(f(x)\)</span>, a contradiction.</p>
+<p>A sequence in <span class="math inline">\(f(K)\)</span> has the form <span class="math inline">\(f(x_n)\)</span> with <span class="math inline">\(x_n\in K\)</span>. A subsequence <span class="math inline">\(x_{n_k}\)</span> converges to some <span class="math inline">\(x\in K\)</span>; continuity gives <span class="math inline">\(f(x_{n_k})\to f(x)\in f(K)\)</span>. Thus <span class="math inline">\(f(K)\)</span> is sequentially compact and hence compact.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-compact-inverse" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 10 (Continuity of the Inverse)</strong></span> A continuous bijection from a compact metric space <span class="math inline">\(X\)</span> to a metric space <span class="math inline">\(Y\)</span> has a continuous inverse <span class="math inline">\(f^{-1}:Y\to X\)</span>.</p>
+<div id="thm-ch3-heine-cantor" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 10 (Heine–Cantor Theorem)</strong></span> A continuous map from a compact metric space to a metric space is uniformly continuous.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -858,21 +918,13 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(F\subseteq X\)</span> is closed, it is compact: every sequence in <span class="math inline">\(F\)</span> has a subsequence converging in <span class="math inline">\(X\)</span>, and closedness puts its limit in <span class="math inline">\(F\)</span>. Its image <span class="math inline">\(f(F)\)</span> is compact and hence closed in <span class="math inline">\(Y\)</span>: a convergent sequence in <span class="math inline">\(f(F)\)</span> has a subsequence converging to a point of <span class="math inline">\(f(F)\)</span>, which is the same limit. Thus the preimage of every closed <span class="math inline">\(F\subseteq X\)</span> under <span class="math inline">\(f^{-1}\)</span>, namely <span class="math inline">\(f(F)\)</span>, is closed in <span class="math inline">\(Y\)</span>. Taking complements and using the open-set characterisation proves continuity.</p>
+<p>If not, some <span class="math inline">\(\varepsilon&gt;0\)</span> and points <span class="math inline">\(x_n,y_n\)</span> satisfy <span class="math inline">\(d_X(x_n,y_n)&lt;1/n\)</span> but <span class="math inline">\(d_Y(f(x_n),f(y_n))\ge\varepsilon\)</span>. A subsequence <span class="math inline">\(x_{n_k}\to x\)</span> exists by compactness, and <span class="math inline">\(y_{n_k}\to x\)</span> by the triangle inequality. Continuity forces both image subsequences to converge to <span class="math inline">\(f(x)\)</span>, a contradiction.</p>
 </div>
 </div>
 </div>
 </div>
-<p>紧致性是这个逆映射结论的条件之一：连续双射本身不保证逆映射连续。例如 <span class="math inline">\(f:[0,2\pi)\to\mathbb R^2\)</span>，<span class="math inline">\(f(t)=(\cos t,\sin t)\)</span>，连续且一一对应到单位圆。但 <span class="math inline">\(f(2\pi-1/n)\to f(0)\)</span>，而 <span class="math inline">\(2\pi-1/n\)</span> 不趋于 <span class="math inline">\(0\)</span>，所以它的逆映射在 <span class="math inline">\(f(0)\)</span> 不连续。</p>
-</section>
-<section id="connectedness-and-paths" class="level2">
-<h2 class="anchored" data-anchor-id="connectedness-and-paths">3.7 Connectedness and Paths</h2>
-<p>紧致性描述序列与覆盖；现在考虑另一种整体性质：一个空间能否被拆成两个彼此分离的非空开集？这与空间中的点能否通过一条连续路径相连有关，但两者的要求并不相同。</p>
-<div id="def-ch3-connected" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Connectedness and Path-Connectedness)</strong></span> A metric space <span class="math inline">\(X\)</span> is <strong>connected</strong> if there do not exist disjoint nonempty open sets <span class="math inline">\(U,V\subseteq X\)</span> with <span class="math inline">\(X=U\cup V\)</span>. It is <strong>path-connected</strong> if, for every <span class="math inline">\(x,y\in X\)</span>, there is a continuous map <span class="math inline">\(\gamma:[0,1]\to X\)</span> with <span class="math inline">\(\gamma(0)=x\)</span> and <span class="math inline">\(\gamma(1)=y\)</span>. A subset has either property when regarded as a metric subspace.</p>
-</div>
-<div id="thm-ch3-connected-images" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 11 (Connectedness Under Continuous Maps)</strong></span> The continuous image of a connected space is connected. Every path-connected metric space is connected.</p>
+<div id="thm-ch3-compact-inverse" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 11 (Continuity of the Inverse)</strong></span> A continuous bijection from a compact metric space <span class="math inline">\(X\)</span> to a metric space <span class="math inline">\(Y\)</span> has a continuous inverse <span class="math inline">\(f^{-1}:Y\to X\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -885,15 +937,21 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(f:X\to Y\)</span> be continuous. If <span class="math inline">\(f(X)=U\cup V\)</span> were a separation by nonempty disjoint sets open in the subspace <span class="math inline">\(f(X)\)</span>, their preimages under <span class="math inline">\(f:X\to f(X)\)</span> would separate <span class="math inline">\(X\)</span>, a contradiction.</p>
-<p>The interval <span class="math inline">\([0,1]\)</span> is connected: if it were separated by nonempty relatively open sets <span class="math inline">\(U,V\)</span>, choose <span class="math inline">\(u\in U\)</span>, <span class="math inline">\(v\in V\)</span> with <span class="math inline">\(u&lt;v\)</span> after swapping labels if necessary. Let <span class="math inline">\(c=\sup(U\cap[u,v])\)</span>. If <span class="math inline">\(c\in U\)</span>, relative openness gives a point of <span class="math inline">\(U\)</span> to the right of <span class="math inline">\(c\)</span>, contradicting the definition of <span class="math inline">\(c\)</span>; if <span class="math inline">\(c\in V\)</span>, relative openness excludes points of <span class="math inline">\(U\)</span> sufficiently close to <span class="math inline">\(c\)</span> from the left, again contradicting the definition of the supremum. Thus no separation exists.</p>
-<p>If a path-connected space had a separation <span class="math inline">\(U\cup V\)</span>, choose <span class="math inline">\(x\in U\)</span> and <span class="math inline">\(y\in V\)</span>. A path from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> would be a continuous image of <span class="math inline">\([0,1]\)</span> meeting both sets, contradicting its connectedness.</p>
+<p>If <span class="math inline">\(F\subseteq X\)</span> is closed, it is compact: every sequence in <span class="math inline">\(F\)</span> has a subsequence converging in <span class="math inline">\(X\)</span>, and closedness puts its limit in <span class="math inline">\(F\)</span>. Its image <span class="math inline">\(f(F)\)</span> is compact and hence closed in <span class="math inline">\(Y\)</span>: a convergent sequence in <span class="math inline">\(f(F)\)</span> has a subsequence converging to a point of <span class="math inline">\(f(F)\)</span>, which is the same limit. Thus the preimage of every closed <span class="math inline">\(F\subseteq X\)</span> under <span class="math inline">\(f^{-1}\)</span>, namely <span class="math inline">\(f(F)\)</span>, is closed in <span class="math inline">\(Y\)</span>. Taking complements and using the open-set characterisation proves continuity.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="prp-ch3-convex-path" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 8 (Convex Sets Are Path-Connected)</strong></span> Every nonempty convex subset <span class="math inline">\(D\)</span> of a real normed space is path-connected.</p>
+<p>紧致性是这个逆映射结论的条件之一：连续双射本身不保证逆映射连续。例如 <span class="math inline">\(f:[0,2\pi)\to\mathbb R^2\)</span>，<span class="math inline">\(f(t)=(\cos t,\sin t)\)</span>，连续且一一对应到单位圆。但 <span class="math inline">\(f(2\pi-1/n)\to f(0)\)</span>，而 <span class="math inline">\(2\pi-1/n\)</span> 不趋于 <span class="math inline">\(0\)</span>，所以它的逆映射在 <span class="math inline">\(f(0)\)</span> 不连续。</p>
+</section>
+<section id="connectedness-and-paths" class="level2">
+<h2 class="anchored" data-anchor-id="connectedness-and-paths">3.7 Connectedness and Paths</h2>
+<p>紧致性描述序列与覆盖；现在考虑另一种整体性质：一个空间能否被拆成两个彼此分离的非空开集？这与空间中的点能否通过一条连续路径相连有关，但两者的要求并不相同。</p>
+<div id="def-ch3-connected" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (Connectedness and Path-Connectedness)</strong></span> A metric space <span class="math inline">\(X\)</span> is <strong>connected</strong> if there do not exist disjoint nonempty open sets <span class="math inline">\(U,V\subseteq X\)</span> with <span class="math inline">\(X=U\cup V\)</span>. It is <strong>path-connected</strong> if, for every <span class="math inline">\(x,y\in X\)</span>, there is a continuous map <span class="math inline">\(\gamma:[0,1]\to X\)</span> with <span class="math inline">\(\gamma(0)=x\)</span> and <span class="math inline">\(\gamma(1)=y\)</span>. A subset has either property when regarded as a metric subspace.</p>
+</div>
+<div id="thm-ch3-connected-images" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 12 (Connectedness Under Continuous Maps)</strong></span> The continuous image of a connected space is connected. Every path-connected metric space is connected.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -906,13 +964,15 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For <span class="math inline">\(x,y\in D\)</span>, the map <span class="math inline">\(\gamma(t)=(1-t)x+ty\)</span> takes values in <span class="math inline">\(D\)</span> by convexity. Moreover, <span class="math inline">\(\|\gamma(t)-\gamma(s)\|=|t-s|\,\|y-x\|\)</span>, so <span class="math inline">\(\gamma\)</span> is continuous.</p>
+<p>Let <span class="math inline">\(f:X\to Y\)</span> be continuous. If <span class="math inline">\(f(X)=U\cup V\)</span> were a separation by nonempty disjoint sets open in the subspace <span class="math inline">\(f(X)\)</span>, their preimages under <span class="math inline">\(f:X\to f(X)\)</span> would separate <span class="math inline">\(X\)</span>, a contradiction.</p>
+<p>The interval <span class="math inline">\([0,1]\)</span> is connected: if it were separated by nonempty relatively open sets <span class="math inline">\(U,V\)</span>, choose <span class="math inline">\(u\in U\)</span>, <span class="math inline">\(v\in V\)</span> with <span class="math inline">\(u&lt;v\)</span> after swapping labels if necessary. Let <span class="math inline">\(c=\sup(U\cap[u,v])\)</span>. If <span class="math inline">\(c\in U\)</span>, relative openness gives a point of <span class="math inline">\(U\)</span> to the right of <span class="math inline">\(c\)</span>, contradicting the definition of <span class="math inline">\(c\)</span>; if <span class="math inline">\(c\in V\)</span>, relative openness excludes points of <span class="math inline">\(U\)</span> sufficiently close to <span class="math inline">\(c\)</span> from the left, again contradicting the definition of the supremum. Thus no separation exists.</p>
+<p>If a path-connected space had a separation <span class="math inline">\(U\cup V\)</span>, choose <span class="math inline">\(x\in U\)</span> and <span class="math inline">\(y\in V\)</span>. A path from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> would be a continuous image of <span class="math inline">\([0,1]\)</span> meeting both sets, contradicting its connectedness.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-ch3-ivt" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 12 (Intermediate Value Theorem via Connectedness)</strong></span> If <span class="math inline">\(X\)</span> is connected, <span class="math inline">\(f:X\to\mathbb R\)</span> is continuous, and <span class="math inline">\(f(x)&lt;c&lt;f(y)\)</span> for some <span class="math inline">\(x,y\in X\)</span>, then <span class="math inline">\(f(z)=c\)</span> for some <span class="math inline">\(z\in X\)</span>.</p>
+<div id="prp-ch3-convex-path" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8 (Convex Sets Are Path-Connected)</strong></span> Every nonempty convex subset <span class="math inline">\(D\)</span> of a real normed space is path-connected.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -924,6 +984,25 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(x,y\in D\)</span>, the map <span class="math inline">\(\gamma(t)=(1-t)x+ty\)</span> takes values in <span class="math inline">\(D\)</span> by convexity. Moreover, <span class="math inline">\(\|\gamma(t)-\gamma(s)\|=|t-s|\,\|y-x\|\)</span>, so <span class="math inline">\(\gamma\)</span> is continuous.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="thm-ch3-ivt" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (Intermediate Value Theorem via Connectedness)</strong></span> If <span class="math inline">\(X\)</span> is connected, <span class="math inline">\(f:X\to\mathbb R\)</span> is continuous, and <span class="math inline">\(f(x)&lt;c&lt;f(y)\)</span> for some <span class="math inline">\(x,y\in X\)</span>, then <span class="math inline">\(f(z)=c\)</span> for some <span class="math inline">\(z\in X\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>If <span class="math inline">\(c\notin f(X)\)</span>, the nonempty sets <span class="math inline">\(f(X)\cap(-\infty,c)\)</span> and <span class="math inline">\(f(X)\cap(c,\infty)\)</span> would separate the connected image <span class="math inline">\(f(X)\)</span>.</p>
 </div>
@@ -942,7 +1021,7 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 <h3 class="anchored" data-anchor-id="t1.1-topology-and-topological-spaces">T1.1 Topology and Topological Spaces</h3>
 <p>在度量空间中，任意多个开集的并仍是开集，有限多个开集的交也是开集。如果把这些性质当作出发点，就可以在没有距离的集合上指定开集。</p>
 <div id="def-t01-topology" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Topology and Topological Space)</strong></span> A <strong>topology</strong> on a set <span class="math inline">\(X\)</span> is a collection <span class="math inline">\(\tau\subseteq\mathcal P(X)\)</span> such that:</p>
+<p><span class="theorem-title"><strong>Definition 15 (Topology and Topological Space)</strong></span> A <strong>topology</strong> on a set <span class="math inline">\(X\)</span> is a collection <span class="math inline">\(\tau\subseteq\mathcal P(X)\)</span> such that:</p>
 <ol type="1">
 <li><span class="math inline">\(\varnothing,X\in\tau\)</span>;</li>
 <li>the union of every family of members of <span class="math inline">\(\tau\)</span> belongs to <span class="math inline">\(\tau\)</span>;</li>
@@ -952,7 +1031,7 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <p>拓扑 <span class="math inline">\(\tau\)</span> 是一族集合，而它的每个元素是 <span class="math inline">\(X\)</span> 的一个子集。同一个集合可以有不同的拓扑，因此“开”必须相对于所选拓扑理解。</p>
 <div id="exm-t01-trivial-discrete" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Two Topologies on the Same Set)</strong></span> Let <span class="math inline">\(X=\{a,b,c\}\)</span>. Both <span class="math inline">\(\tau_{\mathrm{triv}}=\{\varnothing,X\}\)</span> and <span class="math inline">\(\tau_{\mathrm{disc}}=\mathcal P(X)\)</span> are topologies on <span class="math inline">\(X\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Two Topologies on the Same Set)</strong></span> Let <span class="math inline">\(X=\{a,b,c\}\)</span>. Both <span class="math inline">\(\tau_{\mathrm{triv}}=\{\varnothing,X\}\)</span> and <span class="math inline">\(\tau_{\mathrm{disc}}=\mathcal P(X)\)</span> are topologies on <span class="math inline">\(X\)</span>.</p>
 <p>For <span class="math inline">\(\tau_{\mathrm{triv}}\)</span>, a union of its members is either <span class="math inline">\(\varnothing\)</span> or <span class="math inline">\(X\)</span>, and the same is true of a finite intersection; the empty union and empty intersection are <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span>. For <span class="math inline">\(\tau_{\mathrm{disc}}\)</span>, every union and intersection of subsets of <span class="math inline">\(X\)</span> is again a subset of <span class="math inline">\(X\)</span>. Thus both satisfy all three axioms. They are called the <strong>trivial</strong> and <strong>discrete</strong> topologies, respectively.</p>
 </div>
 </section>
@@ -960,15 +1039,15 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 <h3 class="anchored" data-anchor-id="t1.2-closed-sets">T1.2 Closed Sets</h3>
 <p>指定开集后，我们通过补集定义闭集。一个集合可以同时是开集和闭集，也可以两者都不是。</p>
 <div id="def-t01-closed" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Closed Sets)</strong></span> A subset <span class="math inline">\(F\)</span> of a topological space <span class="math inline">\((X,\tau)\)</span> is <strong>closed</strong> if <span class="math inline">\(X\setminus F\in\tau\)</span>. A set that is both open and closed is called <strong>clopen</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 16 (Closed Sets)</strong></span> A subset <span class="math inline">\(F\)</span> of a topological space <span class="math inline">\((X,\tau)\)</span> is <strong>closed</strong> if <span class="math inline">\(X\setminus F\in\tau\)</span>. A set that is both open and closed is called <strong>clopen</strong>.</p>
 </div>
 <div id="exm-t01-closed-trivial" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Closed Sets in the Trivial Topology)</strong></span> For <span class="math inline">\(X=\{a,b,c\}\)</span> with <span class="math inline">\(\tau=\{\varnothing,X\}\)</span>, both <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are clopen. The set <span class="math inline">\(\{a,b\}\)</span> is neither open nor closed: neither it nor its complement <span class="math inline">\(\{c\}\)</span> belongs to <span class="math inline">\(\tau\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (Closed Sets in the Trivial Topology)</strong></span> For <span class="math inline">\(X=\{a,b,c\}\)</span> with <span class="math inline">\(\tau=\{\varnothing,X\}\)</span>, both <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are clopen. The set <span class="math inline">\(\{a,b\}\)</span> is neither open nor closed: neither it nor its complement <span class="math inline">\(\{c\}\)</span> belongs to <span class="math inline">\(\tau\)</span>.</p>
 </div>
 <div id="prp-t01-closed-operations" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 9 (Operations on Closed Sets)</strong></span> In any topological space, <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are closed; arbitrary intersections and finite unions of closed sets are closed.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -977,7 +1056,7 @@ d_X(x,y)&lt;\delta\ \Longrightarrow\ d_Y(f(x),f(y))&lt;\varepsilon.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The complements of <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are open. If every <span class="math inline">\(F_\gamma\)</span> is closed, De Morgan’s law gives <span class="math display">\[
 X\setminus\bigcap_{\gamma\in\Gamma}F_\gamma
@@ -997,7 +1076,7 @@ X\setminus\bigcap_{\gamma\in\Gamma}F_\gamma
 \tau_Y=\{Y\cap U:U\in\tau\}
 \]</span> is a topology on <span class="math inline">\(Y\)</span>, called the <strong>subspace topology</strong>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1006,7 +1085,7 @@ X\setminus\bigcap_{\gamma\in\Gamma}F_\gamma
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>We have <span class="math inline">\(\varnothing=Y\cap\varnothing\)</span> and <span class="math inline">\(Y=Y\cap X\)</span>. For any family <span class="math inline">\(U_\gamma\in\tau\)</span>, <span class="math display">\[
 \bigcup_\gamma(Y\cap U_\gamma)=Y\cap\left(\bigcup_\gamma U_\gamma\right)\in\tau_Y.
@@ -1027,44 +1106,6 @@ X\setminus\bigcap_{\gamma\in\Gamma}F_\gamma
 \tau_d=\{U\subseteq X:\forall x\in U\ \exists r&gt;0,\ B_d(x,r)\subseteq U\}
 \]</span> is a topology on <span class="math inline">\(X\)</span>, called the <strong>metric-induced topology</strong>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The defining condition is vacuous for <span class="math inline">\(\varnothing\)</span> and holds for <span class="math inline">\(X\)</span>. If <span class="math inline">\(x\)</span> belongs to a union of members of <span class="math inline">\(\tau_d\)</span>, it belongs to one member and has a ball inside that member, hence inside the union. If <span class="math inline">\(x\in U_1\cap\cdots\cap U_n\)</span> with each <span class="math inline">\(U_i\in\tau_d\)</span>, choose <span class="math inline">\(r_i&gt;0\)</span> with <span class="math inline">\(B_d(x,r_i)\subseteq U_i\)</span>. Setting <span class="math inline">\(r=\min_{1\le i\le n}r_i&gt;0\)</span> gives <span class="math inline">\(B_d(x,r)\subseteq\bigcap_iU_i\)</span>. Thus arbitrary unions and finite intersections satisfy the defining condition.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="def-t01-standard-topology" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Standard Topology on <span class="math inline">\(\mathbb R^d\)</span>)</strong></span> The <strong>standard topology</strong> on <span class="math inline">\(\mathbb R^d\)</span> is the topology induced by the Euclidean metric. In particular, <span class="math inline">\(U\subseteq\mathbb R\)</span> is open in the standard topology if and only if, for each <span class="math inline">\(x\in U\)</span>, some <span class="math inline">\(\varepsilon&gt;0\)</span> satisfies <span class="math inline">\((x-\varepsilon,x+\varepsilon)\subseteq U\)</span>.</p>
-</div>
-<div id="exm-t01-relative-open" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Relative Openness)</strong></span> In <span class="math inline">\(\mathbb R\)</span> with its standard topology, let <span class="math inline">\(Y=[0,1]\)</span>. Then <span class="math inline">\([0,1/2)\)</span> is not open in <span class="math inline">\(\mathbb R\)</span>, since no open interval around <span class="math inline">\(0\)</span> is contained in it. It is open in the subspace <span class="math inline">\(Y\)</span>, because <span class="math display">\[
-[0,1/2)=Y\cap(-1,1/2).
-\]</span></p>
-</div>
-<p>这与 Main Text 的度量子空间定义一致。子空间球满足 <span class="math inline">\(B_Y(y,r)=Y\cap B_X(y,r)\)</span>。若 <span class="math inline">\(U\)</span> 在 <span class="math inline">\(Y\)</span> 中由子空间度量定义为开集，对每个 <span class="math inline">\(y\in U\)</span> 选取 <span class="math inline">\(B_Y(y,r_y)\subseteq U\)</span>，则 <span class="math inline">\(U=Y\cap\bigcup_{y\in U}B_X(y,r_y)\)</span>；反过来，若 <span class="math inline">\(U=Y\cap V\)</span> 且 <span class="math inline">\(V\)</span> 在 <span class="math inline">\(X\)</span> 中开，则每个 <span class="math inline">\(y\in U\)</span> 都有某个子空间球包含于 <span class="math inline">\(U\)</span>。所以两种方式得到相同的开集。</p>
-</section>
-<section id="t1.5-neighbourhoods-and-closure" class="level3">
-<h3 class="anchored" data-anchor-id="t1.5-neighbourhoods-and-closure">T1.5 Neighbourhoods and Closure</h3>
-<p>在度量空间中，邻域由包含开球来描述。一般拓扑没有预先给定的球，但仍有开集，因此可以直接要求一个集合包含某个含有该点的开集。</p>
-<div id="def-t01-neighbourhood" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Neighbourhood)</strong></span> Let <span class="math inline">\((X,\tau)\)</span> be a topological space and <span class="math inline">\(x\in X\)</span>. A set <span class="math inline">\(N\subseteq X\)</span> is a <strong>neighbourhood</strong> of <span class="math inline">\(x\)</span> if there is an open set <span class="math inline">\(U\)</span> such that <span class="math inline">\(x\in U\subseteq N\)</span>.</p>
-</div>
-<p>例如，在通常拓扑的 <span class="math inline">\(\mathbb R\)</span> 中，<span class="math inline">\([-1,1]\)</span> 和 <span class="math inline">\((-1,1)\)</span> 都是 <span class="math inline">\(0\)</span> 的邻域。邻域不要求自身为开集。</p>
-<div id="def-t01-closure" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Closure)</strong></span> For <span class="math inline">\(A\subseteq X\)</span>, its <strong>closure</strong> is <span class="math display">\[
-\overline A=\bigcap\{F\subseteq X:F\text{ is closed and }A\subseteq F\}.
-\]</span> This is the unique smallest closed set containing <span class="math inline">\(A\)</span>.</p>
-<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1076,17 +1117,32 @@ X\setminus\bigcap_{\gamma\in\Gamma}F_\gamma
 </div>
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The family being intersected is nonempty because it contains <span class="math inline">\(X\)</span>. Its intersection is closed and contains <span class="math inline">\(A\)</span>; it is contained in every closed set containing <span class="math inline">\(A\)</span>. Any two smallest closed supersets must contain each other, so they coincide.</p>
+<p>The defining condition is vacuous for <span class="math inline">\(\varnothing\)</span> and holds for <span class="math inline">\(X\)</span>. If <span class="math inline">\(x\)</span> belongs to a union of members of <span class="math inline">\(\tau_d\)</span>, it belongs to one member and has a ball inside that member, hence inside the union. If <span class="math inline">\(x\in U_1\cap\cdots\cap U_n\)</span> with each <span class="math inline">\(U_i\in\tau_d\)</span>, choose <span class="math inline">\(r_i&gt;0\)</span> with <span class="math inline">\(B_d(x,r_i)\subseteq U_i\)</span>. Setting <span class="math inline">\(r=\min_{1\le i\le n}r_i&gt;0\)</span> gives <span class="math inline">\(B_d(x,r)\subseteq\bigcap_iU_i\)</span>. Thus arbitrary unions and finite intersections satisfy the defining condition.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="thm-t01-closure-neighbourhood" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 13 (Neighbourhood Characterisation of Closure)</strong></span> For <span class="math inline">\(A\subseteq X\)</span> and <span class="math inline">\(x\in X\)</span>, <span class="math display">\[
-x\in\overline A
-\quad\Longleftrightarrow\quad
-N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
+<div id="def-t01-standard-topology" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Standard Topology on <span class="math inline">\(\mathbb R^d\)</span>)</strong></span> The <strong>standard topology</strong> on <span class="math inline">\(\mathbb R^d\)</span> is the topology induced by the Euclidean metric. In particular, <span class="math inline">\(U\subseteq\mathbb R\)</span> is open in the standard topology if and only if, for each <span class="math inline">\(x\in U\)</span>, some <span class="math inline">\(\varepsilon&gt;0\)</span> satisfies <span class="math inline">\((x-\varepsilon,x+\varepsilon)\subseteq U\)</span>.</p>
+</div>
+<div id="exm-t01-relative-open" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Relative Openness)</strong></span> In <span class="math inline">\(\mathbb R\)</span> with its standard topology, let <span class="math inline">\(Y=[0,1]\)</span>. Then <span class="math inline">\([0,1/2)\)</span> is not open in <span class="math inline">\(\mathbb R\)</span>, since no open interval around <span class="math inline">\(0\)</span> is contained in it. It is open in the subspace <span class="math inline">\(Y\)</span>, because <span class="math display">\[
+[0,1/2)=Y\cap(-1,1/2).
 \]</span></p>
+</div>
+<p>这与 Main Text 的度量子空间定义一致。子空间球满足 <span class="math inline">\(B_Y(y,r)=Y\cap B_X(y,r)\)</span>。若 <span class="math inline">\(U\)</span> 在 <span class="math inline">\(Y\)</span> 中由子空间度量定义为开集，对每个 <span class="math inline">\(y\in U\)</span> 选取 <span class="math inline">\(B_Y(y,r_y)\subseteq U\)</span>，则 <span class="math inline">\(U=Y\cap\bigcup_{y\in U}B_X(y,r_y)\)</span>；反过来，若 <span class="math inline">\(U=Y\cap V\)</span> 且 <span class="math inline">\(V\)</span> 在 <span class="math inline">\(X\)</span> 中开，则每个 <span class="math inline">\(y\in U\)</span> 都有某个子空间球包含于 <span class="math inline">\(U\)</span>。所以两种方式得到相同的开集。</p>
+</section>
+<section id="t1.5-neighbourhoods-and-closure" class="level3">
+<h3 class="anchored" data-anchor-id="t1.5-neighbourhoods-and-closure">T1.5 Neighbourhoods and Closure</h3>
+<p>在度量空间中，邻域由包含开球来描述。一般拓扑没有预先给定的球，但仍有开集，因此可以直接要求一个集合包含某个含有该点的开集。</p>
+<div id="def-t01-neighbourhood" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Neighbourhood)</strong></span> Let <span class="math inline">\((X,\tau)\)</span> be a topological space and <span class="math inline">\(x\in X\)</span>. A set <span class="math inline">\(N\subseteq X\)</span> is a <strong>neighbourhood</strong> of <span class="math inline">\(x\)</span> if there is an open set <span class="math inline">\(U\)</span> such that <span class="math inline">\(x\in U\subseteq N\)</span>.</p>
+</div>
+<p>例如，在通常拓扑的 <span class="math inline">\(\mathbb R\)</span> 中，<span class="math inline">\([-1,1]\)</span> 和 <span class="math inline">\((-1,1)\)</span> 都是 <span class="math inline">\(0\)</span> 的邻域。邻域不要求自身为开集。</p>
+<div id="def-t01-closure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (Closure)</strong></span> For <span class="math inline">\(A\subseteq X\)</span>, its <strong>closure</strong> is <span class="math display">\[
+\overline A=\bigcap\{F\subseteq X:F\text{ is closed and }A\subseteq F\}.
+\]</span> This is the unique smallest closed set containing <span class="math inline">\(A\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1099,31 +1155,17 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If a neighbourhood <span class="math inline">\(N\)</span> of <span class="math inline">\(x\)</span> misses <span class="math inline">\(A\)</span>, choose an open <span class="math inline">\(U\)</span> with <span class="math inline">\(x\in U\subseteq N\)</span>. Then <span class="math inline">\(X\setminus U\)</span> is a closed superset of <span class="math inline">\(A\)</span> not containing <span class="math inline">\(x\)</span>, so <span class="math inline">\(x\notin\overline A\)</span>. Conversely, if <span class="math inline">\(x\notin\overline A\)</span>, then <span class="math inline">\(X\setminus\overline A\)</span> is an open neighbourhood of <span class="math inline">\(x\)</span> disjoint from <span class="math inline">\(A\)</span>.</p>
+<p>The family being intersected is nonempty because it contains <span class="math inline">\(X\)</span>. Its intersection is closed and contains <span class="math inline">\(A\)</span>; it is contained in every closed set containing <span class="math inline">\(A\)</span>. Any two smallest closed supersets must contain each other, so they coincide.</p>
 </div>
 </div>
 </div>
 </div>
-<p>例如，在通常拓扑的 <span class="math inline">\(\mathbb R\)</span> 中，<span class="math inline">\((0,1)\)</span> 的闭包是 <span class="math inline">\([0,1]\)</span>：对于 <span class="math inline">\(x&lt;0\)</span> 或 <span class="math inline">\(x&gt;1\)</span>，可以找到不碰到 <span class="math inline">\((0,1)\)</span> 的开区间邻域；<span class="math inline">\((0,1)\)</span> 中的点本身属于该集合，而 <span class="math inline">\(0\)</span>、<span class="math inline">\(1\)</span> 的每个邻域也都碰到它。邻域刻画因此给出 <span class="math inline">\(\overline{(0,1)}=[0,1]\)</span>。所有形如 <span class="math inline">\([-\varepsilon,1+\varepsilon]\)</span> 的区间都是包含 <span class="math inline">\((0,1)\)</span> 的闭集，但它们不是<strong>全部</strong>这样的闭集；闭包的定义要对所有闭超集取交。</p>
-</section>
-<section id="t1.6-bases-of-topologies" class="level3">
-<h3 class="anchored" data-anchor-id="t1.6-bases-of-topologies">T1.6 Bases of Topologies</h3>
-<p>直接列出一个拓扑的所有开集往往不方便。如果一小族开集可以通过取并产生所有开集，就可以先研究这族较简单的集合。</p>
-<div id="def-t01-basis" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Basis of a Topology)</strong></span> A collection <span class="math inline">\(\mathcal B\subseteq\tau\)</span> is a <strong>basis</strong> for a topology <span class="math inline">\(\tau\)</span> on <span class="math inline">\(X\)</span> if every <span class="math inline">\(U\in\tau\)</span> is a union of members of <span class="math inline">\(\mathcal B\)</span>. The empty set is allowed as the empty union.</p>
-</div>
-<div id="exm-t01-bases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Examples of Bases)</strong></span> For the trivial topology, <span class="math inline">\(\{X\}\)</span> is a basis. For the discrete topology, <span class="math inline">\(\{\{x\}:x\in X\}\)</span> is a basis, since <span class="math inline">\(U=\bigcup_{x\in U}\{x\}\)</span>.</p>
-<p>For the standard topology on <span class="math inline">\(\mathbb R\)</span>, the intervals <span class="math inline">\((a,b)\)</span> with rational <span class="math inline">\(a&lt;b\)</span> form a basis. Each such interval is open. If <span class="math inline">\(U\)</span> is open, <span class="math inline">\(x\in U\)</span>, and <span class="math inline">\((x-\varepsilon,x+\varepsilon)\subseteq U\)</span>, density of <span class="math inline">\(\mathbb Q\)</span> provides rational <span class="math inline">\(a,b\)</span> with <span class="math inline">\(x-\varepsilon&lt;a&lt;x&lt;b&lt;x+\varepsilon\)</span>. Thus every point of <span class="math inline">\(U\)</span> lies in such an interval contained in <span class="math inline">\(U\)</span>, and <span class="math inline">\(U\)</span> is their union.</p>
-</div>
-<p>现在反过来：还没有拓扑时，怎样判断一族子集能否成为某个拓扑的基？需要覆盖整个空间，也需要两个基元素的交能够继续用基元素描述。</p>
-<div id="thm-t01-basis-criterion" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 14 (Basis Criterion)</strong></span> A collection <span class="math inline">\(\mathcal B\subseteq\mathcal P(X)\)</span> is a basis for a topology on <span class="math inline">\(X\)</span> if and only if:</p>
-<ol type="1">
-<li><span class="math inline">\(\bigcup_{B\in\mathcal B}B=X\)</span>;</li>
-<li>for every <span class="math inline">\(B_1,B_2\in\mathcal B\)</span> and every <span class="math inline">\(x\in B_1\cap B_2\)</span>, there is <span class="math inline">\(B_3\in\mathcal B\)</span> such that <span class="math inline">\(x\in B_3\subseteq B_1\cap B_2\)</span>.</li>
-</ol>
-<p>In this case the topology generated by <span class="math inline">\(\mathcal B\)</span> is the collection <span class="math inline">\(\tau_{\mathcal B}\)</span> of all unions of members of <span class="math inline">\(\mathcal B\)</span>.</p>
+<div id="thm-t01-closure-neighbourhood" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 14 (Neighbourhood Characterisation of Closure)</strong></span> For <span class="math inline">\(A\subseteq X\)</span> and <span class="math inline">\(x\in X\)</span>, <span class="math display">\[
+x\in\overline A
+\quad\Longleftrightarrow\quad
+N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
+\]</span></p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1136,14 +1178,31 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 <div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(\mathcal B\)</span> is a basis for a topology, <span class="math inline">\(X\)</span> is a union of its members, giving the first condition. Since <span class="math inline">\(B_1\cap B_2\)</span> is open, it is also such a union; a point <span class="math inline">\(x\)</span> in the intersection belongs to one of its members, giving the second condition.</p>
-<p>Conversely, let <span class="math inline">\(\tau_{\mathcal B}\)</span> consist of all unions of members of <span class="math inline">\(\mathcal B\)</span>. The empty union gives <span class="math inline">\(\varnothing\)</span>, while the first condition gives <span class="math inline">\(X\)</span>. An arbitrary union of unions of basis elements is again a union of basis elements. If <span class="math inline">\(U,V\in\tau_{\mathcal B}\)</span> and <span class="math inline">\(x\in U\cap V\)</span>, choose <span class="math inline">\(B_1,B_2\in\mathcal B\)</span> with <span class="math inline">\(x\in B_1\subseteq U\)</span> and <span class="math inline">\(x\in B_2\subseteq V\)</span>. The second condition gives <span class="math inline">\(B_3\in\mathcal B\)</span> with <span class="math inline">\(x\in B_3\subseteq U\cap V\)</span>. Hence <span class="math inline">\(U\cap V\)</span> is a union of basis elements and belongs to <span class="math inline">\(\tau_{\mathcal B}\)</span>. Induction handles finite intersections. Every <span class="math inline">\(B\in\mathcal B\)</span> itself belongs to <span class="math inline">\(\tau_{\mathcal B}\)</span>, and by construction these sets form a basis.</p>
+<p>If a neighbourhood <span class="math inline">\(N\)</span> of <span class="math inline">\(x\)</span> misses <span class="math inline">\(A\)</span>, choose an open <span class="math inline">\(U\)</span> with <span class="math inline">\(x\in U\subseteq N\)</span>. Then <span class="math inline">\(X\setminus U\)</span> is a closed superset of <span class="math inline">\(A\)</span> not containing <span class="math inline">\(x\)</span>, so <span class="math inline">\(x\notin\overline A\)</span>. Conversely, if <span class="math inline">\(x\notin\overline A\)</span>, then <span class="math inline">\(X\setminus\overline A\)</span> is an open neighbourhood of <span class="math inline">\(x\)</span> disjoint from <span class="math inline">\(A\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="prp-t01-open-basis-local" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 12 (Local Criterion for Openness)</strong></span> If <span class="math inline">\(\mathcal B\)</span> is a basis for <span class="math inline">\(\tau\)</span>, then <span class="math inline">\(U\subseteq X\)</span> is open if and only if, for every <span class="math inline">\(x\in U\)</span>, there is <span class="math inline">\(B\in\mathcal B\)</span> with <span class="math inline">\(x\in B\subseteq U\)</span>.</p>
+<p>例如，在通常拓扑的 <span class="math inline">\(\mathbb R\)</span> 中，<span class="math inline">\((0,1)\)</span> 的闭包是 <span class="math inline">\([0,1]\)</span>：对于 <span class="math inline">\(x&lt;0\)</span> 或 <span class="math inline">\(x&gt;1\)</span>，可以找到不碰到 <span class="math inline">\((0,1)\)</span> 的开区间邻域；<span class="math inline">\((0,1)\)</span> 中的点本身属于该集合，而 <span class="math inline">\(0\)</span>、<span class="math inline">\(1\)</span> 的每个邻域也都碰到它。邻域刻画因此给出 <span class="math inline">\(\overline{(0,1)}=[0,1]\)</span>。所有形如 <span class="math inline">\([-\varepsilon,1+\varepsilon]\)</span> 的区间都是包含 <span class="math inline">\((0,1)\)</span> 的闭集，但它们不是<strong>全部</strong>这样的闭集；闭包的定义要对所有闭超集取交。</p>
+</section>
+<section id="t1.6-bases-of-topologies" class="level3">
+<h3 class="anchored" data-anchor-id="t1.6-bases-of-topologies">T1.6 Bases of Topologies</h3>
+<p>直接列出一个拓扑的所有开集往往不方便。如果一小族开集可以通过取并产生所有开集，就可以先研究这族较简单的集合。</p>
+<div id="def-t01-basis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20 (Basis of a Topology)</strong></span> A collection <span class="math inline">\(\mathcal B\subseteq\tau\)</span> is a <strong>basis</strong> for a topology <span class="math inline">\(\tau\)</span> on <span class="math inline">\(X\)</span> if every <span class="math inline">\(U\in\tau\)</span> is a union of members of <span class="math inline">\(\mathcal B\)</span>. The empty set is allowed as the empty union.</p>
+</div>
+<div id="exm-t01-bases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Examples of Bases)</strong></span> For the trivial topology, <span class="math inline">\(\{X\}\)</span> is a basis. For the discrete topology, <span class="math inline">\(\{\{x\}:x\in X\}\)</span> is a basis, since <span class="math inline">\(U=\bigcup_{x\in U}\{x\}\)</span>.</p>
+<p>For the standard topology on <span class="math inline">\(\mathbb R\)</span>, the intervals <span class="math inline">\((a,b)\)</span> with rational <span class="math inline">\(a&lt;b\)</span> form a basis. Each such interval is open. If <span class="math inline">\(U\)</span> is open, <span class="math inline">\(x\in U\)</span>, and <span class="math inline">\((x-\varepsilon,x+\varepsilon)\subseteq U\)</span>, density of <span class="math inline">\(\mathbb Q\)</span> provides rational <span class="math inline">\(a,b\)</span> with <span class="math inline">\(x-\varepsilon&lt;a&lt;x&lt;b&lt;x+\varepsilon\)</span>. Thus every point of <span class="math inline">\(U\)</span> lies in such an interval contained in <span class="math inline">\(U\)</span>, and <span class="math inline">\(U\)</span> is their union.</p>
+</div>
+<p>现在反过来：还没有拓扑时，怎样判断一族子集能否成为某个拓扑的基？需要覆盖整个空间，也需要两个基元素的交能够继续用基元素描述。</p>
+<div id="thm-t01-basis-criterion" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 15 (Basis Criterion)</strong></span> A collection <span class="math inline">\(\mathcal B\subseteq\mathcal P(X)\)</span> is a basis for a topology on <span class="math inline">\(X\)</span> if and only if:</p>
+<ol type="1">
+<li><span class="math inline">\(\bigcup_{B\in\mathcal B}B=X\)</span>;</li>
+<li>for every <span class="math inline">\(B_1,B_2\in\mathcal B\)</span> and every <span class="math inline">\(x\in B_1\cap B_2\)</span>, there is <span class="math inline">\(B_3\in\mathcal B\)</span> such that <span class="math inline">\(x\in B_3\subseteq B_1\cap B_2\)</span>.</li>
+</ol>
+<p>In this case the topology generated by <span class="math inline">\(\mathcal B\)</span> is the collection <span class="math inline">\(\tau_{\mathcal B}\)</span> of all unions of members of <span class="math inline">\(\mathcal B\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1156,25 +1215,14 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 <div id="callout-29" class="callout-29-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(U\)</span> is open, it is a union of basis elements and one of them contains <span class="math inline">\(x\)</span>. Conversely, if the stated condition holds, <span class="math inline">\(U\)</span> is the union of the chosen basis elements, and is open.</p>
+<p>If <span class="math inline">\(\mathcal B\)</span> is a basis for a topology, <span class="math inline">\(X\)</span> is a union of its members, giving the first condition. Since <span class="math inline">\(B_1\cap B_2\)</span> is open, it is also such a union; a point <span class="math inline">\(x\)</span> in the intersection belongs to one of its members, giving the second condition.</p>
+<p>Conversely, let <span class="math inline">\(\tau_{\mathcal B}\)</span> consist of all unions of members of <span class="math inline">\(\mathcal B\)</span>. The empty union gives <span class="math inline">\(\varnothing\)</span>, while the first condition gives <span class="math inline">\(X\)</span>. An arbitrary union of unions of basis elements is again a union of basis elements. If <span class="math inline">\(U,V\in\tau_{\mathcal B}\)</span> and <span class="math inline">\(x\in U\cap V\)</span>, choose <span class="math inline">\(B_1,B_2\in\mathcal B\)</span> with <span class="math inline">\(x\in B_1\subseteq U\)</span> and <span class="math inline">\(x\in B_2\subseteq V\)</span>. The second condition gives <span class="math inline">\(B_3\in\mathcal B\)</span> with <span class="math inline">\(x\in B_3\subseteq U\cap V\)</span>. Hence <span class="math inline">\(U\cap V\)</span> is a union of basis elements and belongs to <span class="math inline">\(\tau_{\mathcal B}\)</span>. Induction handles finite intersections. Every <span class="math inline">\(B\in\mathcal B\)</span> itself belongs to <span class="math inline">\(\tau_{\mathcal B}\)</span>, and by construction these sets form a basis.</p>
 </div>
 </div>
 </div>
 </div>
-<p>这里的包含关系是 <span class="math inline">\(B\subseteq U\)</span>：<span class="math inline">\(B\)</span> 是 <span class="math inline">\(X\)</span> 的子集，而 <span class="math inline">\(\mathcal B\)</span> 是由这些子集组成的集合族。</p>
-</section>
-<section id="t1.7-neighbourhood-bases" class="level3">
-<h3 class="anchored" data-anchor-id="t1.7-neighbourhood-bases">T1.7 Neighbourhood Bases</h3>
-<p>拓扑的基描述整个空间的开集。若只关心一个固定点附近发生什么，可以只保留能够缩进这个点任意邻域的一族集合。</p>
-<div id="def-t01-neighbourhood-basis" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 20 (Neighbourhood Basis)</strong></span> A collection <span class="math inline">\(\mathcal N_x\)</span> of neighbourhoods of <span class="math inline">\(x\)</span> is a <strong>neighbourhood basis at <span class="math inline">\(x\)</span></strong> if every neighbourhood of <span class="math inline">\(x\)</span> contains a member of <span class="math inline">\(\mathcal N_x\)</span>.</p>
-</div>
-<div id="exm-t01-neighbourhood-bases" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Examples)</strong></span> In <span class="math inline">\(\mathbb R\)</span> with its standard topology, <span class="math inline">\(\{(-\varepsilon,\varepsilon):\varepsilon&gt;0\}\)</span> is a neighbourhood basis at <span class="math inline">\(0\)</span>.</p>
-<p>Let <span class="math inline">\(X=\{a,b,c,d\}\)</span> and <span class="math inline">\(\tau=\{\varnothing,\{a\},\{a,b\},X\}\)</span>. These sets form an inclusion chain, so their unions and finite intersections are again members of the collection; hence <span class="math inline">\(\tau\)</span> is a topology. An open set containing <span class="math inline">\(b\)</span> contains <span class="math inline">\(\{a,b\}\)</span>, and <span class="math inline">\(\{a,b\}\)</span> itself is open. Thus the neighbourhoods of <span class="math inline">\(b\)</span> are exactly the subsets of <span class="math inline">\(X\)</span> containing <span class="math inline">\(\{a,b\}\)</span>: <span class="math inline">\(\{a,b\}\)</span>, <span class="math inline">\(\{a,b,c\}\)</span>, <span class="math inline">\(\{a,b,d\}\)</span> and <span class="math inline">\(X\)</span>. Consequently <span class="math inline">\(\{\{a,b\}\}\)</span> is a neighbourhood basis at <span class="math inline">\(b\)</span>.</p>
-</div>
-<div id="prp-t01-basis-neighbourhood" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 13 (A Topology Basis Gives Neighbourhood Bases)</strong></span> If <span class="math inline">\(\mathcal B\)</span> is a basis for <span class="math inline">\(\tau\)</span>, then <span class="math inline">\(\mathcal B_x=\{B\in\mathcal B:x\in B\}\)</span> is a neighbourhood basis at <span class="math inline">\(x\)</span>.</p>
+<div id="prp-t01-open-basis-local" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 12 (Local Criterion for Openness)</strong></span> If <span class="math inline">\(\mathcal B\)</span> is a basis for <span class="math inline">\(\tau\)</span>, then <span class="math inline">\(U\subseteq X\)</span> is open if and only if, for every <span class="math inline">\(x\in U\)</span>, there is <span class="math inline">\(B\in\mathcal B\)</span> with <span class="math inline">\(x\in B\subseteq U\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1186,6 +1234,37 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(U\)</span> is open, it is a union of basis elements and one of them contains <span class="math inline">\(x\)</span>. Conversely, if the stated condition holds, <span class="math inline">\(U\)</span> is the union of the chosen basis elements, and is open.</p>
+</div>
+</div>
+</div>
+</div>
+<p>这里的包含关系是 <span class="math inline">\(B\subseteq U\)</span>：<span class="math inline">\(B\)</span> 是 <span class="math inline">\(X\)</span> 的子集，而 <span class="math inline">\(\mathcal B\)</span> 是由这些子集组成的集合族。</p>
+</section>
+<section id="t1.7-neighbourhood-bases" class="level3">
+<h3 class="anchored" data-anchor-id="t1.7-neighbourhood-bases">T1.7 Neighbourhood Bases</h3>
+<p>拓扑的基描述整个空间的开集。若只关心一个固定点附近发生什么，可以只保留能够缩进这个点任意邻域的一族集合。</p>
+<div id="def-t01-neighbourhood-basis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 21 (Neighbourhood Basis)</strong></span> A collection <span class="math inline">\(\mathcal N_x\)</span> of neighbourhoods of <span class="math inline">\(x\)</span> is a <strong>neighbourhood basis at <span class="math inline">\(x\)</span></strong> if every neighbourhood of <span class="math inline">\(x\)</span> contains a member of <span class="math inline">\(\mathcal N_x\)</span>.</p>
+</div>
+<div id="exm-t01-neighbourhood-bases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Examples)</strong></span> In <span class="math inline">\(\mathbb R\)</span> with its standard topology, <span class="math inline">\(\{(-\varepsilon,\varepsilon):\varepsilon&gt;0\}\)</span> is a neighbourhood basis at <span class="math inline">\(0\)</span>.</p>
+<p>Let <span class="math inline">\(X=\{a,b,c,d\}\)</span> and <span class="math inline">\(\tau=\{\varnothing,\{a\},\{a,b\},X\}\)</span>. These sets form an inclusion chain, so their unions and finite intersections are again members of the collection; hence <span class="math inline">\(\tau\)</span> is a topology. An open set containing <span class="math inline">\(b\)</span> contains <span class="math inline">\(\{a,b\}\)</span>, and <span class="math inline">\(\{a,b\}\)</span> itself is open. Thus the neighbourhoods of <span class="math inline">\(b\)</span> are exactly the subsets of <span class="math inline">\(X\)</span> containing <span class="math inline">\(\{a,b\}\)</span>: <span class="math inline">\(\{a,b\}\)</span>, <span class="math inline">\(\{a,b,c\}\)</span>, <span class="math inline">\(\{a,b,d\}\)</span> and <span class="math inline">\(X\)</span>. Consequently <span class="math inline">\(\{\{a,b\}\}\)</span> is a neighbourhood basis at <span class="math inline">\(b\)</span>.</p>
+</div>
+<div id="prp-t01-basis-neighbourhood" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 13 (A Topology Basis Gives Neighbourhood Bases)</strong></span> If <span class="math inline">\(\mathcal B\)</span> is a basis for <span class="math inline">\(\tau\)</span>, then <span class="math inline">\(\mathcal B_x=\{B\in\mathcal B:x\in B\}\)</span> is a neighbourhood basis at <span class="math inline">\(x\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Each member of <span class="math inline">\(\mathcal B_x\)</span> is open and contains <span class="math inline">\(x\)</span>, hence is a neighbourhood. If <span class="math inline">\(N\)</span> is any neighbourhood of <span class="math inline">\(x\)</span>, choose an open <span class="math inline">\(U\)</span> with <span class="math inline">\(x\in U\subseteq N\)</span>. By the local basis criterion, some <span class="math inline">\(B\in\mathcal B\)</span> satisfies <span class="math inline">\(x\in B\subseteq U\subseteq N\)</span>. Thus <span class="math inline">\(B\in\mathcal B_x\)</span> is the required member.</p>
 </div>
@@ -1202,7 +1281,7 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 \mathcal B=\{U\times V:U\in\tau_X,\ V\in\tau_Y\}
 \]</span> is a basis on <span class="math inline">\(X\times Y\)</span>. The topology it generates is the <strong>product topology</strong>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1211,7 +1290,7 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The basis elements cover <span class="math inline">\(X\times Y\)</span> because <span class="math inline">\(X\times Y\in\mathcal B\)</span>. For any two basis elements, <span class="math display">\[
 (U_1\times V_1)\cap(U_2\times V_2)
@@ -1226,7 +1305,7 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 (x,y)\in U\times V\subseteq W.
 \]</span></p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1235,7 +1314,7 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Apply the local criterion for a basis to the open rectangles.</p>
 </div>
@@ -1243,7 +1322,7 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 </div>
 </div>
 <div id="exm-t01-finite-product" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A Finite Product)</strong></span> Let <span class="math inline">\(X=\{a,b,c\}\)</span> and <span class="math inline">\(Y=\{1,2,3\}\)</span>, with <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 12 (A Finite Product)</strong></span> Let <span class="math inline">\(X=\{a,b,c\}\)</span> and <span class="math inline">\(Y=\{1,2,3\}\)</span>, with <span class="math display">\[
 \tau_X=\{\varnothing,U_1,U_2,U_3\},\qquad
 \tau_Y=\{\varnothing,V_1,V_2,V_3\},
 \]</span> where <span class="math inline">\(U_1=\{a\}\)</span>, <span class="math inline">\(U_2=\{a,b\}\)</span>, <span class="math inline">\(U_3=X\)</span>, and <span class="math inline">\(V_1=\{1\}\)</span>, <span class="math inline">\(V_2=\{1,2\}\)</span>, <span class="math inline">\(V_3=Y\)</span>. The product basis is <span class="math display">\[
@@ -1256,30 +1335,9 @@ N\cap A\ne\varnothing\text{ for every neighbourhood }N\text{ of }x.
 <h3 class="anchored" data-anchor-id="t1.9-a-basis-for-a-metric-topology">T1.9 A Basis for a Metric Topology</h3>
 <p>前面已经从度量定义拓扑。现在用基的语言重新看它：开球是否足以生成所有度量开集？</p>
 <div id="thm-t01-metric-basis" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 15 (Open Balls Form a Basis)</strong></span> For a metric space <span class="math inline">\((X,d)\)</span>, the collection <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 16 (Open Balls Form a Basis)</strong></span> For a metric space <span class="math inline">\((X,d)\)</span>, the collection <span class="math display">\[
 \mathcal B_d=\{B_d(x,r):x\in X,\ r&gt;0\}
 \]</span> is a basis for the metric-induced topology <span class="math inline">\(\tau_d\)</span>.</p>
-<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>If <span class="math inline">\(U\in\tau_d\)</span>, each <span class="math inline">\(x\in U\)</span> has a ball <span class="math inline">\(B_d(x,r_x)\subseteq U\)</span>, so <span class="math inline">\(U=\bigcup_{x\in U}B_d(x,r_x)\)</span>. Conversely, every open ball is open: if <span class="math inline">\(x\in B_d(y,r)\)</span>, put <span class="math inline">\(\varepsilon=r-d(x,y)&gt;0\)</span>. For <span class="math inline">\(z\in B_d(x,\varepsilon)\)</span>, <span class="math display">\[
-d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
-\]</span> Thus <span class="math inline">\(B_d(x,\varepsilon)\subseteq B_d(y,r)\)</span>. Every union of open balls is therefore open, and the generated topology equals <span class="math inline">\(\tau_d\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="prp-t01-countable-local-basis" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 16 (A Countable Neighbourhood Basis)</strong></span> In a metric space, <span class="math inline">\(\{B_d(x,1/n):n\in\mathbb N,\ n\ge1\}\)</span> is a neighbourhood basis at every <span class="math inline">\(x\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1292,24 +1350,15 @@ d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
 </div>
 <div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Every neighbourhood of <span class="math inline">\(x\)</span> contains some <span class="math inline">\(B_d(x,r)\)</span> with <span class="math inline">\(r&gt;0\)</span>. Choose <span class="math inline">\(n\)</span> with <span class="math inline">\(1/n&lt;r\)</span>; then <span class="math inline">\(B_d(x,1/n)\subseteq B_d(x,r)\)</span>.</p>
+<p>If <span class="math inline">\(U\in\tau_d\)</span>, each <span class="math inline">\(x\in U\)</span> has a ball <span class="math inline">\(B_d(x,r_x)\subseteq U\)</span>, so <span class="math inline">\(U=\bigcup_{x\in U}B_d(x,r_x)\)</span>. Conversely, every open ball is open: if <span class="math inline">\(x\in B_d(y,r)\)</span>, put <span class="math inline">\(\varepsilon=r-d(x,y)&gt;0\)</span>. For <span class="math inline">\(z\in B_d(x,\varepsilon)\)</span>, <span class="math display">\[
+d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
+\]</span> Thus <span class="math inline">\(B_d(x,\varepsilon)\subseteq B_d(y,r)\)</span>. Every union of open balls is therefore open, and the generated topology equals <span class="math inline">\(\tau_d\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<p>这说明在度量空间中，判断一个序列是否趋于 <span class="math inline">\(x\)</span> 时，只需分别检查它是否最终进入 <span class="math inline">\(B_d(x,1)\)</span>、<span class="math inline">\(B_d(x,1/2)\)</span>、<span class="math inline">\(B_d(x,1/3)\)</span> 等球。一般拓扑中的邻域不一定能由这样一个可数族控制；这一差别会影响序列能否完整反映拓扑性质。</p>
-</section>
-<section id="t1.10-cocountable-topology" class="level3">
-<h3 class="anchored" data-anchor-id="t1.10-cocountable-topology">T1.10 Cocountable Topology</h3>
-<p>每个度量都能产生拓扑。反过来，任意拓扑都能由某个度量产生吗？下面的例子表明并非如此。</p>
-<div id="def-t01-cocountable" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 21 (Cocountable Topology)</strong></span> Let <span class="math inline">\(X\)</span> be uncountable. Define <span class="math display">\[
-\tau_{\mathrm{cc}}=\{\varnothing\}\cup
-\{U\subseteq X:X\setminus U\text{ is countable}\},
-\]</span> where “countable” includes finite sets. This is called the <strong>cocountable topology</strong>.</p>
-</div>
-<div id="prp-t01-cocountable-topology" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 17 (The Cocountable Collection Is a Topology)</strong></span> The collection <span class="math inline">\(\tau_{\mathrm{cc}}\)</span> is a topology on <span class="math inline">\(X\)</span>.</p>
+<div id="prp-t01-countable-local-basis" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 16 (A Countable Neighbourhood Basis)</strong></span> In a metric space, <span class="math inline">\(\{B_d(x,1/n):n\in\mathbb N,\ n\ge1\}\)</span> is a neighbourhood basis at every <span class="math inline">\(x\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1322,14 +1371,24 @@ d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
 </div>
 <div id="callout-35" class="callout-35-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>It contains <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span>. If every member of a family is empty, its union is empty. Otherwise the complement of the union is contained in the countable complement of any chosen nonempty member, so the union is open. For a finite intersection, if any member is empty the result is empty; otherwise its complement is a finite union of countable sets and is countable. Hence the finite intersection is open.</p>
+<p>Every neighbourhood of <span class="math inline">\(x\)</span> contains some <span class="math inline">\(B_d(x,r)\)</span> with <span class="math inline">\(r&gt;0\)</span>. Choose <span class="math inline">\(n\)</span> with <span class="math inline">\(1/n&lt;r\)</span>; then <span class="math inline">\(B_d(x,1/n)\subseteq B_d(x,r)\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<p>任意两个非空开集 <span class="math inline">\(U,V\)</span> 必有交集。否则 <span class="math inline">\(X=(X\setminus U)\cup(X\setminus V)\)</span>，右边是两个可数集的并，与 <span class="math inline">\(X\)</span> 不可数矛盾。这个性质与不同点在度量空间中可以被分开的方式冲突。</p>
-<div id="thm-t01-cocountable-nonmetrisable" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 16 (The Cocountable Topology Is Not Metrizable)</strong></span> If <span class="math inline">\(X\)</span> is uncountable, no metric on <span class="math inline">\(X\)</span> induces <span class="math inline">\(\tau_{\mathrm{cc}}\)</span>.</p>
+<p>这说明在度量空间中，判断一个序列是否趋于 <span class="math inline">\(x\)</span> 时，只需分别检查它是否最终进入 <span class="math inline">\(B_d(x,1)\)</span>、<span class="math inline">\(B_d(x,1/2)\)</span>、<span class="math inline">\(B_d(x,1/3)\)</span> 等球。一般拓扑中的邻域不一定能由这样一个可数族控制；这一差别会影响序列能否完整反映拓扑性质。</p>
+</section>
+<section id="t1.10-cocountable-topology" class="level3">
+<h3 class="anchored" data-anchor-id="t1.10-cocountable-topology">T1.10 Cocountable Topology</h3>
+<p>每个度量都能产生拓扑。反过来，任意拓扑都能由某个度量产生吗？下面的例子表明并非如此。</p>
+<div id="def-t01-cocountable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22 (Cocountable Topology)</strong></span> Let <span class="math inline">\(X\)</span> be uncountable. Define <span class="math display">\[
+\tau_{\mathrm{cc}}=\{\varnothing\}\cup
+\{U\subseteq X:X\setminus U\text{ is countable}\},
+\]</span> where “countable” includes finite sets. This is called the <strong>cocountable topology</strong>.</p>
+</div>
+<div id="prp-t01-cocountable-topology" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 17 (The Cocountable Collection Is a Topology)</strong></span> The collection <span class="math inline">\(\tau_{\mathrm{cc}}\)</span> is a topology on <span class="math inline">\(X\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1342,24 +1401,14 @@ d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
 </div>
 <div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Suppose a metric <span class="math inline">\(d\)</span> induced it. Choose distinct <span class="math inline">\(x,y\in X\)</span> and set <span class="math inline">\(r=d(x,y)/3&gt;0\)</span>. The balls <span class="math inline">\(B_d(x,r)\)</span> and <span class="math inline">\(B_d(y,r)\)</span> are nonempty and open. They are disjoint: a point <span class="math inline">\(z\)</span> in their intersection would give <span class="math inline">\(d(x,y)\le d(x,z)+d(z,y)&lt;2d(x,y)/3\)</span>. This contradicts the fact that any two nonempty cocountable-open sets intersect.</p>
+<p>It contains <span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span>. If every member of a family is empty, its union is empty. Otherwise the complement of the union is contained in the countable complement of any chosen nonempty member, so the union is open. For a finite intersection, if any member is empty the result is empty; otherwise its complement is a finite union of countable sets and is countable. Hence the finite intersection is open.</p>
 </div>
 </div>
 </div>
 </div>
-</section>
-<section id="t1.11-continuous-maps-and-convergence" class="level3">
-<h3 class="anchored" data-anchor-id="t1.11-continuous-maps-and-convergence">T1.11 Continuous Maps and Convergence</h3>
-<p>在度量空间里，连续性既可以用距离，也可以用开集的原像刻画。一般拓扑未必有距离，但开集的原像仍然有意义，因此我们用它定义连续映射。</p>
-<div id="def-t01-continuity" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Continuous Map)</strong></span> A map <span class="math inline">\(f:(X,\tau_X)\to(Y,\tau_Y)\)</span> is <strong>continuous</strong> if <span class="math inline">\(f^{-1}(V)\in\tau_X\)</span> for every <span class="math inline">\(V\in\tau_Y\)</span>.</p>
-</div>
-<p>当两个拓扑由度量诱导时，这正是 Main Text 中连续性的开集刻画，因此与 <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> 定义等价。这里保留的是开集原像这一条件，所以定义不需要为一般拓扑空间指定距离。</p>
-<div id="exm-t01-trivial-codomain" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Maps into a Trivial Topology)</strong></span> If <span class="math inline">\(Y\)</span> has the trivial topology <span class="math inline">\(\{\varnothing,Y\}\)</span>, every map <span class="math inline">\(f:X\to Y\)</span> is continuous, since <span class="math inline">\(f^{-1}(\varnothing)=\varnothing\)</span> and <span class="math inline">\(f^{-1}(Y)=X\)</span> are open in <span class="math inline">\(X\)</span>.</p>
-</div>
-<div id="prp-t01-closed-preimages" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 18 (Closed-Set Characterisation of Continuity)</strong></span> A map <span class="math inline">\(f:X\to Y\)</span> is continuous if and only if the preimage of every closed subset of <span class="math inline">\(Y\)</span> is closed in <span class="math inline">\(X\)</span>.</p>
+<p>任意两个非空开集 <span class="math inline">\(U,V\)</span> 必有交集。否则 <span class="math inline">\(X=(X\setminus U)\cup(X\setminus V)\)</span>，右边是两个可数集的并，与 <span class="math inline">\(X\)</span> 不可数矛盾。这个性质与不同点在度量空间中可以被分开的方式冲突。</p>
+<div id="thm-t01-cocountable-nonmetrisable" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 17 (The Cocountable Topology Is Not Metrizable)</strong></span> If <span class="math inline">\(X\)</span> is uncountable, no metric on <span class="math inline">\(X\)</span> induces <span class="math inline">\(\tau_{\mathrm{cc}}\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1372,20 +1421,24 @@ d(z,y)\le d(z,x)+d(x,y)&lt;\varepsilon+d(x,y)=r.
 </div>
 <div id="callout-37" class="callout-37-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For every <span class="math inline">\(A\subseteq Y\)</span>, <span class="math display">\[
-f^{-1}(Y\setminus A)=X\setminus f^{-1}(A).
-\]</span> If <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(A\)</span> is closed, the left-hand side is open, so <span class="math inline">\(f^{-1}(A)\)</span> is closed. Conversely, if preimages of closed sets are closed and <span class="math inline">\(V\)</span> is open, apply the assumption to the closed set <span class="math inline">\(Y\setminus V\)</span>: its preimage is <span class="math inline">\(X\setminus f^{-1}(V)\)</span>, so <span class="math inline">\(f^{-1}(V)\)</span> is open.</p>
+<p>Suppose a metric <span class="math inline">\(d\)</span> induced it. Choose distinct <span class="math inline">\(x,y\in X\)</span> and set <span class="math inline">\(r=d(x,y)/3&gt;0\)</span>. The balls <span class="math inline">\(B_d(x,r)\)</span> and <span class="math inline">\(B_d(y,r)\)</span> are nonempty and open. They are disjoint: a point <span class="math inline">\(z\)</span> in their intersection would give <span class="math inline">\(d(x,y)\le d(x,z)+d(z,y)&lt;2d(x,y)/3\)</span>. This contradicts the fact that any two nonempty cocountable-open sets intersect.</p>
 </div>
 </div>
 </div>
 </div>
-<p>前面在度量空间中，还用序列描述过连续性。为了比较这种描述在一般拓扑中能保留多少，我们先用邻域定义序列收敛。</p>
-<div id="def-t01-sequence-convergence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Convergence in a Topological Space)</strong></span> A sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span> <strong>converges</strong> to <span class="math inline">\(x\in X\)</span> if every neighbourhood <span class="math inline">\(N\)</span> of <span class="math inline">\(x\)</span> contains all sufficiently late terms of the sequence.</p>
+</section>
+<section id="t1.11-continuous-maps-and-convergence" class="level3">
+<h3 class="anchored" data-anchor-id="t1.11-continuous-maps-and-convergence">T1.11 Continuous Maps and Convergence</h3>
+<p>在度量空间里，连续性既可以用距离，也可以用开集的原像刻画。一般拓扑未必有距离，但开集的原像仍然有意义，因此我们用它定义连续映射。</p>
+<div id="def-t01-continuity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 23 (Continuous Map)</strong></span> A map <span class="math inline">\(f:(X,\tau_X)\to(Y,\tau_Y)\)</span> is <strong>continuous</strong> if <span class="math inline">\(f^{-1}(V)\in\tau_X\)</span> for every <span class="math inline">\(V\in\tau_Y\)</span>.</p>
 </div>
-<p>一般拓扑中，序列的极限不一定唯一。例如在至少有两个点的平凡拓扑空间中，任何点的唯一邻域是整个空间，所以任意序列都收敛到每个点。这与度量空间不同；度量空间中极限唯一性的证明使用了距离的正定性与三角不等式。</p>
-<div id="prp-t01-continuous-sequences" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 19 (Continuous Maps Preserve Convergence)</strong></span> If <span class="math inline">\(f:X\to Y\)</span> is continuous and <span class="math inline">\(x_n\to x\)</span> in <span class="math inline">\(X\)</span>, then <span class="math inline">\(f(x_n)\to f(x)\)</span> in <span class="math inline">\(Y\)</span>.</p>
+<p>当两个拓扑由度量诱导时，这正是 Main Text 中连续性的开集刻画，因此与 <span class="math inline">\(\varepsilon\)</span>–<span class="math inline">\(\delta\)</span> 定义等价。这里保留的是开集原像这一条件，所以定义不需要为一般拓扑空间指定距离。</p>
+<div id="exm-t01-trivial-codomain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Maps into a Trivial Topology)</strong></span> If <span class="math inline">\(Y\)</span> has the trivial topology <span class="math inline">\(\{\varnothing,Y\}\)</span>, every map <span class="math inline">\(f:X\to Y\)</span> is continuous, since <span class="math inline">\(f^{-1}(\varnothing)=\varnothing\)</span> and <span class="math inline">\(f^{-1}(Y)=X\)</span> are open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="prp-t01-closed-preimages" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 18 (Closed-Set Characterisation of Continuity)</strong></span> A map <span class="math inline">\(f:X\to Y\)</span> is continuous if and only if the preimage of every closed subset of <span class="math inline">\(Y\)</span> is closed in <span class="math inline">\(X\)</span>.</p>
 <div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1397,6 +1450,32 @@ f^{-1}(Y\setminus A)=X\setminus f^{-1}(A).
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For every <span class="math inline">\(A\subseteq Y\)</span>, <span class="math display">\[
+f^{-1}(Y\setminus A)=X\setminus f^{-1}(A).
+\]</span> If <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(A\)</span> is closed, the left-hand side is open, so <span class="math inline">\(f^{-1}(A)\)</span> is closed. Conversely, if preimages of closed sets are closed and <span class="math inline">\(V\)</span> is open, apply the assumption to the closed set <span class="math inline">\(Y\setminus V\)</span>: its preimage is <span class="math inline">\(X\setminus f^{-1}(V)\)</span>, so <span class="math inline">\(f^{-1}(V)\)</span> is open.</p>
+</div>
+</div>
+</div>
+</div>
+<p>前面在度量空间中，还用序列描述过连续性。为了比较这种描述在一般拓扑中能保留多少，我们先用邻域定义序列收敛。</p>
+<div id="def-t01-sequence-convergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 24 (Convergence in a Topological Space)</strong></span> A sequence <span class="math inline">\((x_n)\)</span> in <span class="math inline">\(X\)</span> <strong>converges</strong> to <span class="math inline">\(x\in X\)</span> if every neighbourhood <span class="math inline">\(N\)</span> of <span class="math inline">\(x\)</span> contains all sufficiently late terms of the sequence.</p>
+</div>
+<p>一般拓扑中，序列的极限不一定唯一。例如在至少有两个点的平凡拓扑空间中，任何点的唯一邻域是整个空间，所以任意序列都收敛到每个点。这与度量空间不同；度量空间中极限唯一性的证明使用了距离的正定性与三角不等式。</p>
+<div id="prp-t01-continuous-sequences" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 19 (Continuous Maps Preserve Convergence)</strong></span> If <span class="math inline">\(f:X\to Y\)</span> is continuous and <span class="math inline">\(x_n\to x\)</span> in <span class="math inline">\(X\)</span>, then <span class="math inline">\(f(x_n)\to f(x)\)</span> in <span class="math inline">\(Y\)</span>.</p>
+<div class="proof-fold callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(N\)</span> be a neighbourhood of <span class="math inline">\(f(x)\)</span> and choose an open <span class="math inline">\(V\)</span> with <span class="math inline">\(f(x)\in V\subseteq N\)</span>. By continuity, <span class="math inline">\(f^{-1}(V)\)</span> is an open neighbourhood of <span class="math inline">\(x\)</span>, so it contains all sufficiently late <span class="math inline">\(x_n\)</span>. Their images lie in <span class="math inline">\(V\subseteq N\)</span>.</p>
 </div>
